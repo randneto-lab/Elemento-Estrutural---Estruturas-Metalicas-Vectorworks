@@ -2,10 +2,11 @@
 """Steel frame (LSF) a partir da ferramenta Parede do Vectorworks 2027.
 Le comprimento, altura e vaos da parede e cria guias, montantes, ombreiras e vergas com o Elemento Estrutural."""
 import vs, math
-P = 'StructuralMember'; REC = 'Perfil LSF'
+import biblioteca as BIB
+P = BIB.P; REC = BIB.REC
 # fabricante: alma do montante, abas, borda, alma interna da guia, aba da guia, chapas (mm); fonte
 PERFIS = {
-    'SULMODULOS 90': dict(fab='SULMODULOS', bw=90., bf=41., d=12., gi=92., gf=39., t=(.80, .95), fonte='sulmodulos.com.br, montante 90 e guia 90'),
+    'SULMODULOS 90': dict(fab='SULMODULOS', bw=90., bf=41., d=12., gi=92., gf=39., t=(.80, .95), aco='ZAR 230, zincado Z275', fonte='sulmodulos.com.br, montante 90 e guia 90'),
 }
 CL = {'Guia': 'LSF-Guias', 'Montante': 'LSF-Montantes', 'Ombreira': 'LSF-Montantes', 'Verga': 'LSF-Vergas', 'Montante de verga': 'LSF-Montantes'}
 COR = {'LSF-Guias': (150, 170, 190), 'LSF-Montantes': (190, 196, 202), 'LSF-Vergas': (214, 150, 70)}
@@ -53,11 +54,15 @@ def secao(p, t, guia):
 def simbolo(p, t, guia, k):
     T = ('%.2f' % t).replace('.', ',')
     n = '%s %s' % (p['fab'], ('U %gx%gx%s' % (p['gi'], p['gf'], T)) if guia else ('Ue %gx%gx%gx%s' % (p['bw'], p['bf'], p['d'], T)))
-    q, A = secao(p, t, guia); n += (' - %.2f kg/m' % (A*7.85e-3)).replace('.', ',')      # peso linear visivel no nome do perfil
+    q, A = secao(p, t, guia); curto = n[len(p['fab'])+1:]; n += (' - %.2f kg/m' % (A*7.85e-3)).replace('.', ',')      # peso linear visivel no nome do perfil
     if not ok(vs.GetObject(n)):
         vs.BeginSym(n); vs.ClosePoly(); vs.BeginPoly()
         for x, y in q: vs.AddPoint((x*k, y*k))
         vs.EndPoly(); vs.EndSym()
+    h = vs.GetObject(n); W, H = (p['gi']+2*t, p['gf']) if guia else (p['bw'], p['bf'])
+    BIB.gravar(h, {'Fabricante': p['fab'], 'Familia': 'Guia U (steel frame)' if guia else 'Montante Ue (steel frame)', 'Perfil': curto, 'kg/m': BIB.br(A*7.85e-3, 2), 'Altura mm': BIB.br(W, 1), 'Largura mm': BIB.br(H, 1),
+                 'Alma mm': BIB.br(t, 2), 'Mesa mm': BIB.br(t, 2), 'Area cm2': BIB.br(A/100, 3), 'Aco': p['aco'], 'Origem do peso': 'Calculado pela secao, aco 7,85', 'Fonte': p['fonte']})
+    vs.InsertSymbolInFolder(BIB.pasta('%s - %s' % (p['fab'], 'Guias U' if guia else 'Montantes Ue'), BIB.pasta(p['fab'])), h)
     return n, A*7.85e-3      # kg/m
 
 def classes():
@@ -80,15 +85,10 @@ def ler_parede(w, k):
         h = vs.NextObj(h)
     return dict(a=a, u=u, L=L/k, H=(H[0]-H[1])/k, z=H[1]/k, vaos=vaos, esp=vs.GetWallThickness(w)[1]/k)
 
-def registro():
-    for n, t, v in (('Painel', 4, ''), ('Fabricante', 4, ''), ('Perfil', 4, ''), ('Funcao', 4, ''), ('Comprimento mm', 1, '0'), ('kg/m', 3, '0'), ('Peso kg', 3, '0'), ('Origem do peso', 4, ''), ('Fonte', 4, '')):
-        r = vs.GetObject(REC)
-        if not ok(r) or n not in [vs.GetFldName(r, i) for i in range(1, vs.NumFields(r)+1)]: vs.NewField(REC, n, v, t, 0)
-
 def gerar(w, perfil='SULMODULOS 90', t=.95, esp=400., painel='P01'):
-    k = float(vs.GetUnits()[3])/25.4; p = PERFIS[perfil]; W = ler_parede(w, k); classes(); registro()
+    k = float(vs.GetUnits()[3])/25.4; p = PERFIS[perfil]; W = ler_parede(w, k); classes(); BIB.registro()
     ue, kue = simbolo(p, t, False, k); gu, kgu = simbolo(p, t, True, k); a, u = W['a'], W['u']; n = (-u[1], u[0]); feitos = []
-    pt = lambda s, d: (a[0]+(u[0]*s+n[0]*d)*k, a[1]+(u[1]*s+n[1]*d)*k); br = lambda v, c=3: ('%.*f' % (c, v)).rstrip('0').rstrip('.').replace('.', ',')
+    pt = lambda s, d: (a[0]+(u[0]*s+n[0]*d)*k, a[1]+(u[1]*s+n[1]*d)*k)
     for q in plano(W['L'], W['H'], W['vaos'], p, esp):
         fn, di, x, y, z, ang = q[:6]; lat = q[6] if len(q) > 6 else 0.
         if di == 'h': A, B, z0, z1, comp = pt(x, lat), pt(y, lat), z, z, y-x
@@ -98,32 +98,14 @@ def gerar(w, perfil='SULMODULOS 90', t=.95, esp=400., painel='P01'):
         if not ok(m): continue
         g = fn == 'Guia'; pf, km = (gu, kgu) if g else (ue, kue)
         for c, v in (('MemberType', '3'), ('ProfileSymbol', pf), ('ProfileAngle', str(ang)), ('MemberID', painel)): vs.SetRField(m, P, c, v)
-        vs.SetClass(m, CL[fn]); vs.SetRecord(m, REC)
-        for c, v in (('Painel', painel), ('Fabricante', p['fab']), ('Perfil', pf[len(p['fab'])+1:].split(' - ')[0]), ('Funcao', fn), ('Comprimento mm', str(int(round(comp)))), ('kg/m', br(km, 2)), ('Peso kg', br(km*comp/1000)), ('Origem do peso', 'Calculado pela secao, aco 7,85'), ('Fonte', p['fonte'])): vs.SetRField(m, REC, c, v)
+        vs.SetClass(m, CL[fn]); BIB.atualizar(m, painel, fn)
         vs.ResetObject(m); feitos.append((fn, round(x), round(y), round(z), round(comp), round(km*comp/1000, 3)))
     return W, feitos
 
 def planilha(nome='Lista de corte LSF', pos=None):
     """lista de corte: agrupa por funcao, perfil e comprimento, com kg/m e peso"""
-    w = vs.GetObject(nome); novo = not ok(w)
-    if novo: w = vs.CreateWS(nome, 4, 8)
-    C = lambda l, c, t: vs.SetWSCellFormulaN(w, l, c, l, c, t)
-    C(1, 1, 'LISTA DE CORTE - STEEL FRAME')
-    for i, t in enumerate(('Fun\u00e7\u00e3o', 'Fabricante', 'Perfil', 'kg/m', 'Comprimento (mm)', 'Quantidade', 'Comprimento total (m)', 'Peso total (kg)')): C(2, i+1, t)
-    vs.SetWSCellFormulaN(w, 3, 0, 3, 0, "=DATABASE((R IN ['%s']))" % REC)
-    for i, f in enumerate(("='%s'.'Funcao'", "='%s'.'Fabricante'", "='%s'.'Perfil'", "='%s'.'kg/m'", "='%s'.'Comprimento mm'")): C(3, i+1, f % REC)
-    C(3, 6, '=COUNT'); C(3, 7, "='%s'.'Comprimento mm'/1000" % REC); C(3, 8, "='%s'.'Peso kg'" % REC)
-    vs.RemoveAllWSColumnOperators(w, 3, -1)
-    for c in (1, 3, 5): vs.AddWSColumnOperator(w, 3, c, 1)
-    for c in (7, 8): vs.AddWSColumnOperator(w, 3, c, 2)
-    C(4, 1, 'TOTAL')
-    for c, L in ((6, 'F'), (7, 'G'), (8, 'H')): C(4, c, '=SUM(%s3)' % L)
-    for a, l in ((1, 110), (2, 95), (3, 130), (4, 50), (5, 85), (6, 75), (7, 95), (8, 80)): vs.SetWSColumnWidth(w, a, a, l)
-    f = vs.GetFontID('Arial'); cor = lambda *c: vs.RGBToColorIndex(*[v*257 for v in c])
-    vs.SetWSCellTextFormat(w, 1, 1, 4, 8, f, 9, 0); vs.SetWSCellTextFormat(w, 1, 1, 1, 8, f, 12, 1); vs.SetWSCellTextFormat(w, 2, 1, 2, 8, f, 9, 1); vs.SetWSCellTextFormat(w, 4, 1, 4, 8, f, 9, 1)
-    vs.SetWSCellFill(w, 2, 1, 2, 8, 1, cor(205, 212, 220), 0, -1); vs.SetWSCellWrapTextFlag(w, 2, 1, 2, 8, True); vs.SetWSCellAlignment(w, 2, 4, 4, 8, 3)
-    vs.SetWSCellNumberFormat(w, 3, 7, 4, 8, 2, 2, '', '')
-    vs.SetWSCellOutlineBN(w, 2, 1, 4, 8, 2, 7, 255); vs.SetWSCellInsideHzBN(w, 2, 1, 4, 8, 2, 2, 255); vs.SetWSCellInsideVtBN(w, 2, 1, 4, 8, 2, 2, 255)
-    vs.RecalculateWS(w)
-    if pos and not ok(vs.GetWSImage(w)): vs.CreateWSImage(w, pos)
-    return w
+    R = "='%s'.'%%s'" % REC
+    return BIB._planilha(nome, 'LISTA DE CORTE - STEEL FRAME', "(R IN ['%s']) & ('%s'.'Painel'<>'')" % (REC, REC),
+                       (('Fun\u00e7\u00e3o', R % 'Funcao'), ('Fabricante', R % 'Fabricante'), ('Perfil', R % 'Perfil'), ('kg/m', R % 'kg/m'), ('Comprimento (mm)', R % 'Comprimento mm'),
+                        ('Quantidade', '=COUNT'), ('Comprimento total (m)', R % 'Comprimento mm' + '/1000'), ('Peso total (kg)', R % 'Peso kg')),
+                       (1, 3, 5), (7, 8), (110, 95, 130, 50, 85, 75, 95, 80), pos)

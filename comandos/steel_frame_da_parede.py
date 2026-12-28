@@ -6,7 +6,8 @@ import vs
 PASTA = os.path.join(os.environ['APPDATA'], 'Nemetschek', 'Vectorworks', '2027', 'Plug-ins', 'Perfis-BR', 'vwx_perfis')
 if PASTA not in sys.path:
     sys.path.insert(0, PASTA)
-import lsf_vwx
+import biblioteca, lsf_vwx
+importlib.reload(biblioteca)
 importlib.reload(lsf_vwx)
 
 ok = lsf_vwx.ok
@@ -43,6 +44,7 @@ def principal():
     for i, w in enumerate(W, 1):
         pecas += len(lsf_vwx.gerar(w, painel='P%02d' % (n + i))[1])
     lsf_vwx.planilha()
+    biblioteca.quantitativo()
     vs.ReDrawAll()
     return pecas
 
