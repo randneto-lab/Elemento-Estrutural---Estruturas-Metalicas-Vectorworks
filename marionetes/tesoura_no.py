@@ -68,13 +68,13 @@ def RunNode(self):
 		if not achou: raise ValueError('Perfil fora da biblioteca do desenho: '+nome)
 		f=lambda c: num(vs.GetRField(achou[0],REC,c))
 		return dict(d=f('Altura mm'),bf=f('Largura mm'),tw=f('Alma mm'),tf=f('Mesa mm'),kgm=f('kg/m'),nome=vs.GetRField(achou[0],REC,'Perfil'),fab='GERDAU')
-	pa=self.Params; v_=lambda p: float(pa.__getattribute__(p).value)
+	pa=self.Params; v_=lambda p: float(getattr(pa,p).value)
 	try:
 		VAO,ESP,Q=v_('vao')*1000,v_('esp')*1000,int(pa.qtd.value)
 		if not 1<=Q<=100: raise ValueError('Quantidade de tesouras: use de 1 a 100')
 		if not 500<=ESP<=20000: raise ValueError('Espacamento: use de 0,5 a 20 m')
 		if min(v_('cp'),v_('sc'),v_('vento'),v_('folga'))<0: raise ValueError('Cargas e chapa de ligacao: use valores positivos')
-		R=tesoura(VAO,v_('incl')/100,v_('h0'),int(pa.n.value),TIPOS[int(pa.tipo.value)],[secao(str(pa.__getattribute__(p).value),v_('folga'),lib) for p in('pbs','pbi','pmo','pdi')],ESP,v_('cp'),v_('sc'),v_('vento'))
+		R=tesoura(VAO,v_('incl')/100,v_('h0'),int(pa.n.value),TIPOS[int(pa.tipo.value)],[secao(str(getattr(pa,p).value),v_('folga'),lib) for p in('pbs','pbi','pmo','pdi')],ESP,v_('cp'),v_('sc'),v_('vento'))
 	except ValueError as e:
 		texto('TESOURA: '+str(e),6000); pa.obj.value=saida; return
 	Z0=v_('cota')*1000
