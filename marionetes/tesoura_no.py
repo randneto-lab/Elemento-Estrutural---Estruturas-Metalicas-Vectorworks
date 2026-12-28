@@ -109,6 +109,17 @@ def RunNode(self):
 				m=len(ext)
 				for c,t in(('Fabricante',s['fab']),('Familia','Tesoura'),('Perfil',s['nome'][1:] if m==2 else s['nome']),('kg/m',br(s['kgm']/m)),('Altura mm',br(s['ymax']-s['ymin'],1)),('Largura mm',br((s['xmax']-s['xmin']-(v_('folga') if m==2 else 0))/m,1)),('Area cm2',br(s['A']/100/m,3)),('Aco','A definir no projeto'),('Origem do peso',s['origem']),('Fonte','Biblioteca do desenho' if s['fab']=='GERDAU' else 'Medidas informadas'),('Painel',etiq),('Funcao',fn),('Comprimento mm','%d'%round(L)),('Peso kg',br(s['kgm']/m*L/1000,3))): vs.SetRField(h,REC,c,t)
 				saida.append(h)
+	# ---- planta: em Top/Plan o objeto mostra so o que e 2D; faixa do banzo superior e posicao dos nos
+	bs=R['S']['Banzo superior']; m0,m1=bs['xmin'],bs['xmax']
+	for k in range(Q):
+		vs.BeginGroup(); vs.ClosePoly(); vs.BeginPoly()
+		for x,y in((0,m0),(VAO,m0),(VAO,m1),(0,m1)): vs.AddPoint((x*K,(y+k*ESP)*K))
+		vs.EndPoly(); L2=[vs.LNewObj()]
+		for x in R['g']['X'][1:-1]:
+			e=30. if abs(x-VAO/2)<1 else 0.      # cumeeira com traco maior
+			vs.MoveTo((x*K,(m0-e+k*ESP)*K)); vs.LineTo((x*K,(m1+e+k*ESP)*K)); L2.append(vs.LNewObj())
+		for h in L2: vs.SetPlanarRef(h,0); vs.SetClass(h,'Tesoura-Banzos'); porclasse(h)
+		vs.EndGroup(); h=vs.LNewObj(); vs.SetPlanarRef(h,0); vs.SetClass(h,'Tesoura-Banzos'); saida.append(h)
 	GR=R['grupos']; area=VAO*ESP/1e6; av=[]
 	for k in GRUPOS:
 		if k in GR and not GR[k]['ok']: av.append('%s: esbeltez %.0f'%(k,max(GR[k]['lc'],GR[k]['lt'])))

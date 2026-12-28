@@ -161,7 +161,7 @@ def _planilha(nome, titulo, criterio, colunas, agrupar, somar, larguras, pos):
         w = vs.CreateWS(nome, 4, len(colunas))
     N = len(colunas); C = lambda l, c, t: vs.SetWSCellFormulaN(w, l, c, l, c, t)
     C(1, 1, titulo)
-    vs.SetWSCellFormulaN(w, 3, 0, 3, 0, '=DATABASE(%s)' % criterio)
+    vs.SetWSCellFormulaN(w, 3, 0, 3, 0, '=DATABASE((INOBJECT & %s))' % criterio)      # INOBJECT: ve tambem as pecas dentro das Marionetes
     for i, (t, f) in enumerate(colunas, 1):
         C(2, i, t); C(3, i, f)
     vs.RemoveAllWSColumnOperators(w, 3, -1)

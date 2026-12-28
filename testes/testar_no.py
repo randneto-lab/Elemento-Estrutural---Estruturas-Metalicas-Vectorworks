@@ -20,7 +20,7 @@ def rodar(**k):
     exec(open(os.path.join(R, 'marionetes', 'tesoura_metalica.py'), encoding='utf-8').read(), G)
     for a, b in k.items(): getattr(G['Params'], a).value = b
     G['RunNode'](types.SimpleNamespace(Params=G['Params'])); return G['Params'].obj.value, [a[0] for n, a in v.log if n == 'CreateText']
-o, t = rodar(); assert len(o) == 49 and '315 kg' in t[0], (len(o), t)
+o, t = rodar(); assert len(o) == 50 and '315 kg' in t[0], (len(o), t)
 for k in (dict(tipo=1, h0=0.), dict(tipo=2, vento=.5, qtd=3), dict(pbs='TQ 50x50x3', pdi='TC 48,3x3', legenda=False)): assert len(rodar(**k)[0]) > 10
 for k in (dict(pbs='abc'), dict(n=1), dict(pbs='W 999x1'), dict(esp=0.), dict(vao=0.)): o, t = rodar(**k); assert len(o) == 1 and t[0].startswith('TESOURA: '), t
 print('no ok')

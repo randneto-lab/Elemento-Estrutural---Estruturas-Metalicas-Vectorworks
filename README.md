@@ -37,7 +37,12 @@ Selecione as paredes na camada ativa e rode o comando. Cada parede vira um paine
 
 ## Marionete: tesoura metálica
 
-Num nó de Marionete, cole `marionetes/tesoura_metalica.py` e converta em Marionette Object. Os parâmetros ficam na paleta de informações.
+1. Crie um nó de Marionete, clique em Edit e cole `marionetes/tesoura_metalica.py`.
+2. Dê nome ao nó (sem nome, os campos não aparecem no objeto).
+3. Botão direito no nó: **Wrap Marionette Network**. Botão direito no Wrapper: **Convert to Object Node**.
+4. Mude os valores na paleta de informações.
+
+Em planta (Top/Plan) aparece a faixa do banzo superior com os nós; a treliça se vê na frontal ou em isométrica.
 
 - **Forma:** Pratt, Howe ou Warren com montantes; vão, inclinação, altura no apoio (0 = triangular), painéis por água, quantidade e espaçamento.
 - **Perfis:** nome da biblioteca (`W 150x13,0`) ou medidas em mm: `L 50x5`, `2L 50x5`, `U 100x50x3`, `Ue 100x50x17x3`, `2U`, `TQ 50x50x3`, `TC 48,3x3`.
