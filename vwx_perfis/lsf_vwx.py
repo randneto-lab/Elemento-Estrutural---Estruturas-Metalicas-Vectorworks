@@ -102,10 +102,10 @@ def gerar(w, perfil='SULMODULOS 90', t=.95, esp=400., painel='P01'):
         vs.ResetObject(m); feitos.append((fn, round(x), round(y), round(z), round(comp), round(km*comp/1000, 3)))
     return W, feitos
 
-def planilha(nome='Lista de corte LSF', pos=None):
+def planilha(nome='Lista de corte LSF', pos=None, titulo='LISTA DE CORTE - STEEL FRAME', painel='P*'):
     """lista de corte: agrupa por funcao, perfil e comprimento, com kg/m e peso"""
     R = "='%s'.'%%s'" % REC
-    return BIB._planilha(nome, 'LISTA DE CORTE - STEEL FRAME', "(R IN ['%s']) & ('%s'.'Painel'<>'')" % (REC, REC),
+    return BIB._planilha(nome, titulo, "(R IN ['%s']) & ('%s'.'Painel'='%s')" % (REC, REC, painel),
                        (('Fun\u00e7\u00e3o', R % 'Funcao'), ('Fabricante', R % 'Fabricante'), ('Perfil', R % 'Perfil'), ('kg/m', R % 'kg/m'), ('Comprimento (mm)', R % 'Comprimento mm'),
                         ('Quantidade', '=COUNT'), ('Comprimento total (m)', R % 'Comprimento mm' + '/1000'), ('Peso total (kg)', R % 'Peso kg')),
                        (1, 3, 5), (7, 8), (110, 95, 130, 50, 85, 75, 95, 80), pos)

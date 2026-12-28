@@ -12,6 +12,8 @@ Perfis metálicos de fabricantes brasileiros para o Vectorworks 2027 (Windows), 
 | `vwx_perfis/instalar_perfis.py` | Coloca os perfis na janela Select Steel Shape |
 | `vwx_perfis/biblioteca.py` | Pastas por fabricante, símbolos, registro, IFC e quantitativo |
 | `vwx_perfis/lsf_vwx.py` | Steel frame: lê a parede, cria as peças e a lista de corte |
+| `marionetes/tesoura_metalica.py` | Tesoura de duas águas paramétrica (código para colar no nó) |
+| `vwx_perfis/tesoura_calc.py` | Cálculo da tesoura em Python puro; `ferramentas/montar_marionetes.py` junta cálculo e nó |
 | `comandos/` | Scripts dos comandos de menu: criar biblioteca, atualizar peças, steel frame da parede |
 | `testes/` | Testes que rodam fora do Vectorworks |
 
@@ -32,6 +34,17 @@ Perfis metálicos de fabricantes brasileiros para o Vectorworks 2027 (Windows), 
 ## Usar o steel frame
 
 Selecione as paredes na camada ativa e rode o comando. Cada parede vira um painel (P01, P02...) com guias, montantes a cada 400 mm, ombreiras e vergas. As peças recebem o registro `Perfil estrutural BR`, e a planilha `Lista de corte LSF` soma comprimento e peso. Rodar de novo na mesma parede cria outro painel; apague o anterior antes.
+
+## Marionete: tesoura metálica
+
+Num nó de Marionete, cole `marionetes/tesoura_metalica.py` e converta em Marionette Object. Os parâmetros ficam na paleta de informações.
+
+- **Forma:** Pratt, Howe ou Warren com montantes; vão, inclinação, altura no apoio (0 = triangular), painéis por água, quantidade e espaçamento.
+- **Perfis:** nome da biblioteca (`W 150x13,0`) ou medidas em mm: `L 50x5`, `2L 50x5`, `U 100x50x3`, `Ue 100x50x17x3`, `2U`, `TQ 50x50x3`, `TC 48,3x3`.
+- **Esforços:** treliça de nós rotulados, com permanente (mais o peso da tesoura), sobrecarga e sucção do vento, valores característicos. As cargas iniciais são só exemplo.
+- **Avisos:** esbeltez acima de 200 (compressão) ou 300 (tração), com comprimento entre nós e o menor raio de giração, e diagonais fora de 30 a 60 graus.
+- **Não verifica:** resistência das barras, ligações, flambagem do banzo fora do plano entre contenções, flecha, nem combinações de norma. Isso cabe ao responsável técnico.
+- **Registros:** cada peça recebe `Perfil estrutural BR`; a tesoura recebe `Tesoura metalica BR` e IFC (`IfcElementAssembly`, tipo TRUSS).
 
 ## Origem dos pesos
 
