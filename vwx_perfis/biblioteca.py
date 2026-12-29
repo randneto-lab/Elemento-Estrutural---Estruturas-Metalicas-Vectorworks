@@ -95,6 +95,26 @@ def gerdau(csv_texto):
     return n
 
 
+def arcelormittal(csv_texto):
+    """cria ARCELORMITTAL > cantoneiras, U laminado, U dobrado e U enrijecido"""
+    import tesoura_calc as T
+    k = unidade(); registro(); mae = pasta('ARCELORMITTAL'); n = 0
+    nomes = {'Cantoneira metrica': 'Cantoneiras metricas', 'Cantoneira polegada': 'Cantoneiras polegadas', 'U laminado': 'U laminados', 'U dobrado': 'U dobrados', 'U enrijecido': 'U enrijecidos'}
+    for r in csv.DictReader(csv_texto.splitlines(), delimiter=';'):
+        fam = r['familia']; sub = pasta('ARCELORMITTAL - '+nomes[fam], mae); q = T.secao(r['secao']); m = [num(x) for x in r['secao'].split(' ')[1].split('x')]
+        nome = 'ARCELORMITTAL %s - %s kg/m' % (r['perfil'], r['kg_m'])
+        if not ok(vs.GetObject(nome)):
+            vs.BeginSym(nome); vs.ClosePoly(); vs.BeginPoly()
+            for x, y in q['polis'][0][0]: vs.AddPoint((x*k, y*k))
+            vs.EndPoly(); vs.EndSym()
+        s = vs.GetObject(nome); alma = m[2] if fam == 'U laminado' else m[-1]; mesa = m[-1]
+        gravar(s, {'Fabricante': 'ARCELORMITTAL', 'Familia': fam, 'Perfil': r['perfil'], 'kg/m': r['kg_m'], 'Altura mm': br(m[0]), 'Largura mm': br(m[0] if fam[:4] == 'Cant' else m[1]),
+                   'Alma mm': br(alma), 'Mesa mm': br(mesa), 'Area cm2': br(num(r['kg_m'])/.785, 2), 'Aco': 'Conforme pedido', 'Origem do peso': 'Catalogo do fabricante',
+                   'Fonte': 'Catalogo Perfil UDC ArcelorMittal' if fam in ('U dobrado', 'U enrijecido') else 'Catalogo Barras e Perfis ArcelorMittal'})
+        vs.InsertSymbolInFolder(sub, s); n += 1
+    return n
+
+
 # ---------- pecas do desenho
 
 def perfil_da_peca(h):

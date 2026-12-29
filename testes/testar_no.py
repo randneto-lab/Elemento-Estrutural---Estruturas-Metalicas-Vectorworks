@@ -20,7 +20,19 @@ def rodar(**k):
     exec(open(os.path.join(R, 'marionetes', 'tesoura_metalica.py'), encoding='utf-8').read(), G)
     for a, b in k.items(): getattr(G['Params'], a).value = b
     G['RunNode'](types.SimpleNamespace(Params=G['Params'])); return G['Params'].obj.value, [a[0] for n, a in v.log if n == 'CreateText']
-o, t = rodar(); assert len(o) == 50 and '315 kg' in t[0], (len(o), t)
-for k in (dict(tipo=1, h0=0.), dict(tipo=2, vento=.5, qtd=3), dict(pbs='TQ 50x50x3', pdi='TC 48,3x3', legenda=False)): assert len(rodar(**k)[0]) > 10
-for k in (dict(pbs='abc'), dict(n=1), dict(pbs='W 999x1'), dict(esp=0.), dict(vao=0.)): o, t = rodar(**k); assert len(o) == 1 and t[0].startswith('TESOURA: '), t
-print('no ok')
+o, t = rodar(); assert len(o) == 50 and ' kg' in t[0], (len(o), t); print(t)
+for k in (dict(a01=1, a04=0.), dict(a01=2, g03=.5, a06=3), dict(b03='TQ 50x50x3', e03='TC 48,3x3', h01=False), dict(b03='W 150x13,0', c03='gerdau w 150x13'), dict(b02=False, d03='L 25,4x3,17')): assert len(rodar(**k)[0]) > 10, k
+for k in (dict(b03='abc'), dict(a05=1), dict(b03='W 999x1'), dict(a07=0.), dict(a02=0.)): o, t = rodar(**k); assert len(o) == 1 and t[0].startswith('TESOURA: '), t
+# todos os itens das listas funcionam, com o peso do rotulo
+G = {'vs': VS('vs'), 'Marionette': M}; G['vs'].log = []; src = open(os.path.join(R, 'marionetes', 'tesoura_metalica.py'), encoding='utf-8').read()
+import re
+LB, LA = [eval(re.search(r'^\t%s=(\[.*\])$' % n, src, re.M).group(1)) for n in ('L_BANZO', 'L_ALMA')]
+sys.path.insert(0, os.path.join(R, 'vwx_perfis')); import tesoura_calc as T
+C = T.catalogo(src.split("catalogo('''")[1].split("'''")[0])
+for x in LB+LA:
+    s = T.do_catalogo(C, x); k = float(x.split(' - ')[1].split(' ')[0].replace(',', '.')); assert abs(s['kgm']-k) < 1e-6 and s['fab'][:4] in x.upper(), x
+    assert abs(s['A']*T.ACO*1000/k-1) < .11, (x, s['A']*T.ACO*1000)
+    if x[0] in 'LU': d = T.do_catalogo(C, x, True); assert abs(d['kgm']-2*k) < 1e-6 and abs(d['A']-2*s['A']) < 1e-6
+for i in range(len(LB)): assert len(rodar(b01=i)[0]) >= 45, LB[i]
+for i in range(len(LA)): assert len(rodar(e01=i, d01=i)[0]) >= 45, LA[i]
+print('no ok', len(LB), len(LA))

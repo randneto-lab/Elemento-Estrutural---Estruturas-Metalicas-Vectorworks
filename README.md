@@ -8,7 +8,7 @@ Perfis metálicos de fabricantes brasileiros para o Vectorworks 2027 (Windows), 
 
 | Pasta | O que tem |
 |---|---|
-| `dados/` | 88 perfis W e HP da Gerdau: medidas, área e kg/m do catálogo |
+| `dados/` | 88 perfis W e HP da Gerdau e 207 da ArcelorMittal (cantoneiras, U laminado, U dobrado e U enrijecido), com kg/m do catálogo |
 | `vwx_perfis/instalar_perfis.py` | Coloca os perfis na janela Select Steel Shape |
 | `vwx_perfis/biblioteca.py` | Pastas por fabricante, símbolos, registro, IFC e quantitativo |
 | `vwx_perfis/lsf_vwx.py` | Steel frame: lê a parede, cria as peças e a lista de corte |
@@ -26,7 +26,7 @@ Perfis metálicos de fabricantes brasileiros para o Vectorworks 2027 (Windows), 
 
 ## Biblioteca, registro e IFC
 
-- **Pastas:** `GERDAU` (Perfis W; Perfis HP e W (H)) e `SULMODULOS` (Montantes Ue; Guias U).
+- **Pastas:** `ARCELORMITTAL` (cinco famílias), `GERDAU` (Perfis W; Perfis HP e W (H)) e `SULMODULOS` (Montantes Ue; Guias U).
 - **Registro `Perfil estrutural BR`:** fabricante, família, perfil, kg/m, medidas, área, aço, origem do peso, fonte, painel, função, comprimento e peso.
 - **IFC:** peças de steel frame são `IfcMember`; as demais mantêm a entidade que o Vectorworks define. Recebem o conjunto comum da entidade, `Pset_ManufacturerTypeInformation` e `Perfil_Estrutural_BR`, com o peso linear.
 - **Depois de mudar perfil ou comprimento,** rode o comando de atualizar peças: registro e IFC não se atualizam sozinhos.
@@ -45,7 +45,7 @@ Selecione as paredes na camada ativa e rode o comando. Cada parede vira um paine
 Em planta (Top/Plan) aparece a faixa do banzo superior com os nós; a treliça se vê na frontal ou em isométrica.
 
 - **Forma:** Pratt, Howe ou Warren com montantes; vão, inclinação, altura no apoio (0 = triangular), painéis por água, quantidade e espaçamento.
-- **Perfis:** nome da biblioteca (`W 150x13,0`) ou medidas em mm: `L 50x5`, `2L 50x5`, `U 100x50x3`, `Ue 100x50x17x3`, `2U`, `TQ 50x50x3`, `TC 48,3x3`.
+- **Perfis:** lista suspensa por grupo de barras com os perfis usuais (ArcelorMittal e Gerdau), opção Duplo (duas peças separadas pela chapa) e campo Outro perfil, que vale no lugar da lista: qualquer nome dos catálogos ou medidas em mm (`L 50x5`, `U 100x50x3`, `Ue 100x50x17x3`, `TQ 50x50x3`, `TC 48,3x3`). O Vectorworks limita o tamanho das listas; por isso elas não trazem os 295 perfis.
 - **Esforços:** treliça de nós rotulados, com permanente (mais o peso da tesoura), sobrecarga e sucção do vento, valores característicos. As cargas iniciais são só exemplo.
 - **Avisos:** esbeltez acima de 200 (compressão) ou 300 (tração), com comprimento entre nós e o menor raio de giração, e diagonais fora de 30 a 60 graus.
 - **Não verifica:** resistência das barras, ligações, flambagem do banzo fora do plano entre contenções, flecha, nem combinações de norma. Isso cabe ao responsável técnico.
@@ -54,6 +54,7 @@ Em planta (Top/Plan) aparece a faixa do banzo superior com os nós; a treliça s
 ## Origem dos pesos
 
 - **Gerdau W e HP:** kg/m publicado no catálogo Perfis Estruturais Gerdau.
+- **ArcelorMittal:** kg/m publicado nos catálogos Barras e Perfis e Perfil UDC (este em kg/6 m, dividido por 6). Do UDC entraram só as espessuras 2,00, 2,25, 2,65 e 3,00 mm. O U laminado é desenhado com aba de espessura média, calculada pelo peso.
 - **Sulmódulos 90 x 0,95:** kg/m **calculado** pela seção com aço de 7,85 t/m³ e cantos vivos: 1,43 (montante) e 1,27 (guia). Não é valor publicado pelo fabricante.
 
 ## Situação

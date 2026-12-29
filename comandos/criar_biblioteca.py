@@ -10,6 +10,11 @@ if PASTA not in sys.path:
 import biblioteca
 importlib.reload(biblioteca)
 
-with open(os.path.join(RAIZ, 'dados', 'gerdau_w_hp.csv'), encoding='utf-8') as f:
-    n = biblioteca.gerdau(f.read())
-vs.AlrtDialog('%d perfis Gerdau na biblioteca.' % n)
+def ler(nome):
+    with open(os.path.join(RAIZ, 'dados', nome), encoding='utf-8') as f:
+        return f.read()
+
+
+n = biblioteca.gerdau(ler('gerdau_w_hp.csv'))
+m = biblioteca.arcelormittal(ler('arcelormittal.csv'))
+vs.AlrtDialog('Biblioteca: %d perfis Gerdau e %d ArcelorMittal.' % (n, m))

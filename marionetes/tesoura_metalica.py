@@ -1,25 +1,33 @@
 @Marionette.NodeDefinition
 class Params(metaclass = Marionette.OrderedClass):
 	this = Marionette.Node( 'Tesoura metalica' )
-	this.SetDescription( 'Tesoura de duas aguas. Perfil: nome da biblioteca (W 150x13,0) ou medidas em mm: L 50x5, 2L 50x5, U 100x50x3, Ue 100x50x17x3, 2U, TQ 50x50x3, TC 48,3x3. Esforcos de trelica com cargas caracteristicas; nao substitui o dimensionamento.' )
+	this.SetDescription( 'Tesoura de duas aguas. Perfis nas listas dos fabricantes; o campo Outro perfil, se preenchido, vale no lugar da lista: nome do catalogo ou medidas em mm (L 50x5, U 100x50x3, Ue 100x50x17x3, TQ 50x50x3, TC 48,3x3). Esforcos de trelica com cargas caracteristicas; nao substitui o dimensionamento.' )
 	this.SetListAbsorb()
-	tipo = Marionette.OIPControl( 'Tipo', Marionette.WidgetType.Popup, 0, ['Pratt', 'Howe', 'Warren com montantes'])
-	vao = Marionette.OIPControl( 'Vao (m)', Marionette.WidgetType.Real, 12)
-	incl = Marionette.OIPControl( 'Inclinacao (%)', Marionette.WidgetType.Real, 15)
-	h0 = Marionette.OIPControl( 'Altura no apoio (mm), 0 = triangular', Marionette.WidgetType.Real, 800)
-	n = Marionette.OIPControl( 'Paineis por agua', Marionette.WidgetType.Int, 5)
-	pbs = Marionette.OIPControl( 'Perfil banzo superior', Marionette.WidgetType.Text, '2L 50x5')
-	pbi = Marionette.OIPControl( 'Perfil banzo inferior', Marionette.WidgetType.Text, '2L 50x5')
-	pmo = Marionette.OIPControl( 'Perfil montantes', Marionette.WidgetType.Text, '2L 40x4')
-	pdi = Marionette.OIPControl( 'Perfil diagonais', Marionette.WidgetType.Text, '2L 40x4')
-	folga = Marionette.OIPControl( 'Chapa de ligacao, perfil duplo (mm)', Marionette.WidgetType.Real, 8)
-	qtd = Marionette.OIPControl( 'Quantidade de tesouras', Marionette.WidgetType.Int, 1)
-	esp = Marionette.OIPControl( 'Espacamento entre tesouras (m)', Marionette.WidgetType.Real, 6)
-	cota = Marionette.OIPControl( 'Altura do banzo inferior (m)', Marionette.WidgetType.Real, 0)
-	cp = Marionette.OIPControl( 'Carga permanente, sem a tesoura (kN/m2)', Marionette.WidgetType.Real, 0.2)
-	sc = Marionette.OIPControl( 'Sobrecarga (kN/m2)', Marionette.WidgetType.Real, 0.25)
-	vento = Marionette.OIPControl( 'Succao do vento (kN/m2)', Marionette.WidgetType.Real, 0)
-	legenda = Marionette.OIPControl( 'Mostrar legenda', Marionette.WidgetType.Bool, True)
+	a01 = Marionette.OIPControl( 'Tipo', Marionette.WidgetType.Popup, 0, ['Pratt', 'Howe', 'Warren com montantes'])
+	a02 = Marionette.OIPControl( 'Vao (m)', Marionette.WidgetType.Real, 12)
+	a03 = Marionette.OIPControl( 'Inclinacao (%)', Marionette.WidgetType.Real, 15)
+	a04 = Marionette.OIPControl( 'Altura no apoio (mm), 0 = triangular', Marionette.WidgetType.Real, 800)
+	a05 = Marionette.OIPControl( 'Paineis por agua', Marionette.WidgetType.Int, 5)
+	a06 = Marionette.OIPControl( 'Quantidade de tesouras', Marionette.WidgetType.Int, 1)
+	a07 = Marionette.OIPControl( 'Espacamento entre tesouras (m)', Marionette.WidgetType.Real, 6)
+	a08 = Marionette.OIPControl( 'Altura do banzo inferior (m)', Marionette.WidgetType.Real, 0)
+	b01 = Marionette.OIPControl( 'Perfil banzo superior', Marionette.WidgetType.Popup, 4, ['L 45x4 - 2,74 kg/m (Arcelor)', 'L 45x5 - 3,38 kg/m (Arcelor)', 'L 45x6 - 4,07 kg/m (Arcelor)', 'L 50x4 - 3,06 kg/m (Arcelor)', 'L 50x5 - 3,77 kg/m (Arcelor)', 'L 50x6 - 4,47 kg/m (Arcelor)', 'L 60x4 - 3,7 kg/m (Arcelor)', 'L 60x5 - 4,57 kg/m (Arcelor)', 'L 60x6 - 5,42 kg/m (Arcelor)', 'L 65x4 - 4,03 kg/m (Arcelor)', 'L 65x5 - 4,98 kg/m (Arcelor)', 'L 65x6 - 5,91 kg/m (Arcelor)', 'L 75x5 - 5,71 kg/m (Arcelor)', 'L 75x6 - 6,87 kg/m (Arcelor)', 'L 75x7 - 7,92 kg/m (Arcelor)', 'L 75x8 - 8,95 kg/m (Arcelor)', 'L 75x9 - 10,03 kg/m (Arcelor)', 'L 75x10 - 11 kg/m (Arcelor)', 'L 90x6 - 8,3 kg/m (Arcelor)', 'L 90x7 - 9,6 kg/m (Arcelor)', 'L 90x8 - 10,9 kg/m (Arcelor)', 'L 90x9 - 12,2 kg/m (Arcelor)', 'L 90x10 - 13,4 kg/m (Arcelor)', 'L 100x6 - 9,3 kg/m (Arcelor)', 'L 100x7 - 10,7 kg/m (Arcelor)', 'L 100x8 - 12,2 kg/m (Arcelor)', 'L 100x9 - 13,49 kg/m (Arcelor)', 'L 100x10 - 15 kg/m (Arcelor)', 'L 50,8x4,76 - 3,63 kg/m (Arcelor)', 'L 50,8x6,35 - 4,75 kg/m (Arcelor)', 'L 50,8x7,94 - 5,83 kg/m (Arcelor)', 'L 50,8x9,53 - 6,99 kg/m (Arcelor)', 'L 63,5x4,76 - 4,57 kg/m (Arcelor)', 'L 63,5x6,35 - 6,1 kg/m (Arcelor)', 'L 63,5x7,94 - 7,45 kg/m (Arcelor)', 'L 63,5x9,53 - 8,78 kg/m (Arcelor)', 'L 76,2x4,76 - 5,52 kg/m (Arcelor)', 'L 76,2x6,35 - 7,29 kg/m (Arcelor)', 'L 76,2x7,94 - 9,07 kg/m (Arcelor)', 'L 76,2x9,53 - 10,71 kg/m (Arcelor)', 'L 88,9x6,35 - 8,62 kg/m (Arcelor)', 'L 88,9x7,94 - 10,71 kg/m (Arcelor)', 'L 88,9x9,53 - 12,65 kg/m (Arcelor)', 'L 101,6x6,35 - 9,82 kg/m (Arcelor)', 'L 101,6x7,94 - 12,23 kg/m (Arcelor)', 'L 101,6x9,53 - 14,58 kg/m (Arcelor)', 'U 76,2 x 6,1 - 6,1 kg/m (Arcelor)', 'U 76,2 x 7,44 - 7,44 kg/m (Arcelor)', 'U 101,6 x 8,04 - 8,04 kg/m (Arcelor)', 'U 101,6 x 9,3 - 9,3 kg/m (Arcelor)', 'U 152,4 x 12,2 - 12,2 kg/m (Arcelor)', 'U 152,4 x 15,62 - 15,62 kg/m (Arcelor)', 'U 100x40x2 - 2,7 kg/m (Arcelor)', 'U 100x40x2,65 - 3,52 kg/m (Arcelor)', 'U 100x40x3 - 3,95 kg/m (Arcelor)', 'U 100x50x2 - 3,02 kg/m (Arcelor)', 'U 100x50x2,65 - 3,93 kg/m (Arcelor)', 'U 100x50x3 - 4,43 kg/m (Arcelor)', 'U 127x50x2 - 3,43 kg/m (Arcelor)', 'U 127x50x2,65 - 4,5 kg/m (Arcelor)', 'U 127x50x3 - 5,07 kg/m (Arcelor)', 'U 150x50x2 - 3,8 kg/m (Arcelor)', 'U 150x50x2,65 - 4,97 kg/m (Arcelor)', 'U 150x50x3 - 5,6 kg/m (Arcelor)', 'U 150x60x2 - 4,12 kg/m (Arcelor)', 'U 150x60x2,65 - 5,38 kg/m (Arcelor)', 'U 150x60x3 - 6,08 kg/m (Arcelor)', 'Ue 100x50x17x2 - 3,42 kg/m (Arcelor)', 'Ue 100x50x17x2,65 - 4,45 kg/m (Arcelor)', 'Ue 100x50x17x3 - 5,03 kg/m (Arcelor)', 'Ue 127x50x17x2 - 3,85 kg/m (Arcelor)', 'Ue 127x50x17x2,65 - 5 kg/m (Arcelor)', 'Ue 127x50x17x3 - 5,65 kg/m (Arcelor)', 'Ue 150x50x17x2 - 4,2 kg/m (Arcelor)', 'Ue 150x50x17x2,65 - 5,5 kg/m (Arcelor)', 'Ue 150x50x17x3 - 6,22 kg/m (Arcelor)', 'Ue 150x60x20x2 - 4,62 kg/m (Arcelor)', 'Ue 150x60x20x2,65 - 6,02 kg/m (Arcelor)', 'Ue 150x60x20x3 - 6,78 kg/m (Arcelor)', 'W 150x13,0 - 13,0 kg/m (Gerdau)', 'W 200x15,0 - 15,0 kg/m (Gerdau)', 'W 250x17,9 - 17,9 kg/m (Gerdau)', 'W 150x18,0 - 18,0 kg/m (Gerdau)', 'W 200x19,3 - 19,3 kg/m (Gerdau)', 'W 310x21,0 - 21,0 kg/m (Gerdau)', 'W 250x22,3 - 22,3 kg/m (Gerdau)', 'W 200x22,5 - 22,5 kg/m (Gerdau)', 'W 150x22,5 (H) - 22,5 kg/m (Gerdau)', 'W 310x23,8 - 23,8 kg/m (Gerdau)', 'W 150x24,0 - 24,0 kg/m (Gerdau)', 'W 250x25,3 - 25,3 kg/m (Gerdau)', 'W 200x26,6 - 26,6 kg/m (Gerdau)', 'W 310x28,3 - 28,3 kg/m (Gerdau)', 'W 250x28,4 - 28,4 kg/m (Gerdau)', 'W 150x29,8 (H) - 29,8 kg/m (Gerdau)', 'W 200x31,3 - 31,3 kg/m (Gerdau)', 'W 310x32,7 - 32,7 kg/m (Gerdau)', 'W 250x32,7 - 32,7 kg/m (Gerdau)', 'W 360x32,9 - 32,9 kg/m (Gerdau)'])
+	b02 = Marionette.OIPControl( 'Duplo banzo superior', Marionette.WidgetType.Bool, True)
+	b03 = Marionette.OIPControl( 'Outro perfil banzo superior', Marionette.WidgetType.Text, '')
+	c01 = Marionette.OIPControl( 'Perfil banzo inferior', Marionette.WidgetType.Popup, 4, ['L 45x4 - 2,74 kg/m (Arcelor)', 'L 45x5 - 3,38 kg/m (Arcelor)', 'L 45x6 - 4,07 kg/m (Arcelor)', 'L 50x4 - 3,06 kg/m (Arcelor)', 'L 50x5 - 3,77 kg/m (Arcelor)', 'L 50x6 - 4,47 kg/m (Arcelor)', 'L 60x4 - 3,7 kg/m (Arcelor)', 'L 60x5 - 4,57 kg/m (Arcelor)', 'L 60x6 - 5,42 kg/m (Arcelor)', 'L 65x4 - 4,03 kg/m (Arcelor)', 'L 65x5 - 4,98 kg/m (Arcelor)', 'L 65x6 - 5,91 kg/m (Arcelor)', 'L 75x5 - 5,71 kg/m (Arcelor)', 'L 75x6 - 6,87 kg/m (Arcelor)', 'L 75x7 - 7,92 kg/m (Arcelor)', 'L 75x8 - 8,95 kg/m (Arcelor)', 'L 75x9 - 10,03 kg/m (Arcelor)', 'L 75x10 - 11 kg/m (Arcelor)', 'L 90x6 - 8,3 kg/m (Arcelor)', 'L 90x7 - 9,6 kg/m (Arcelor)', 'L 90x8 - 10,9 kg/m (Arcelor)', 'L 90x9 - 12,2 kg/m (Arcelor)', 'L 90x10 - 13,4 kg/m (Arcelor)', 'L 100x6 - 9,3 kg/m (Arcelor)', 'L 100x7 - 10,7 kg/m (Arcelor)', 'L 100x8 - 12,2 kg/m (Arcelor)', 'L 100x9 - 13,49 kg/m (Arcelor)', 'L 100x10 - 15 kg/m (Arcelor)', 'L 50,8x4,76 - 3,63 kg/m (Arcelor)', 'L 50,8x6,35 - 4,75 kg/m (Arcelor)', 'L 50,8x7,94 - 5,83 kg/m (Arcelor)', 'L 50,8x9,53 - 6,99 kg/m (Arcelor)', 'L 63,5x4,76 - 4,57 kg/m (Arcelor)', 'L 63,5x6,35 - 6,1 kg/m (Arcelor)', 'L 63,5x7,94 - 7,45 kg/m (Arcelor)', 'L 63,5x9,53 - 8,78 kg/m (Arcelor)', 'L 76,2x4,76 - 5,52 kg/m (Arcelor)', 'L 76,2x6,35 - 7,29 kg/m (Arcelor)', 'L 76,2x7,94 - 9,07 kg/m (Arcelor)', 'L 76,2x9,53 - 10,71 kg/m (Arcelor)', 'L 88,9x6,35 - 8,62 kg/m (Arcelor)', 'L 88,9x7,94 - 10,71 kg/m (Arcelor)', 'L 88,9x9,53 - 12,65 kg/m (Arcelor)', 'L 101,6x6,35 - 9,82 kg/m (Arcelor)', 'L 101,6x7,94 - 12,23 kg/m (Arcelor)', 'L 101,6x9,53 - 14,58 kg/m (Arcelor)', 'U 76,2 x 6,1 - 6,1 kg/m (Arcelor)', 'U 76,2 x 7,44 - 7,44 kg/m (Arcelor)', 'U 101,6 x 8,04 - 8,04 kg/m (Arcelor)', 'U 101,6 x 9,3 - 9,3 kg/m (Arcelor)', 'U 152,4 x 12,2 - 12,2 kg/m (Arcelor)', 'U 152,4 x 15,62 - 15,62 kg/m (Arcelor)', 'U 100x40x2 - 2,7 kg/m (Arcelor)', 'U 100x40x2,65 - 3,52 kg/m (Arcelor)', 'U 100x40x3 - 3,95 kg/m (Arcelor)', 'U 100x50x2 - 3,02 kg/m (Arcelor)', 'U 100x50x2,65 - 3,93 kg/m (Arcelor)', 'U 100x50x3 - 4,43 kg/m (Arcelor)', 'U 127x50x2 - 3,43 kg/m (Arcelor)', 'U 127x50x2,65 - 4,5 kg/m (Arcelor)', 'U 127x50x3 - 5,07 kg/m (Arcelor)', 'U 150x50x2 - 3,8 kg/m (Arcelor)', 'U 150x50x2,65 - 4,97 kg/m (Arcelor)', 'U 150x50x3 - 5,6 kg/m (Arcelor)', 'U 150x60x2 - 4,12 kg/m (Arcelor)', 'U 150x60x2,65 - 5,38 kg/m (Arcelor)', 'U 150x60x3 - 6,08 kg/m (Arcelor)', 'Ue 100x50x17x2 - 3,42 kg/m (Arcelor)', 'Ue 100x50x17x2,65 - 4,45 kg/m (Arcelor)', 'Ue 100x50x17x3 - 5,03 kg/m (Arcelor)', 'Ue 127x50x17x2 - 3,85 kg/m (Arcelor)', 'Ue 127x50x17x2,65 - 5 kg/m (Arcelor)', 'Ue 127x50x17x3 - 5,65 kg/m (Arcelor)', 'Ue 150x50x17x2 - 4,2 kg/m (Arcelor)', 'Ue 150x50x17x2,65 - 5,5 kg/m (Arcelor)', 'Ue 150x50x17x3 - 6,22 kg/m (Arcelor)', 'Ue 150x60x20x2 - 4,62 kg/m (Arcelor)', 'Ue 150x60x20x2,65 - 6,02 kg/m (Arcelor)', 'Ue 150x60x20x3 - 6,78 kg/m (Arcelor)', 'W 150x13,0 - 13,0 kg/m (Gerdau)', 'W 200x15,0 - 15,0 kg/m (Gerdau)', 'W 250x17,9 - 17,9 kg/m (Gerdau)', 'W 150x18,0 - 18,0 kg/m (Gerdau)', 'W 200x19,3 - 19,3 kg/m (Gerdau)', 'W 310x21,0 - 21,0 kg/m (Gerdau)', 'W 250x22,3 - 22,3 kg/m (Gerdau)', 'W 200x22,5 - 22,5 kg/m (Gerdau)', 'W 150x22,5 (H) - 22,5 kg/m (Gerdau)', 'W 310x23,8 - 23,8 kg/m (Gerdau)', 'W 150x24,0 - 24,0 kg/m (Gerdau)', 'W 250x25,3 - 25,3 kg/m (Gerdau)', 'W 200x26,6 - 26,6 kg/m (Gerdau)', 'W 310x28,3 - 28,3 kg/m (Gerdau)', 'W 250x28,4 - 28,4 kg/m (Gerdau)', 'W 150x29,8 (H) - 29,8 kg/m (Gerdau)', 'W 200x31,3 - 31,3 kg/m (Gerdau)', 'W 310x32,7 - 32,7 kg/m (Gerdau)', 'W 250x32,7 - 32,7 kg/m (Gerdau)', 'W 360x32,9 - 32,9 kg/m (Gerdau)'])
+	c02 = Marionette.OIPControl( 'Duplo banzo inferior', Marionette.WidgetType.Bool, True)
+	c03 = Marionette.OIPControl( 'Outro perfil banzo inferior', Marionette.WidgetType.Text, '')
+	d01 = Marionette.OIPControl( 'Perfil montantes', Marionette.WidgetType.Popup, 1, ['L 40x3 - 1,84 kg/m (Arcelor)', 'L 40x4 - 2,42 kg/m (Arcelor)', 'L 40x5 - 2,97 kg/m (Arcelor)', 'L 45x3 - 2,09 kg/m (Arcelor)', 'L 45x4 - 2,74 kg/m (Arcelor)', 'L 45x5 - 3,38 kg/m (Arcelor)', 'L 45x6 - 4,07 kg/m (Arcelor)', 'L 50x3 - 2,33 kg/m (Arcelor)', 'L 50x4 - 3,06 kg/m (Arcelor)', 'L 50x5 - 3,77 kg/m (Arcelor)', 'L 50x6 - 4,47 kg/m (Arcelor)', 'L 60x4 - 3,7 kg/m (Arcelor)', 'L 60x5 - 4,57 kg/m (Arcelor)', 'L 60x6 - 5,42 kg/m (Arcelor)', 'L 65x4 - 4,03 kg/m (Arcelor)', 'L 65x5 - 4,98 kg/m (Arcelor)', 'L 65x6 - 5,91 kg/m (Arcelor)', 'L 25,4x3,17 - 1,19 kg/m (Arcelor)', 'L 25,4x4,76 - 1,73 kg/m (Arcelor)', 'L 25,4x6,35 - 2,22 kg/m (Arcelor)', 'L 31,75x3,17 - 1,53 kg/m (Arcelor)', 'L 31,75x4,76 - 2,22 kg/m (Arcelor)', 'L 31,75x6,35 - 2,86 kg/m (Arcelor)', 'L 38,1x3,17 - 1,84 kg/m (Arcelor)', 'L 38,1x4,76 - 2,69 kg/m (Arcelor)', 'L 38,1x6,35 - 3,5 kg/m (Arcelor)', 'L 44,45x3,17 - 2,16 kg/m (Arcelor)', 'L 44,45x4,76 - 3,17 kg/m (Arcelor)', 'L 44,45x6,35 - 4,14 kg/m (Arcelor)', 'L 50,8x3,17 - 2,46 kg/m (Arcelor)', 'L 50,8x4,76 - 3,63 kg/m (Arcelor)', 'L 50,8x6,35 - 4,75 kg/m (Arcelor)', 'L 63,5x4,76 - 4,57 kg/m (Arcelor)', 'L 63,5x6,35 - 6,1 kg/m (Arcelor)', 'U 50x25x2 - 1,45 kg/m (Arcelor)', 'U 50x25x2,65 - 1,85 kg/m (Arcelor)', 'U 50x25x3 - 2,07 kg/m (Arcelor)', 'U 75x40x2 - 2,3 kg/m (Arcelor)', 'U 75x40x2,65 - 3 kg/m (Arcelor)', 'U 75x40x3 - 3,37 kg/m (Arcelor)', 'U 100x40x2 - 2,7 kg/m (Arcelor)', 'U 100x40x2,65 - 3,52 kg/m (Arcelor)', 'U 100x40x3 - 3,95 kg/m (Arcelor)', 'U 100x50x2 - 3,02 kg/m (Arcelor)', 'U 100x50x2,65 - 3,93 kg/m (Arcelor)', 'U 100x50x3 - 4,43 kg/m (Arcelor)', 'Ue 75x40x15x2 - 2,65 kg/m (Arcelor)', 'Ue 75x40x15x2,65 - 3,42 kg/m (Arcelor)', 'Ue 75x40x15x3 - 3,87 kg/m (Arcelor)', 'Ue 100x40x15x2 - 3,05 kg/m (Arcelor)', 'Ue 100x40x15x2,65 - 3,95 kg/m (Arcelor)', 'Ue 100x40x15x3 - 4,47 kg/m (Arcelor)', 'Ue 100x50x17x2 - 3,42 kg/m (Arcelor)', 'Ue 100x50x17x2,65 - 4,45 kg/m (Arcelor)', 'Ue 100x50x17x3 - 5,03 kg/m (Arcelor)'])
+	d02 = Marionette.OIPControl( 'Duplo montantes', Marionette.WidgetType.Bool, True)
+	d03 = Marionette.OIPControl( 'Outro perfil montantes', Marionette.WidgetType.Text, '')
+	e01 = Marionette.OIPControl( 'Perfil diagonais', Marionette.WidgetType.Popup, 1, ['L 40x3 - 1,84 kg/m (Arcelor)', 'L 40x4 - 2,42 kg/m (Arcelor)', 'L 40x5 - 2,97 kg/m (Arcelor)', 'L 45x3 - 2,09 kg/m (Arcelor)', 'L 45x4 - 2,74 kg/m (Arcelor)', 'L 45x5 - 3,38 kg/m (Arcelor)', 'L 45x6 - 4,07 kg/m (Arcelor)', 'L 50x3 - 2,33 kg/m (Arcelor)', 'L 50x4 - 3,06 kg/m (Arcelor)', 'L 50x5 - 3,77 kg/m (Arcelor)', 'L 50x6 - 4,47 kg/m (Arcelor)', 'L 60x4 - 3,7 kg/m (Arcelor)', 'L 60x5 - 4,57 kg/m (Arcelor)', 'L 60x6 - 5,42 kg/m (Arcelor)', 'L 65x4 - 4,03 kg/m (Arcelor)', 'L 65x5 - 4,98 kg/m (Arcelor)', 'L 65x6 - 5,91 kg/m (Arcelor)', 'L 25,4x3,17 - 1,19 kg/m (Arcelor)', 'L 25,4x4,76 - 1,73 kg/m (Arcelor)', 'L 25,4x6,35 - 2,22 kg/m (Arcelor)', 'L 31,75x3,17 - 1,53 kg/m (Arcelor)', 'L 31,75x4,76 - 2,22 kg/m (Arcelor)', 'L 31,75x6,35 - 2,86 kg/m (Arcelor)', 'L 38,1x3,17 - 1,84 kg/m (Arcelor)', 'L 38,1x4,76 - 2,69 kg/m (Arcelor)', 'L 38,1x6,35 - 3,5 kg/m (Arcelor)', 'L 44,45x3,17 - 2,16 kg/m (Arcelor)', 'L 44,45x4,76 - 3,17 kg/m (Arcelor)', 'L 44,45x6,35 - 4,14 kg/m (Arcelor)', 'L 50,8x3,17 - 2,46 kg/m (Arcelor)', 'L 50,8x4,76 - 3,63 kg/m (Arcelor)', 'L 50,8x6,35 - 4,75 kg/m (Arcelor)', 'L 63,5x4,76 - 4,57 kg/m (Arcelor)', 'L 63,5x6,35 - 6,1 kg/m (Arcelor)', 'U 50x25x2 - 1,45 kg/m (Arcelor)', 'U 50x25x2,65 - 1,85 kg/m (Arcelor)', 'U 50x25x3 - 2,07 kg/m (Arcelor)', 'U 75x40x2 - 2,3 kg/m (Arcelor)', 'U 75x40x2,65 - 3 kg/m (Arcelor)', 'U 75x40x3 - 3,37 kg/m (Arcelor)', 'U 100x40x2 - 2,7 kg/m (Arcelor)', 'U 100x40x2,65 - 3,52 kg/m (Arcelor)', 'U 100x40x3 - 3,95 kg/m (Arcelor)', 'U 100x50x2 - 3,02 kg/m (Arcelor)', 'U 100x50x2,65 - 3,93 kg/m (Arcelor)', 'U 100x50x3 - 4,43 kg/m (Arcelor)', 'Ue 75x40x15x2 - 2,65 kg/m (Arcelor)', 'Ue 75x40x15x2,65 - 3,42 kg/m (Arcelor)', 'Ue 75x40x15x3 - 3,87 kg/m (Arcelor)', 'Ue 100x40x15x2 - 3,05 kg/m (Arcelor)', 'Ue 100x40x15x2,65 - 3,95 kg/m (Arcelor)', 'Ue 100x40x15x3 - 4,47 kg/m (Arcelor)', 'Ue 100x50x17x2 - 3,42 kg/m (Arcelor)', 'Ue 100x50x17x2,65 - 4,45 kg/m (Arcelor)', 'Ue 100x50x17x3 - 5,03 kg/m (Arcelor)'])
+	e02 = Marionette.OIPControl( 'Duplo diagonais', Marionette.WidgetType.Bool, True)
+	e03 = Marionette.OIPControl( 'Outro perfil diagonais', Marionette.WidgetType.Text, '')
+	f01 = Marionette.OIPControl( 'Chapa de ligacao, perfil duplo (mm)', Marionette.WidgetType.Real, 8)
+	g01 = Marionette.OIPControl( 'Carga permanente, sem a tesoura (kN/m2)', Marionette.WidgetType.Real, 0.2)
+	g02 = Marionette.OIPControl( 'Sobrecarga (kN/m2)', Marionette.WidgetType.Real, 0.25)
+	g03 = Marionette.OIPControl( 'Succao do vento (kN/m2)', Marionette.WidgetType.Real, 0)
+	h01 = Marionette.OIPControl( 'Mostrar legenda', Marionette.WidgetType.Bool, True)
 	obj = Marionette.PortOut('hObjs')
 	this.SetLinksObjects()
 
@@ -64,7 +72,7 @@ def RunNode(self):
 			d, m, w, f = b['d'], b['bf'], b['tw'], b['tf']
 			P = [([(-m/2, -d/2), (m/2, -d/2), (m/2, f-d/2), (w/2, f-d/2), (w/2, d/2-f), (m/2, d/2-f), (m/2, d/2), (-m/2, d/2), (-m/2, d/2-f), (-w/2, d/2-f), (-w/2, f-d/2), (-m/2, f-d/2)], 1)]
 			return _fecha(P, b['nome'], b['fab'], b['kgm'], 'Catalogo do fabricante')
-		r = re.match(r'^(2L|L|2U|U|2Ue|Ue|TQ|TR|TC)\s*([\d.,x ]+)$', t, re.I)
+		r = re.match(r'^(2L|L|2UL|UL|2U|U|2Ue|Ue|TQ|TR|TC)\s*([\d.,x ]+)$', t, re.I)
 		if not r:
 			raise ValueError('Perfil nao reconhecido: ' + texto)
 		k = r.group(1).upper()
@@ -83,6 +91,9 @@ def RunNode(self):
 		elif q == 'U':
 			a, c, e = _tres(v, 3, texto); cond = 2*e < a and e < c
 			base = [(g, 0), (g+c, 0), (g+c, e), (g+e, e), (g+e, a-e), (g+c, a-e), (g+c, a), (g, a)]; furo = None
+		elif q == 'UL':      # U laminado: abas com espessura media
+			a, c, e, f = _tres(v, 4, texto); cond = 2*f < a and e < c
+			base = [(g, 0), (g+c, 0), (g+c, f), (g+e, f), (g+e, a-f), (g+c, a-f), (g+c, a), (g, a)]; furo = None
 		elif q == 'UE':
 			a, c, l, e = _tres(v, 4, texto); cond = 2*l < a and 2*e < c and e < l
 			base = [(g, 0), (g+c, 0), (g+c, l), (g+c-e, l), (g+c-e, e), (g+e, e), (g+e, a-e), (g+c-e, a-e), (g+c-e, a-l), (g+c, a-l), (g+c, a), (g, a)]; furo = None
@@ -101,6 +112,31 @@ def RunNode(self):
 			P.append(([(-x, y) for x, y in base], 1))
 		nome = '%s %s' % (r.group(1).replace('l', 'L').replace('u', 'U').replace('t', 'T').replace('q', 'Q').replace('r', 'R').replace('c', 'C').replace('E', 'e'), 'x'.join(('%g' % z).replace('.', ',') for z in v))
 		return _fecha(P, nome, 'GENERICO', None, 'Calculado pela secao, aco 7,85')
+
+
+	def catalogo(linhas):
+		"""fabricante|perfil|secao ou medidas do W|kg/m -> {nome sem espacos: dados}"""
+		C = {}
+		for l in linhas.strip().split('\n'):
+			fab, nome, sec, k = l.strip().split('|'); C[nome.upper().replace(' ', '').replace('X', 'x')] = (fab, nome, sec, float(k.replace(',', '.')))
+		return C
+
+
+	def do_catalogo(C, texto, duplo=False, folga=8.):
+		"""secao de um perfil de fabricante, simples ou duplo; None se nao esta no catalogo"""
+		n = texto.upper().split(' - ')[0].strip()
+		for f in ('GERDAU', 'ARCELORMITTAL', 'ARCELOR'): n = n.replace(f, '')
+		n = n.replace(' ', '').replace('X', 'x')
+		if n[:1] == '2' and n[1:2] in 'LU': duplo, n = True, n[1:]
+		c = C.get(n) or C.get(n+',0')
+		if not c: return None
+		fab, nome, sec, k = c
+		if nome[0] in 'WH':      # W e HP: sempre simples
+			d, b, w, f = [float(z.replace(',', '.')) for z in sec.split('x')]
+			return secao(nome, folga, lambda t: dict(d=d, bf=b, tw=w, tf=f, kgm=k, nome=nome, fab=fab))
+		s = secao(('2' if duplo else '')+sec, folga)
+		s.update(nome=('2' if duplo else '')+nome, fab=fab, kgm=k*(2 if duplo else 1), origem='Catalogo do fabricante')
+		return s
 
 
 	def _tres(v, n, texto):
@@ -233,7 +269,6 @@ def RunNode(self):
 	K=float(vs.GetUnits()[3])/25.4
 	REC,RT='Perfil estrutural BR','Tesoura metalica BR'
 	br=lambda v,c=2: (('%.*f'%(c,v)).rstrip('0').rstrip('.') if c else '%.0f'%v).replace('.',',') or '0'
-	num=lambda s: float(str(s).replace('.','').replace(',','.') if ',' in str(s) else str(s) or 0)
 	CL={'Banzo superior':('Tesoura-Banzos',(120,135,150)),'Banzo inferior':('Tesoura-Banzos',(120,135,150)),'Montante':('Tesoura-Montantes',(165,175,185)),'Diagonal':('Tesoura-Diagonais',(200,150,85)),'Legenda':('Tesoura-Legenda',(0,0,0))}
 	ativa=vs.ActiveClass()
 	for c_,rgb in CL.values():
@@ -254,33 +289,324 @@ def RunNode(self):
 		o=[]
 		for x in (t if isinstance(t,(tuple,list)) else [t]): o+=flat(x) if isinstance(x,(tuple,list)) else [x]
 		return o
-	def lib(nome):
-		"perfil W da biblioteca do desenho, pelo registro do simbolo"
-		if nome[:2].upper() not in('W ','HP') and not nome.upper().startswith('GERDAU'): return None
-		alvo=nome.upper().replace('GERDAU','').split(' - ')[0].replace(' ','').replace('X','x'); achou=[]
-		def ver(h):
-			while ok(h):
-				t=vs.GetTypeN(h)
-				if t==92: ver(vs.FInFolder(h))
-				elif t==16 and vs.GetRField(h,REC,'Fabricante')=='GERDAU':
-					p=vs.GetRField(h,REC,'Perfil')
-					if p.upper().replace(' ','').replace('X','x') in(alvo,alvo+',0'): achou.append(h); return
-				if achou: return
-				h=vs.NextObj(h)
-		if ok(vs.GetObject(REC)): ver(vs.FSymDef())
-		if not achou: raise ValueError('Perfil fora da biblioteca do desenho: '+nome)
-		f=lambda c: num(vs.GetRField(achou[0],REC,c))
-		return dict(d=f('Altura mm'),bf=f('Largura mm'),tw=f('Alma mm'),tf=f('Mesa mm'),kgm=f('kg/m'),nome=vs.GetRField(achou[0],REC,'Perfil'),fab='GERDAU')
+	CAT=catalogo('''
+ARCELORMITTAL|L 40x3|L 40x3|1,84
+ARCELORMITTAL|L 40x4|L 40x4|2,42
+ARCELORMITTAL|L 40x5|L 40x5|2,97
+ARCELORMITTAL|L 45x3|L 45x3|2,09
+ARCELORMITTAL|L 45x4|L 45x4|2,74
+ARCELORMITTAL|L 45x5|L 45x5|3,38
+ARCELORMITTAL|L 45x6|L 45x6|4,07
+ARCELORMITTAL|L 50x3|L 50x3|2,33
+ARCELORMITTAL|L 50x4|L 50x4|3,06
+ARCELORMITTAL|L 50x5|L 50x5|3,77
+ARCELORMITTAL|L 50x6|L 50x6|4,47
+ARCELORMITTAL|L 60x4|L 60x4|3,7
+ARCELORMITTAL|L 60x5|L 60x5|4,57
+ARCELORMITTAL|L 60x6|L 60x6|5,42
+ARCELORMITTAL|L 65x4|L 65x4|4,03
+ARCELORMITTAL|L 65x5|L 65x5|4,98
+ARCELORMITTAL|L 65x6|L 65x6|5,91
+ARCELORMITTAL|L 75x5|L 75x5|5,71
+ARCELORMITTAL|L 75x6|L 75x6|6,87
+ARCELORMITTAL|L 75x7|L 75x7|7,92
+ARCELORMITTAL|L 75x8|L 75x8|8,95
+ARCELORMITTAL|L 75x9|L 75x9|10,03
+ARCELORMITTAL|L 75x10|L 75x10|11
+ARCELORMITTAL|L 90x6|L 90x6|8,3
+ARCELORMITTAL|L 90x7|L 90x7|9,6
+ARCELORMITTAL|L 90x8|L 90x8|10,9
+ARCELORMITTAL|L 90x9|L 90x9|12,2
+ARCELORMITTAL|L 90x10|L 90x10|13,4
+ARCELORMITTAL|L 100x6|L 100x6|9,3
+ARCELORMITTAL|L 100x7|L 100x7|10,7
+ARCELORMITTAL|L 100x8|L 100x8|12,2
+ARCELORMITTAL|L 100x9|L 100x9|13,49
+ARCELORMITTAL|L 100x10|L 100x10|15
+ARCELORMITTAL|L 100x12|L 100x12|17,8
+ARCELORMITTAL|L 12,7x3,17|L 12,7x3,17|0,55
+ARCELORMITTAL|L 15,87x2,5|L 15,87x2,5|0,57
+ARCELORMITTAL|L 15,87x3,17|L 15,87x3,17|0,71
+ARCELORMITTAL|L 19,05x2,5|L 19,05x2,5|0,7
+ARCELORMITTAL|L 19,05x3,17|L 19,05x3,17|0,87
+ARCELORMITTAL|L 22,22x3,17|L 22,22x3,17|1,04
+ARCELORMITTAL|L 25,4x3,17|L 25,4x3,17|1,19
+ARCELORMITTAL|L 25,4x4,76|L 25,4x4,76|1,73
+ARCELORMITTAL|L 25,4x6,35|L 25,4x6,35|2,22
+ARCELORMITTAL|L 31,75x3,17|L 31,75x3,17|1,53
+ARCELORMITTAL|L 31,75x4,76|L 31,75x4,76|2,22
+ARCELORMITTAL|L 31,75x6,35|L 31,75x6,35|2,86
+ARCELORMITTAL|L 38,1x3,17|L 38,1x3,17|1,84
+ARCELORMITTAL|L 38,1x4,76|L 38,1x4,76|2,69
+ARCELORMITTAL|L 38,1x6,35|L 38,1x6,35|3,5
+ARCELORMITTAL|L 44,45x3,17|L 44,45x3,17|2,16
+ARCELORMITTAL|L 44,45x4,76|L 44,45x4,76|3,17
+ARCELORMITTAL|L 44,45x6,35|L 44,45x6,35|4,14
+ARCELORMITTAL|L 50,8x3,17|L 50,8x3,17|2,46
+ARCELORMITTAL|L 50,8x4,76|L 50,8x4,76|3,63
+ARCELORMITTAL|L 50,8x6,35|L 50,8x6,35|4,75
+ARCELORMITTAL|L 50,8x7,94|L 50,8x7,94|5,83
+ARCELORMITTAL|L 50,8x9,53|L 50,8x9,53|6,99
+ARCELORMITTAL|L 63,5x4,76|L 63,5x4,76|4,57
+ARCELORMITTAL|L 63,5x6,35|L 63,5x6,35|6,1
+ARCELORMITTAL|L 63,5x7,94|L 63,5x7,94|7,45
+ARCELORMITTAL|L 63,5x9,53|L 63,5x9,53|8,78
+ARCELORMITTAL|L 76,2x4,76|L 76,2x4,76|5,52
+ARCELORMITTAL|L 76,2x6,35|L 76,2x6,35|7,29
+ARCELORMITTAL|L 76,2x7,94|L 76,2x7,94|9,07
+ARCELORMITTAL|L 76,2x9,53|L 76,2x9,53|10,71
+ARCELORMITTAL|L 76,2x12,7|L 76,2x12,7|14
+ARCELORMITTAL|L 88,9x6,35|L 88,9x6,35|8,62
+ARCELORMITTAL|L 88,9x7,94|L 88,9x7,94|10,71
+ARCELORMITTAL|L 88,9x9,53|L 88,9x9,53|12,65
+ARCELORMITTAL|L 101,6x6,35|L 101,6x6,35|9,82
+ARCELORMITTAL|L 101,6x7,94|L 101,6x7,94|12,23
+ARCELORMITTAL|L 101,6x9,53|L 101,6x9,53|14,58
+ARCELORMITTAL|L 101,6x12,7|L 101,6x12,7|19,05
+ARCELORMITTAL|L 101,6x15,87|L 101,6x15,87|23,36
+ARCELORMITTAL|L 127x7,94|L 127x7,94|15,33
+ARCELORMITTAL|L 127x9,53|L 127x9,53|18,31
+ARCELORMITTAL|L 127x12,7|L 127x12,7|24,11
+ARCELORMITTAL|U 76,2 x 6,1|UL 76,2x35,81x4,32x7,11|6,1
+ARCELORMITTAL|U 76,2 x 7,44|UL 76,2x38,05x6,55x7,12|7,44
+ARCELORMITTAL|U 101,6 x 8,04|UL 101,6x40,23x4,57x7,85|8,04
+ARCELORMITTAL|U 101,6 x 9,3|UL 101,6x41,83x6,27x7,7|9,3
+ARCELORMITTAL|U 152,4 x 12,2|UL 152,4x48,77x5,08x8,93|12,2
+ARCELORMITTAL|U 152,4 x 15,62|UL 152,4x51,66x7,98x8,86|15,62
+ARCELORMITTAL|U 45x17x2|U 45x17x2|1,11
+ARCELORMITTAL|U 45x17x2,25|U 45x17x2,25|1,24
+ARCELORMITTAL|U 45x17x2,65|U 45x17x2,65|1,42
+ARCELORMITTAL|U 45x17x3|U 45x17x3|1,58
+ARCELORMITTAL|U 50x25x2|U 50x25x2|1,45
+ARCELORMITTAL|U 50x25x2,25|U 50x25x2,25|1,61
+ARCELORMITTAL|U 50x25x2,65|U 50x25x2,65|1,85
+ARCELORMITTAL|U 50x25x3|U 50x25x3|2,07
+ARCELORMITTAL|U 68x30x2|U 68x30x2|1,88
+ARCELORMITTAL|U 68x30x2,25|U 68x30x2,25|2,1
+ARCELORMITTAL|U 68x30x2,65|U 68x30x2,65|2,43
+ARCELORMITTAL|U 68x30x3|U 68x30x3|2,73
+ARCELORMITTAL|U 75x40x2|U 75x40x2|2,3
+ARCELORMITTAL|U 75x40x2,25|U 75x40x2,25|2,58
+ARCELORMITTAL|U 75x40x2,65|U 75x40x2,65|3
+ARCELORMITTAL|U 75x40x3|U 75x40x3|3,37
+ARCELORMITTAL|U 92x30x2|U 92x30x2|2,27
+ARCELORMITTAL|U 92x30x2,25|U 92x30x2,25|2,53
+ARCELORMITTAL|U 92x30x2,65|U 92x30x2,65|2,93
+ARCELORMITTAL|U 92x30x3|U 92x30x3|3,3
+ARCELORMITTAL|U 98x25x2|U 98x25x2|2,2
+ARCELORMITTAL|U 98x25x2,25|U 98x25x2,25|2,45
+ARCELORMITTAL|U 98x25x2,65|U 98x25x2,65|2,85
+ARCELORMITTAL|U 98x25x3|U 98x25x3|3,2
+ARCELORMITTAL|U 100x40x2|U 100x40x2|2,7
+ARCELORMITTAL|U 100x40x2,25|U 100x40x2,25|3,02
+ARCELORMITTAL|U 100x40x2,65|U 100x40x2,65|3,52
+ARCELORMITTAL|U 100x40x3|U 100x40x3|3,95
+ARCELORMITTAL|U 100x50x2|U 100x50x2|3,02
+ARCELORMITTAL|U 100x50x2,25|U 100x50x2,25|3,37
+ARCELORMITTAL|U 100x50x2,65|U 100x50x2,65|3,93
+ARCELORMITTAL|U 100x50x3|U 100x50x3|4,43
+ARCELORMITTAL|U 120x30x2|U 120x30x2|2,7
+ARCELORMITTAL|U 120x30x2,25|U 120x30x2,25|3,02
+ARCELORMITTAL|U 120x30x2,65|U 120x30x2,65|3,52
+ARCELORMITTAL|U 120x30x3|U 120x30x3|3,95
+ARCELORMITTAL|U 120x40x2|U 120x40x2|3,02
+ARCELORMITTAL|U 120x40x2,25|U 120x40x2,25|3,37
+ARCELORMITTAL|U 120x40x2,65|U 120x40x2,65|3,93
+ARCELORMITTAL|U 120x40x3|U 120x40x3|4,43
+ARCELORMITTAL|U 127x50x2|U 127x50x2|3,43
+ARCELORMITTAL|U 127x50x2,25|U 127x50x2,25|3,85
+ARCELORMITTAL|U 127x50x2,65|U 127x50x2,65|4,5
+ARCELORMITTAL|U 127x50x3|U 127x50x3|5,07
+ARCELORMITTAL|U 150x50x2|U 150x50x2|3,8
+ARCELORMITTAL|U 150x50x2,25|U 150x50x2,25|4,25
+ARCELORMITTAL|U 150x50x2,65|U 150x50x2,65|4,97
+ARCELORMITTAL|U 150x50x3|U 150x50x3|5,6
+ARCELORMITTAL|U 150x60x2|U 150x60x2|4,12
+ARCELORMITTAL|U 150x60x2,25|U 150x60x2,25|4,62
+ARCELORMITTAL|U 150x60x2,65|U 150x60x2,65|5,38
+ARCELORMITTAL|U 150x60x3|U 150x60x3|6,08
+ARCELORMITTAL|U 200x50x2|U 200x50x2|4,58
+ARCELORMITTAL|U 200x50x2,25|U 200x50x2,25|5,13
+ARCELORMITTAL|U 200x50x2,65|U 200x50x2,65|6,02
+ARCELORMITTAL|U 200x50x3|U 200x50x3|6,78
+ARCELORMITTAL|U 200x75x2|U 200x75x2|5,37
+ARCELORMITTAL|U 200x75x2,25|U 200x75x2,25|6,02
+ARCELORMITTAL|U 200x75x2,65|U 200x75x2,65|7,05
+ARCELORMITTAL|U 200x75x3|U 200x75x3|7,97
+ARCELORMITTAL|U 300x75x2|U 300x75x2|6,93
+ARCELORMITTAL|U 300x75x2,25|U 300x75x2,25|7,78
+ARCELORMITTAL|U 300x75x2,65|U 300x75x2,65|9,13
+ARCELORMITTAL|U 300x75x3|U 300x75x3|10,32
+ARCELORMITTAL|Ue 50x25x10x2|Ue 50x25x10x2|1,63
+ARCELORMITTAL|Ue 50x25x10x2,25|Ue 50x25x10x2,25|1,8
+ARCELORMITTAL|Ue 50x25x10x2,65|Ue 50x25x10x2,65|2,12
+ARCELORMITTAL|Ue 50x25x10x3|Ue 50x25x10x3|2,4
+ARCELORMITTAL|Ue 70x40x17x2|Ue 70x40x17x2|2,57
+ARCELORMITTAL|Ue 70x40x17x2,25|Ue 70x40x17x2,25|2,92
+ARCELORMITTAL|Ue 70x40x17x2,65|Ue 70x40x17x2,65|3,3
+ARCELORMITTAL|Ue 70x40x17x3|Ue 70x40x17x3|3,7
+ARCELORMITTAL|Ue 75x25x15x2|Ue 75x25x15x2|2,18
+ARCELORMITTAL|Ue 75x25x15x2,25|Ue 75x25x15x2,25|2,42
+ARCELORMITTAL|Ue 75x25x15x2,65|Ue 75x25x15x2,65|2,78
+ARCELORMITTAL|Ue 75x25x15x3|Ue 75x25x15x3|3,15
+ARCELORMITTAL|Ue 75x40x15x2|Ue 75x40x15x2|2,65
+ARCELORMITTAL|Ue 75x40x15x2,25|Ue 75x40x15x2,25|2,95
+ARCELORMITTAL|Ue 75x40x15x2,65|Ue 75x40x15x2,65|3,42
+ARCELORMITTAL|Ue 75x40x15x3|Ue 75x40x15x3|3,87
+ARCELORMITTAL|Ue 90x60x20x2|Ue 90x60x20x2|3,67
+ARCELORMITTAL|Ue 90x60x20x2,25|Ue 90x60x20x2,25|4,1
+ARCELORMITTAL|Ue 90x60x20x2,65|Ue 90x60x20x2,65|4,77
+ARCELORMITTAL|Ue 90x60x20x3|Ue 90x60x20x3|5,32
+ARCELORMITTAL|Ue 100x40x15x2|Ue 100x40x15x2|3,05
+ARCELORMITTAL|Ue 100x40x15x2,25|Ue 100x40x15x2,25|3,38
+ARCELORMITTAL|Ue 100x40x15x2,65|Ue 100x40x15x2,65|3,95
+ARCELORMITTAL|Ue 100x40x15x3|Ue 100x40x15x3|4,47
+ARCELORMITTAL|Ue 100x50x17x2|Ue 100x50x17x2|3,42
+ARCELORMITTAL|Ue 100x50x17x2,25|Ue 100x50x17x2,25|3,82
+ARCELORMITTAL|Ue 100x50x17x2,65|Ue 100x50x17x2,65|4,45
+ARCELORMITTAL|Ue 100x50x17x3|Ue 100x50x17x3|5,03
+ARCELORMITTAL|Ue 127x25x15x2|Ue 127x25x15x2|3
+ARCELORMITTAL|Ue 127x25x15x2,25|Ue 127x25x15x2,25|3,33
+ARCELORMITTAL|Ue 127x25x15x2,65|Ue 127x25x15x2,65|3,87
+ARCELORMITTAL|Ue 127x25x15x3|Ue 127x25x15x3|4,38
+ARCELORMITTAL|Ue 127x50x17x2|Ue 127x50x17x2|3,85
+ARCELORMITTAL|Ue 127x50x17x2,25|Ue 127x50x17x2,25|4,3
+ARCELORMITTAL|Ue 127x50x17x2,65|Ue 127x50x17x2,65|5
+ARCELORMITTAL|Ue 127x50x17x3|Ue 127x50x17x3|5,65
+ARCELORMITTAL|Ue 150x50x17x2|Ue 150x50x17x2|4,2
+ARCELORMITTAL|Ue 150x50x17x2,25|Ue 150x50x17x2,25|4,7
+ARCELORMITTAL|Ue 150x50x17x2,65|Ue 150x50x17x2,65|5,5
+ARCELORMITTAL|Ue 150x50x17x3|Ue 150x50x17x3|6,22
+ARCELORMITTAL|Ue 150x60x20x2|Ue 150x60x20x2|4,62
+ARCELORMITTAL|Ue 150x60x20x2,25|Ue 150x60x20x2,25|5,15
+ARCELORMITTAL|Ue 150x60x20x2,65|Ue 150x60x20x2,65|6,02
+ARCELORMITTAL|Ue 150x60x20x3|Ue 150x60x20x3|6,78
+ARCELORMITTAL|Ue 200x75x25x2|Ue 200x75x25x2|5,98
+ARCELORMITTAL|Ue 200x75x25x2,25|Ue 200x75x25x2,25|6,72
+ARCELORMITTAL|Ue 200x75x25x2,65|Ue 200x75x25x2,65|7,82
+ARCELORMITTAL|Ue 200x75x25x3|Ue 200x75x25x3|8,85
+ARCELORMITTAL|Ue 210x30x15x2|Ue 210x30x15x2|4,47
+ARCELORMITTAL|Ue 210x30x15x2,25|Ue 210x30x15x2,25|4,98
+ARCELORMITTAL|Ue 210x30x15x2,65|Ue 210x30x15x2,65|5,8
+ARCELORMITTAL|Ue 210x30x15x3|Ue 210x30x15x3|6,5
+ARCELORMITTAL|Ue 250x75x25x2|Ue 250x75x25x2|6,75
+ARCELORMITTAL|Ue 250x75x25x2,25|Ue 250x75x25x2,25|7,6
+ARCELORMITTAL|Ue 250x75x25x2,65|Ue 250x75x25x2,65|8,82
+ARCELORMITTAL|Ue 250x75x25x3|Ue 250x75x25x3|9,98
+ARCELORMITTAL|Ue 300x75x25x2|Ue 300x75x25x2|7,5
+ARCELORMITTAL|Ue 300x75x25x2,25|Ue 300x75x25x2,25|8,45
+ARCELORMITTAL|Ue 300x75x25x2,65|Ue 300x75x25x2,65|9,9
+ARCELORMITTAL|Ue 300x75x25x3|Ue 300x75x25x3|11,22
+GERDAU|W 610x174,0|616x325x14,0x21,6|174,0
+GERDAU|W 610x155,0|611x324x12,7x19,0|155,0
+GERDAU|W 610x140,0|617x230x13,1x22,2|140,0
+GERDAU|W 610x125,0|612x229x11,9x19,6|125,0
+GERDAU|W 610x113,0|608x228x11,2x17,3|113,0
+GERDAU|W 610x101,0|603x228x10,5x14,9|101,0
+GERDAU|W 530x109,0|539x211x11,6x18,8|109,0
+GERDAU|W 530x101,0|537x210x10,9x17,4|101,0
+GERDAU|W 530x92,0|533x209x10,2x15,6|92,0
+GERDAU|W 530x85,0|535x166x10,3x16,5|85,0
+GERDAU|W 530x82,0|528x209x9,5x13,3|82,0
+GERDAU|W 530x74,0|529x166x9,7x13,6|74,0
+GERDAU|W 530x72,0|524x207x9,0x10,9|72,0
+GERDAU|W 530x66,0|525x165x8,9x11,4|66,0
+GERDAU|W 460x106,0|469x194x12,6x20,6|106,0
+GERDAU|W 460x97,0|466x193x11,4x19,0|97,0
+GERDAU|W 460x89,0|463x192x10,5x17,7|89,0
+GERDAU|W 460x82,0|460x191x9,9x16,0|82,0
+GERDAU|W 460x74,0|457x190x9,0x14,5|74,0
+GERDAU|W 460x68,0|459x154x9,1x15,4|68,0
+GERDAU|W 460x60,0|455x153x8,0x13,3|60,0
+GERDAU|W 460x52,0|450x152x7,6x10,8|52,0
+GERDAU|W 410x85,0|417x181x10,9x18,2|85,0
+GERDAU|W 410x75,0|413x180x9,7x16,0|75,0
+GERDAU|W 410x67,0|410x179x8,8x14,4|67,0
+GERDAU|W 410x60,0|407x178x7,7x12,8|60,0
+GERDAU|W 410x53,0|403x177x7,5x10,9|53,0
+GERDAU|W 410x46,1|403x140x7,0x11,2|46,1
+GERDAU|W 410x38,8|399x140x6,4x8,8|38,8
+GERDAU|W 360x122,0 (H)|363x257x13,0x21,7|122,0
+GERDAU|W 360x110,0 (H)|360x256x11,4x19,9|110,0
+GERDAU|W 360x101,0 (H)|357x255x10,5x18,3|101,0
+GERDAU|W 360x91,0 (H)|353x254x9,5x16,4|91,0
+GERDAU|W 360x79,0|354x205x9,4x16,8|79,0
+GERDAU|W 360x72,0|350x204x8,6x15,1|72,0
+GERDAU|W 360x64,0|347x203x7,7x13,5|64,0
+GERDAU|W 360x58,0|358x172x7,9x13,1|58,0
+GERDAU|W 360x51,0|355x171x7,2x11,6|51,0
+GERDAU|W 360x44,6|352x171x6,9x9,8|44,6
+GERDAU|W 360x39,0|353x128x6,5x10,7|39,0
+GERDAU|W 360x32,9|349x127x5,8x8,5|32,9
+GERDAU|HP 310x125,0 (H)|312x312x17,4x17,4|125,0
+GERDAU|W 310x117,0 (H)|314x307x11,9x18,7|117,0
+GERDAU|HP 310x110,0 (H)|308x310x15,4x15,5|110,0
+GERDAU|W 310x107,0 (H)|311x306x10,9x17,0|107,0
+GERDAU|W 310x97,0 (H)|308x305x9,9x15,4|97,0
+GERDAU|HP 310x93,0 (H)|303x308x13,1x13,1|93,0
+GERDAU|HP 310x79,0 (H)|299x306x11,0x11,0|79,0
+GERDAU|W 310x52,0|317x167x7,6x13,2|52,0
+GERDAU|W 310x44,5|313x166x6,6x11,2|44,5
+GERDAU|W 310x38,7|310x165x5,8x9,7|38,7
+GERDAU|W 310x32,7|313x102x6,6x10,8|32,7
+GERDAU|W 310x28,3|309x102x6,0x8,9|28,3
+GERDAU|W 310x23,8|305x101x5,6x6,7|23,8
+GERDAU|W 310x21,0|303x101x5,1x5,7|21,0
+GERDAU|W 250x115,0 (H)|269x259x13,5x22,1|115,0
+GERDAU|W 250x101,0 (H)|264x257x11,9x19,6|101,0
+GERDAU|W 250x89,0 (H)|260x256x10,7x17,3|89,0
+GERDAU|HP 250x85,0 (H)|254x260x14,4x14,4|85,0
+GERDAU|W 250x80,0 (H)|256x255x9,4x15,6|80,0
+GERDAU|W 250x73,0 (H)|253x254x8,6x14,2|73,0
+GERDAU|HP 250x62,0 (H)|246x256x10,5x10,7|62,0
+GERDAU|W 250x44,8|266x148x7,6x13,0|44,8
+GERDAU|W 250x38,5|262x147x6,6x11,2|38,5
+GERDAU|W 250x32,7|258x146x6,1x9,1|32,7
+GERDAU|W 250x28,4|260x102x6,4x10,0|28,4
+GERDAU|W 250x25,3|257x102x6,1x8,4|25,3
+GERDAU|W 250x22,3|254x102x5,8x6,9|22,3
+GERDAU|W 250x17,9|251x101x4,8x5,3|17,9
+GERDAU|W 200x86,0 (H)|222x209x13,0x20,6|86,0
+GERDAU|W 200x71,0 (H)|216x206x10,2x17,4|71,0
+GERDAU|W 200x59,0 (H)|210x205x9,1x14,2|59,0
+GERDAU|HP 200x53,0 (H)|204x207x11,3x11,3|53,0
+GERDAU|W 200x52,0 (H)|206x204x7,9x12,6|52,0
+GERDAU|W 200x46,1 (H)|203x203x7,2x11,0|46,1
+GERDAU|W 200x41,7 (H)|205x166x7,2x11,8|41,7
+GERDAU|W 200x35,9 (H)|201x165x6,2x10,2|35,9
+GERDAU|W 200x31,3|210x134x6,4x10,2|31,3
+GERDAU|W 200x26,6|207x133x5,8x8,4|26,6
+GERDAU|W 200x22,5|206x102x6,2x8,0|22,5
+GERDAU|W 200x19,3|203x102x5,8x6,5|19,3
+GERDAU|W 200x15,0|200x100x4,3x5,2|15,0
+GERDAU|W 150x37,1 (H)|162x154x8,1x11,6|37,1
+GERDAU|W 150x29,8 (H)|157x153x6,6x9,3|29,8
+GERDAU|W 150x24,0|160x102x6,6x10,3|24,0
+GERDAU|W 150x22,5 (H)|152x152x5,8x6,6|22,5
+GERDAU|W 150x18,0|153x102x5,8x7,1|18,0
+GERDAU|W 150x13,0|148x100x4,3x4,9|13,0
+''')
+	L_BANZO=['L 45x4 - 2,74 kg/m (Arcelor)', 'L 45x5 - 3,38 kg/m (Arcelor)', 'L 45x6 - 4,07 kg/m (Arcelor)', 'L 50x4 - 3,06 kg/m (Arcelor)', 'L 50x5 - 3,77 kg/m (Arcelor)', 'L 50x6 - 4,47 kg/m (Arcelor)', 'L 60x4 - 3,7 kg/m (Arcelor)', 'L 60x5 - 4,57 kg/m (Arcelor)', 'L 60x6 - 5,42 kg/m (Arcelor)', 'L 65x4 - 4,03 kg/m (Arcelor)', 'L 65x5 - 4,98 kg/m (Arcelor)', 'L 65x6 - 5,91 kg/m (Arcelor)', 'L 75x5 - 5,71 kg/m (Arcelor)', 'L 75x6 - 6,87 kg/m (Arcelor)', 'L 75x7 - 7,92 kg/m (Arcelor)', 'L 75x8 - 8,95 kg/m (Arcelor)', 'L 75x9 - 10,03 kg/m (Arcelor)', 'L 75x10 - 11 kg/m (Arcelor)', 'L 90x6 - 8,3 kg/m (Arcelor)', 'L 90x7 - 9,6 kg/m (Arcelor)', 'L 90x8 - 10,9 kg/m (Arcelor)', 'L 90x9 - 12,2 kg/m (Arcelor)', 'L 90x10 - 13,4 kg/m (Arcelor)', 'L 100x6 - 9,3 kg/m (Arcelor)', 'L 100x7 - 10,7 kg/m (Arcelor)', 'L 100x8 - 12,2 kg/m (Arcelor)', 'L 100x9 - 13,49 kg/m (Arcelor)', 'L 100x10 - 15 kg/m (Arcelor)', 'L 50,8x4,76 - 3,63 kg/m (Arcelor)', 'L 50,8x6,35 - 4,75 kg/m (Arcelor)', 'L 50,8x7,94 - 5,83 kg/m (Arcelor)', 'L 50,8x9,53 - 6,99 kg/m (Arcelor)', 'L 63,5x4,76 - 4,57 kg/m (Arcelor)', 'L 63,5x6,35 - 6,1 kg/m (Arcelor)', 'L 63,5x7,94 - 7,45 kg/m (Arcelor)', 'L 63,5x9,53 - 8,78 kg/m (Arcelor)', 'L 76,2x4,76 - 5,52 kg/m (Arcelor)', 'L 76,2x6,35 - 7,29 kg/m (Arcelor)', 'L 76,2x7,94 - 9,07 kg/m (Arcelor)', 'L 76,2x9,53 - 10,71 kg/m (Arcelor)', 'L 88,9x6,35 - 8,62 kg/m (Arcelor)', 'L 88,9x7,94 - 10,71 kg/m (Arcelor)', 'L 88,9x9,53 - 12,65 kg/m (Arcelor)', 'L 101,6x6,35 - 9,82 kg/m (Arcelor)', 'L 101,6x7,94 - 12,23 kg/m (Arcelor)', 'L 101,6x9,53 - 14,58 kg/m (Arcelor)', 'U 76,2 x 6,1 - 6,1 kg/m (Arcelor)', 'U 76,2 x 7,44 - 7,44 kg/m (Arcelor)', 'U 101,6 x 8,04 - 8,04 kg/m (Arcelor)', 'U 101,6 x 9,3 - 9,3 kg/m (Arcelor)', 'U 152,4 x 12,2 - 12,2 kg/m (Arcelor)', 'U 152,4 x 15,62 - 15,62 kg/m (Arcelor)', 'U 100x40x2 - 2,7 kg/m (Arcelor)', 'U 100x40x2,65 - 3,52 kg/m (Arcelor)', 'U 100x40x3 - 3,95 kg/m (Arcelor)', 'U 100x50x2 - 3,02 kg/m (Arcelor)', 'U 100x50x2,65 - 3,93 kg/m (Arcelor)', 'U 100x50x3 - 4,43 kg/m (Arcelor)', 'U 127x50x2 - 3,43 kg/m (Arcelor)', 'U 127x50x2,65 - 4,5 kg/m (Arcelor)', 'U 127x50x3 - 5,07 kg/m (Arcelor)', 'U 150x50x2 - 3,8 kg/m (Arcelor)', 'U 150x50x2,65 - 4,97 kg/m (Arcelor)', 'U 150x50x3 - 5,6 kg/m (Arcelor)', 'U 150x60x2 - 4,12 kg/m (Arcelor)', 'U 150x60x2,65 - 5,38 kg/m (Arcelor)', 'U 150x60x3 - 6,08 kg/m (Arcelor)', 'Ue 100x50x17x2 - 3,42 kg/m (Arcelor)', 'Ue 100x50x17x2,65 - 4,45 kg/m (Arcelor)', 'Ue 100x50x17x3 - 5,03 kg/m (Arcelor)', 'Ue 127x50x17x2 - 3,85 kg/m (Arcelor)', 'Ue 127x50x17x2,65 - 5 kg/m (Arcelor)', 'Ue 127x50x17x3 - 5,65 kg/m (Arcelor)', 'Ue 150x50x17x2 - 4,2 kg/m (Arcelor)', 'Ue 150x50x17x2,65 - 5,5 kg/m (Arcelor)', 'Ue 150x50x17x3 - 6,22 kg/m (Arcelor)', 'Ue 150x60x20x2 - 4,62 kg/m (Arcelor)', 'Ue 150x60x20x2,65 - 6,02 kg/m (Arcelor)', 'Ue 150x60x20x3 - 6,78 kg/m (Arcelor)', 'W 150x13,0 - 13,0 kg/m (Gerdau)', 'W 200x15,0 - 15,0 kg/m (Gerdau)', 'W 250x17,9 - 17,9 kg/m (Gerdau)', 'W 150x18,0 - 18,0 kg/m (Gerdau)', 'W 200x19,3 - 19,3 kg/m (Gerdau)', 'W 310x21,0 - 21,0 kg/m (Gerdau)', 'W 250x22,3 - 22,3 kg/m (Gerdau)', 'W 200x22,5 - 22,5 kg/m (Gerdau)', 'W 150x22,5 (H) - 22,5 kg/m (Gerdau)', 'W 310x23,8 - 23,8 kg/m (Gerdau)', 'W 150x24,0 - 24,0 kg/m (Gerdau)', 'W 250x25,3 - 25,3 kg/m (Gerdau)', 'W 200x26,6 - 26,6 kg/m (Gerdau)', 'W 310x28,3 - 28,3 kg/m (Gerdau)', 'W 250x28,4 - 28,4 kg/m (Gerdau)', 'W 150x29,8 (H) - 29,8 kg/m (Gerdau)', 'W 200x31,3 - 31,3 kg/m (Gerdau)', 'W 310x32,7 - 32,7 kg/m (Gerdau)', 'W 250x32,7 - 32,7 kg/m (Gerdau)', 'W 360x32,9 - 32,9 kg/m (Gerdau)']
+	L_ALMA=['L 40x3 - 1,84 kg/m (Arcelor)', 'L 40x4 - 2,42 kg/m (Arcelor)', 'L 40x5 - 2,97 kg/m (Arcelor)', 'L 45x3 - 2,09 kg/m (Arcelor)', 'L 45x4 - 2,74 kg/m (Arcelor)', 'L 45x5 - 3,38 kg/m (Arcelor)', 'L 45x6 - 4,07 kg/m (Arcelor)', 'L 50x3 - 2,33 kg/m (Arcelor)', 'L 50x4 - 3,06 kg/m (Arcelor)', 'L 50x5 - 3,77 kg/m (Arcelor)', 'L 50x6 - 4,47 kg/m (Arcelor)', 'L 60x4 - 3,7 kg/m (Arcelor)', 'L 60x5 - 4,57 kg/m (Arcelor)', 'L 60x6 - 5,42 kg/m (Arcelor)', 'L 65x4 - 4,03 kg/m (Arcelor)', 'L 65x5 - 4,98 kg/m (Arcelor)', 'L 65x6 - 5,91 kg/m (Arcelor)', 'L 25,4x3,17 - 1,19 kg/m (Arcelor)', 'L 25,4x4,76 - 1,73 kg/m (Arcelor)', 'L 25,4x6,35 - 2,22 kg/m (Arcelor)', 'L 31,75x3,17 - 1,53 kg/m (Arcelor)', 'L 31,75x4,76 - 2,22 kg/m (Arcelor)', 'L 31,75x6,35 - 2,86 kg/m (Arcelor)', 'L 38,1x3,17 - 1,84 kg/m (Arcelor)', 'L 38,1x4,76 - 2,69 kg/m (Arcelor)', 'L 38,1x6,35 - 3,5 kg/m (Arcelor)', 'L 44,45x3,17 - 2,16 kg/m (Arcelor)', 'L 44,45x4,76 - 3,17 kg/m (Arcelor)', 'L 44,45x6,35 - 4,14 kg/m (Arcelor)', 'L 50,8x3,17 - 2,46 kg/m (Arcelor)', 'L 50,8x4,76 - 3,63 kg/m (Arcelor)', 'L 50,8x6,35 - 4,75 kg/m (Arcelor)', 'L 63,5x4,76 - 4,57 kg/m (Arcelor)', 'L 63,5x6,35 - 6,1 kg/m (Arcelor)', 'U 50x25x2 - 1,45 kg/m (Arcelor)', 'U 50x25x2,65 - 1,85 kg/m (Arcelor)', 'U 50x25x3 - 2,07 kg/m (Arcelor)', 'U 75x40x2 - 2,3 kg/m (Arcelor)', 'U 75x40x2,65 - 3 kg/m (Arcelor)', 'U 75x40x3 - 3,37 kg/m (Arcelor)', 'U 100x40x2 - 2,7 kg/m (Arcelor)', 'U 100x40x2,65 - 3,52 kg/m (Arcelor)', 'U 100x40x3 - 3,95 kg/m (Arcelor)', 'U 100x50x2 - 3,02 kg/m (Arcelor)', 'U 100x50x2,65 - 3,93 kg/m (Arcelor)', 'U 100x50x3 - 4,43 kg/m (Arcelor)', 'Ue 75x40x15x2 - 2,65 kg/m (Arcelor)', 'Ue 75x40x15x2,65 - 3,42 kg/m (Arcelor)', 'Ue 75x40x15x3 - 3,87 kg/m (Arcelor)', 'Ue 100x40x15x2 - 3,05 kg/m (Arcelor)', 'Ue 100x40x15x2,65 - 3,95 kg/m (Arcelor)', 'Ue 100x40x15x3 - 4,47 kg/m (Arcelor)', 'Ue 100x50x17x2 - 3,42 kg/m (Arcelor)', 'Ue 100x50x17x2,65 - 4,45 kg/m (Arcelor)', 'Ue 100x50x17x3 - 5,03 kg/m (Arcelor)']
 	pa=self.Params; v_=lambda p: float(getattr(pa,p).value)
+	def escolha(g,lista):
+		"perfil da lista ou, se preenchido, o do campo Outro perfil"
+		tx=str(getattr(pa,g+'03').value or '').strip(); dup=bool(getattr(pa,g+'02').value)
+		if not tx:
+			i=int(getattr(pa,g+'01').value); tx=lista[i if 0<=i<len(lista) else 0]
+		s=do_catalogo(CAT,tx,dup,v_('f01'))
+		if s: return s
+		if dup and tx[0]!='2' and tx[:1].upper() in('L','U'): tx='2'+tx
+		return secao(tx,v_('f01'))
 	try:
-		VAO,ESP,Q=v_('vao')*1000,v_('esp')*1000,int(pa.qtd.value)
+		VAO,ESP,Q=v_('a02')*1000,v_('a07')*1000,int(pa.a06.value)
 		if not 1<=Q<=100: raise ValueError('Quantidade de tesouras: use de 1 a 100')
 		if not 500<=ESP<=20000: raise ValueError('Espacamento: use de 0,5 a 20 m')
-		if min(v_('cp'),v_('sc'),v_('vento'),v_('folga'))<0: raise ValueError('Cargas e chapa de ligacao: use valores positivos')
-		R=tesoura(VAO,v_('incl')/100,v_('h0'),int(pa.n.value),TIPOS[int(pa.tipo.value)],[secao(str(getattr(pa,p).value),v_('folga'),lib) for p in('pbs','pbi','pmo','pdi')],ESP,v_('cp'),v_('sc'),v_('vento'))
+		if min(v_('g01'),v_('g02'),v_('g03'),v_('f01'))<0: raise ValueError('Cargas e chapa de ligacao: use valores positivos')
+		R=tesoura(VAO,v_('a03')/100,v_('a04'),int(pa.a05.value),TIPOS[int(pa.a01.value)],[escolha(g,l) for g,l in(('b',L_BANZO),('c',L_BANZO),('d',L_ALMA),('e',L_ALMA))],ESP,v_('g01'),v_('g02'),v_('g03'))
 	except ValueError as e:
 		texto('TESOURA: '+str(e),6000); pa.obj.value=saida; return
-	Z0=v_('cota')*1000
+	Z0=v_('a08')*1000
 	# ---- registro das pecas (o mesmo da biblioteca de perfis)
 	CP_=[('Fabricante',4),('Familia',4),('Perfil',4),('kg/m',3),('Altura mm',3),('Largura mm',3),('Alma mm',3),('Mesa mm',3),('Area cm2',3),('Aco',4),('Origem do peso',4),('Fonte',4),('Painel',4),('Funcao',4),('Comprimento mm',1),('Peso kg',3)]
 	def campos(rec,L):
@@ -310,7 +636,7 @@ def RunNode(self):
 			for i,p in enumerate(ext):      # perfil duplo: dois solidos, cada um com o seu peso
 				h=solido([p]+furo,L); local(h,(a[0],k*ESP,a[1]+Z0),dx,dz); vs.SetClass(h,CL[fn][0]); porclasse(h); vs.SetRecord(h,REC)
 				m=len(ext)
-				for c,t in(('Fabricante',s['fab']),('Familia','Tesoura'),('Perfil',s['nome'][1:] if m==2 else s['nome']),('kg/m',br(s['kgm']/m)),('Altura mm',br(s['ymax']-s['ymin'],1)),('Largura mm',br((s['xmax']-s['xmin']-(v_('folga') if m==2 else 0))/m,1)),('Area cm2',br(s['A']/100/m,3)),('Aco','A definir no projeto'),('Origem do peso',s['origem']),('Fonte','Biblioteca do desenho' if s['fab']=='GERDAU' else 'Medidas informadas'),('Painel',etiq),('Funcao',fn),('Comprimento mm','%d'%round(L)),('Peso kg',br(s['kgm']/m*L/1000,3))): vs.SetRField(h,REC,c,t)
+				for c,t in(('Fabricante',s['fab']),('Familia','Tesoura'),('Perfil',s['nome'][1:] if m==2 else s['nome']),('kg/m',br(s['kgm']/m)),('Altura mm',br(s['ymax']-s['ymin'],1)),('Largura mm',br((s['xmax']-s['xmin']-(v_('f01') if m==2 else 0))/m,1)),('Area cm2',br(s['A']/100/m,3)),('Aco','A definir no projeto'),('Origem do peso',s['origem']),('Fonte',{'GERDAU':'Catalogo Perfis Estruturais Gerdau','ARCELORMITTAL':'Catalogos Barras e Perfis e Perfil UDC ArcelorMittal'}.get(s['fab'],'Medidas informadas')),('Painel',etiq),('Funcao',fn),('Comprimento mm','%d'%round(L)),('Peso kg',br(s['kgm']/m*L/1000,3))): vs.SetRField(h,REC,c,t)
 				saida.append(h)
 	# ---- planta: em Top/Plan o objeto mostra so o que e 2D; faixa do banzo superior e posicao dos nos
 	bs=R['S']['Banzo superior']; m0,m1=bs['xmin'],bs['xmax']
@@ -327,10 +653,10 @@ def RunNode(self):
 	for k in GRUPOS:
 		if k in GR and not GR[k]['ok']: av.append('%s: esbeltez %.0f'%(k,max(GR[k]['lc'],GR[k]['lt'])))
 	if R['ang'][0]<30 or R['ang'][1]>60: av.append('Diagonais de %.0f a %.0f graus; usual 30 a 60'%R['ang'])
-	F_=[('Tipo',4,TIPOS[int(pa.tipo.value)]),('Vao m',3,VAO/1000),('Inclinacao %',3,v_('incl')),('Altura no apoio mm',3,v_('h0')),('Altura na cumeeira mm',3,R['altura']),('Paineis por agua',1,int(pa.n.value)),('Quantidade',1,Q),('Espacamento m',3,ESP/1000),('Peso por tesoura kg',3,R['peso']),('Peso total kg',3,R['peso']*Q),('Peso kg/m2',3,R['peso']/area)]
+	F_=[('Tipo',4,TIPOS[int(pa.a01.value)]),('Vao m',3,VAO/1000),('Inclinacao %',3,v_('a03')),('Altura no apoio mm',3,v_('a04')),('Altura na cumeeira mm',3,R['altura']),('Paineis por agua',1,int(pa.a05.value)),('Quantidade',1,Q),('Espacamento m',3,ESP/1000),('Peso por tesoura kg',3,R['peso']),('Peso total kg',3,R['peso']*Q),('Peso kg/m2',3,R['peso']/area)]
 	for k in GRUPOS:
 		if k in GR: F_+=[(k,4,GR[k]['perfil']),(k+' kg/m',3,GR[k]['kgm']),(k+' compressao kN',3,GR[k]['compressao']),(k+' tracao kN',3,GR[k]['tracao']),(k+' esbeltez',3,max(GR[k]['lc'],GR[k]['lt']))]
-	F_+=[('Reacao por apoio kN',3,R['reacao'][1]),('Reacao com vento kN',3,min(R['reacao_vento'][1:]) if v_('vento') else 0.),('Aviso',4,'; '.join(av) or 'Sem aviso de esbeltez ou angulo'),('Observacao',4,'Cargas caracteristicas, trelica de nos rotulados. Falta o dimensionamento (NBR 8800 ou NBR 14762) pelo responsavel tecnico')]
+	F_+=[('Reacao por apoio kN',3,R['reacao'][1]),('Reacao com vento kN',3,min(R['reacao_vento'][1:]) if v_('g03') else 0.),('Aviso',4,'; '.join(av) or 'Sem aviso de esbeltez ou angulo'),('Observacao',4,'Cargas caracteristicas, trelica de nos rotulados. Falta o dimensionamento (NBR 8800 ou NBR 14762) pelo responsavel tecnico')]
 	campos(RT,[(a,t) for a,t,_ in F_])
 	po=NIL      # a Marionete que contem as pecas
 	vs.Locus((0,0)); lt=vs.LNewObj(); q=vs.GetParent(lt)
@@ -352,8 +678,8 @@ def RunNode(self):
 			vs.IFC_SetEntityProp(po,'Name','Tesoura %s %s m'%(F_[0][2],br(VAO/1000))); vs.IFC_SetEntityProp(po,'ObjectType','TRUSS')
 			for a,t,v in F_: vs.IFC_SetPsetProp(po,PS,pn(a),str(v))
 		except Exception: pass      # sem o modulo IFC, o registro continua valendo
-	if pa.legenda.value:
-		s='TESOURA %s  %s m  i=%s%%  %s kg'%(F_[0][2].upper(),br(VAO/1000),br(v_('incl')),br(R['peso'],0))
+	if pa.h01.value:
+		s='TESOURA %s  %s m  i=%s%%  %s kg'%(F_[0][2].upper(),br(VAO/1000),br(v_('a03')),br(R['peso'],0))
 		if Q>1: s+='  x %d = %s kg'%(Q,br(R['peso']*Q,0))
 		if av: s+='\r'+'; '.join(av)
 		h=texto(s,VAO*.7); vs.HMove(h,VAO*.1*K,-350*K)

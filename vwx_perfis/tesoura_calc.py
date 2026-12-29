@@ -39,7 +39,7 @@ def secao(texto, folga=8., biblioteca=None):
         d, m, w, f = b['d'], b['bf'], b['tw'], b['tf']
         P = [([(-m/2, -d/2), (m/2, -d/2), (m/2, f-d/2), (w/2, f-d/2), (w/2, d/2-f), (m/2, d/2-f), (m/2, d/2), (-m/2, d/2), (-m/2, d/2-f), (-w/2, d/2-f), (-w/2, f-d/2), (-m/2, f-d/2)], 1)]
         return _fecha(P, b['nome'], b['fab'], b['kgm'], 'Catalogo do fabricante')
-    r = re.match(r'^(2L|L|2U|U|2Ue|Ue|TQ|TR|TC)\s*([\d.,x ]+)$', t, re.I)
+    r = re.match(r'^(2L|L|2UL|UL|2U|U|2Ue|Ue|TQ|TR|TC)\s*([\d.,x ]+)$', t, re.I)
     if not r:
         raise ValueError('Perfil nao reconhecido: ' + texto)
     k = r.group(1).upper()
@@ -58,6 +58,9 @@ def secao(texto, folga=8., biblioteca=None):
     elif q == 'U':
         a, c, e = _tres(v, 3, texto); cond = 2*e < a and e < c
         base = [(g, 0), (g+c, 0), (g+c, e), (g+e, e), (g+e, a-e), (g+c, a-e), (g+c, a), (g, a)]; furo = None
+    elif q == 'UL':      # U laminado: abas com espessura media
+        a, c, e, f = _tres(v, 4, texto); cond = 2*f < a and e < c
+        base = [(g, 0), (g+c, 0), (g+c, f), (g+e, f), (g+e, a-f), (g+c, a-f), (g+c, a), (g, a)]; furo = None
     elif q == 'UE':
         a, c, l, e = _tres(v, 4, texto); cond = 2*l < a and 2*e < c and e < l
         base = [(g, 0), (g+c, 0), (g+c, l), (g+c-e, l), (g+c-e, e), (g+e, e), (g+e, a-e), (g+c-e, a-e), (g+c-e, a-l), (g+c, a-l), (g+c, a), (g, a)]; furo = None
@@ -76,6 +79,31 @@ def secao(texto, folga=8., biblioteca=None):
         P.append(([(-x, y) for x, y in base], 1))
     nome = '%s %s' % (r.group(1).replace('l', 'L').replace('u', 'U').replace('t', 'T').replace('q', 'Q').replace('r', 'R').replace('c', 'C').replace('E', 'e'), 'x'.join(('%g' % z).replace('.', ',') for z in v))
     return _fecha(P, nome, 'GENERICO', None, 'Calculado pela secao, aco 7,85')
+
+
+def catalogo(linhas):
+    """fabricante|perfil|secao ou medidas do W|kg/m -> {nome sem espacos: dados}"""
+    C = {}
+    for l in linhas.strip().split('\n'):
+        fab, nome, sec, k = l.strip().split('|'); C[nome.upper().replace(' ', '').replace('X', 'x')] = (fab, nome, sec, float(k.replace(',', '.')))
+    return C
+
+
+def do_catalogo(C, texto, duplo=False, folga=8.):
+    """secao de um perfil de fabricante, simples ou duplo; None se nao esta no catalogo"""
+    n = texto.upper().split(' - ')[0].strip()
+    for f in ('GERDAU', 'ARCELORMITTAL', 'ARCELOR'): n = n.replace(f, '')
+    n = n.replace(' ', '').replace('X', 'x')
+    if n[:1] == '2' and n[1:2] in 'LU': duplo, n = True, n[1:]
+    c = C.get(n) or C.get(n+',0')
+    if not c: return None
+    fab, nome, sec, k = c
+    if nome[0] in 'WH':      # W e HP: sempre simples
+        d, b, w, f = [float(z.replace(',', '.')) for z in sec.split('x')]
+        return secao(nome, folga, lambda t: dict(d=d, bf=b, tw=w, tf=f, kgm=k, nome=nome, fab=fab))
+    s = secao(('2' if duplo else '')+sec, folga)
+    s.update(nome=('2' if duplo else '')+nome, fab=fab, kgm=k*(2 if duplo else 1), origem='Catalogo do fabricante')
+    return s
 
 
 def _tres(v, n, texto):
