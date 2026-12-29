@@ -1,16 +1,23 @@
 @Marionette.NodeDefinition
 class Params(metaclass = Marionette.OrderedClass):
 	this = Marionette.Node( 'Tesoura metalica' )
-	this.SetDescription( 'Tesoura de duas aguas. Perfis nas listas dos fabricantes; o campo Outro perfil, se preenchido, vale no lugar da lista: nome do catalogo ou medidas em mm (L 50x5, U 100x50x3, Ue 100x50x17x3, TQ 50x50x3, TC 48,3x3). Esforcos de trelica com cargas caracteristicas; nao substitui o dimensionamento.' )
+	this.SetDescription( 'Tesoura metalica em varios formatos. Perfis nas listas dos fabricantes; o campo Outro perfil, se preenchido, vale no lugar da lista: nome do catalogo ou medidas em mm (L 50x5, U 100x50x3, Ue 100x50x17x3, TQ 50x50x3, TC 48,3x3). Esforcos de trelica com cargas caracteristicas; nao substitui o dimensionamento.' )
 	this.SetListAbsorb()
-	a01 = Marionette.OIPControl( 'Tipo', Marionette.WidgetType.Popup, 0, ['Pratt', 'Howe', 'Warren com montantes'])
-	a02 = Marionette.OIPControl( 'Vao (m)', Marionette.WidgetType.Real, 12)
-	a03 = Marionette.OIPControl( 'Inclinacao (%)', Marionette.WidgetType.Real, 15)
-	a04 = Marionette.OIPControl( 'Altura no apoio (mm), 0 = triangular', Marionette.WidgetType.Real, 800)
-	a05 = Marionette.OIPControl( 'Paineis por agua', Marionette.WidgetType.Int, 5)
-	a06 = Marionette.OIPControl( 'Quantidade de tesouras', Marionette.WidgetType.Int, 1)
-	a07 = Marionette.OIPControl( 'Espacamento entre tesouras (m)', Marionette.WidgetType.Real, 6)
-	a08 = Marionette.OIPControl( 'Altura do banzo inferior (m)', Marionette.WidgetType.Real, 0)
+	a01 = Marionette.OIPControl( 'Formato', Marionette.WidgetType.Popup, 0, ['Duas aguas', 'Meia agua', 'Shed', 'Banzos paralelos', 'Sem linha', 'Mansarda', 'Alpendre (preso na parede)'])
+	a02 = Marionette.OIPControl( 'Trelicamento', Marionette.WidgetType.Popup, 0, ['Pratt', 'Howe', 'Warren com montantes', 'W (Fink)', 'Asnas (pendural e escoras)'])
+	a03 = Marionette.OIPControl( 'Vao (m)', Marionette.WidgetType.Real, 12)
+	a04 = Marionette.OIPControl( 'Inclinacao (%)', Marionette.WidgetType.Real, 15)
+	a05 = Marionette.OIPControl( 'Altura no apoio (mm), 0 = em ponta', Marionette.WidgetType.Real, 800)
+	a06 = Marionette.OIPControl( 'Paineis por agua', Marionette.WidgetType.Int, 5)
+	a07 = Marionette.OIPControl( 'Shed: posicao da cumeeira (%)', Marionette.WidgetType.Real, 85)
+	a08 = Marionette.OIPControl( 'Sem linha: inclinacao do banzo inferior (%)', Marionette.WidgetType.Real, 5)
+	a09 = Marionette.OIPControl( 'Mansarda: largura da aba (m)', Marionette.WidgetType.Real, 2)
+	a10 = Marionette.OIPControl( 'Mansarda: inclinacao da aba (%)', Marionette.WidgetType.Real, 150)
+	a11 = Marionette.OIPControl( 'Lanternim: largura (m), 0 = sem', Marionette.WidgetType.Real, 0)
+	a12 = Marionette.OIPControl( 'Lanternim: altura (m)', Marionette.WidgetType.Real, 1)
+	a13 = Marionette.OIPControl( 'Quantidade de tesouras', Marionette.WidgetType.Int, 1)
+	a14 = Marionette.OIPControl( 'Espacamento entre tesouras (m)', Marionette.WidgetType.Real, 6)
+	a15 = Marionette.OIPControl( 'Altura do banzo inferior (m)', Marionette.WidgetType.Real, 0)
 	b01 = Marionette.OIPControl( 'Perfil banzo superior', Marionette.WidgetType.Popup, #PADRAO_BANZO#, #LISTA_BANZO#)
 	b02 = Marionette.OIPControl( 'Duplo banzo superior', Marionette.WidgetType.Bool, True)
 	b03 = Marionette.OIPControl( 'Outro perfil banzo superior', Marionette.WidgetType.Text, '')
@@ -74,14 +81,14 @@ def RunNode(self):
 		if dup and tx[0]!='2' and tx[:1].upper() in('L','U'): tx='2'+tx
 		return secao(tx,v_('f01'))
 	try:
-		VAO,ESP,Q=v_('a02')*1000,v_('a07')*1000,int(pa.a06.value)
+		VAO,ESP,Q=v_('a03')*1000,v_('a14')*1000,int(pa.a13.value)
 		if not 1<=Q<=100: raise ValueError('Quantidade de tesouras: use de 1 a 100')
 		if not 500<=ESP<=20000: raise ValueError('Espacamento: use de 0,5 a 20 m')
 		if min(v_('g01'),v_('g02'),v_('g03'),v_('f01'))<0: raise ValueError('Cargas e chapa de ligacao: use valores positivos')
-		R=tesoura(VAO,v_('a03')/100,v_('a04'),int(pa.a05.value),TIPOS[int(pa.a01.value)],[escolha(g,l) for g,l in(('b',L_BANZO),('c',L_BANZO),('d',L_ALMA),('e',L_ALMA))],ESP,v_('g01'),v_('g02'),v_('g03'))
+		R=tesoura(VAO,v_('a04')/100,v_('a05'),int(pa.a06.value),TIPOS[int(pa.a02.value)],[escolha(g,l) for g,l in(('b',L_BANZO),('c',L_BANZO),('d',L_ALMA),('e',L_ALMA))],ESP,v_('g01'),v_('g02'),v_('g03'),formato=FORMATOS[int(pa.a01.value)],cume=v_('a07')/100,incl_inf=v_('a08')/100,aba=v_('a09')*1000,incl_aba=v_('a10')/100,lant=v_('a11')*1000,alt_lant=v_('a12')*1000)
 	except ValueError as e:
 		texto('TESOURA: '+str(e),6000); pa.obj.value=saida; return
-	Z0=v_('a08')*1000
+	Z0=v_('a15')*1000
 	# ---- registro das pecas (o mesmo da biblioteca de perfis)
 	CP_=[('Fabricante',4),('Familia',4),('Perfil',4),('kg/m',3),('Altura mm',3),('Largura mm',3),('Alma mm',3),('Mesa mm',3),('Area cm2',3),('Aco',4),('Origem do peso',4),('Fonte',4),('Painel',4),('Funcao',4),('Comprimento mm',1),('Peso kg',3)]
 	def campos(rec,L):
@@ -120,7 +127,7 @@ def RunNode(self):
 		for x,y in((0,m0),(VAO,m0),(VAO,m1),(0,m1)): vs.AddPoint((x*K,(y+k*ESP)*K))
 		vs.EndPoly(); L2=[vs.LNewObj()]
 		for x in R['g']['X'][1:-1]:
-			e=30. if abs(x-VAO/2)<1 else 0.      # cumeeira com traco maior
+			e=30. if abs(x-R['g']['cume'])<1 else 0.      # cumeeira com traco maior
 			vs.MoveTo((x*K,(m0-e+k*ESP)*K)); vs.LineTo((x*K,(m1+e+k*ESP)*K)); L2.append(vs.LNewObj())
 		for h in L2: vs.SetPlanarRef(h,0); vs.SetClass(h,'Tesoura-Banzos'); porclasse(h)
 		vs.EndGroup(); h=vs.LNewObj(); vs.SetPlanarRef(h,0); vs.SetClass(h,'Tesoura-Banzos'); saida.append(h)
@@ -128,10 +135,11 @@ def RunNode(self):
 	for k in GRUPOS:
 		if k in GR and not GR[k]['ok']: av.append('%s: esbeltez %.0f'%(k,max(GR[k]['lc'],GR[k]['lt'])))
 	if R['ang'][0]<30 or R['ang'][1]>60: av.append('Diagonais de %.0f a %.0f graus; usual 30 a 60'%R['ang'])
-	F_=[('Tipo',4,TIPOS[int(pa.a01.value)]),('Vao m',3,VAO/1000),('Inclinacao %',3,v_('a03')),('Altura no apoio mm',3,v_('a04')),('Altura na cumeeira mm',3,R['altura']),('Paineis por agua',1,int(pa.a05.value)),('Quantidade',1,Q),('Espacamento m',3,ESP/1000),('Peso por tesoura kg',3,R['peso']),('Peso total kg',3,R['peso']*Q),('Peso kg/m2',3,R['peso']/area)]
+	FO=R['g']['formato']+(' com lanternim' if R['g']['lant'] else '')
+	F_=[('Formato',4,FO),('Tipo',4,TIPOS[int(pa.a02.value)]),('Vao m',3,VAO/1000),('Inclinacao %',3,v_('a04')),('Altura no apoio mm',3,v_('a05')),('Altura total mm',3,R['altura']),('Paineis por agua',1,int(pa.a06.value)),('Quantidade',1,Q),('Espacamento m',3,ESP/1000),('Peso por tesoura kg',3,R['peso']),('Peso total kg',3,R['peso']*Q),('Peso kg/m2',3,R['peso']/area)]
 	for k in GRUPOS:
 		if k in GR: F_+=[(k,4,GR[k]['perfil']),(k+' kg/m',3,GR[k]['kgm']),(k+' compressao kN',3,GR[k]['compressao']),(k+' tracao kN',3,GR[k]['tracao']),(k+' esbeltez',3,max(GR[k]['lc'],GR[k]['lt']))]
-	F_+=[('Reacao por apoio kN',3,R['reacao'][1]),('Reacao com vento kN',3,min(R['reacao_vento'][1:]) if v_('g03') else 0.),('Aviso',4,'; '.join(av) or 'Sem aviso de esbeltez ou angulo'),('Observacao',4,'Cargas caracteristicas, trelica de nos rotulados. Falta o dimensionamento (NBR 8800 ou NBR 14762) pelo responsavel tecnico')]
+	F_+=[('Reacao por apoio kN',3,max(z for z,a in zip(R['reacao'],R['g']['apoios']) if a[1])),('Reacao com vento kN',3,min(z for z,a in zip(R['reacao_vento'],R['g']['apoios']) if a[1]) if v_('g03') else 0.),('Reacao horizontal kN',3,max(abs(z) for z,a in zip(R['reacao'],R['g']['apoios']) if not a[1])),('Aviso',4,'; '.join(av) or 'Sem aviso de esbeltez ou angulo'),('Observacao',4,'Cargas caracteristicas, trelica de nos rotulados. Falta o dimensionamento (NBR 8800 ou NBR 14762) pelo responsavel tecnico')]
 	campos(RT,[(a,t) for a,t,_ in F_])
 	po=NIL      # a Marionete que contem as pecas
 	vs.Locus((0,0)); lt=vs.LNewObj(); q=vs.GetParent(lt)
@@ -150,11 +158,11 @@ def RunNode(self):
 				for a,t,v in F_: vs.IFC_DefPsetAddMember(PS,pn(a),{4:'IfcText',3:'IfcReal',1:'IfcInteger'}[t])
 				vs.IFC_DefPsetEnd(PS)
 			if vs.IFC_GetIFCEntity2(po)[2]!='IfcElementAssembly': vs.IFC_SetIFCEntity(po,'IfcElementAssembly'); vs.IFC_AttachPset(po,PS)
-			vs.IFC_SetEntityProp(po,'Name','Tesoura %s %s m'%(F_[0][2],br(VAO/1000))); vs.IFC_SetEntityProp(po,'ObjectType','TRUSS')
+			vs.IFC_SetEntityProp(po,'Name','Tesoura %s %s m'%(FO,br(VAO/1000))); vs.IFC_SetEntityProp(po,'ObjectType','TRUSS')
 			for a,t,v in F_: vs.IFC_SetPsetProp(po,PS,pn(a),str(v))
 		except Exception: pass      # sem o modulo IFC, o registro continua valendo
 	if pa.h01.value:
-		s='TESOURA %s  %s m  i=%s%%  %s kg'%(F_[0][2].upper(),br(VAO/1000),br(v_('a03')),br(R['peso'],0))
+		s='TESOURA %s - %s  %s m%s  %s kg'%(FO.upper(),F_[1][2].upper(),br(VAO/1000),'' if FO=='Banzos paralelos' else '  i=%s%%'%br(v_('a04')),br(R['peso'],0))
 		if Q>1: s+='  x %d = %s kg'%(Q,br(R['peso']*Q,0))
 		if av: s+='\r'+'; '.join(av)
 		h=texto(s,VAO*.7); vs.HMove(h,VAO*.1*K,-350*K)

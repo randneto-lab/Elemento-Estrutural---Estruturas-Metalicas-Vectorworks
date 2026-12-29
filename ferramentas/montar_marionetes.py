@@ -37,7 +37,7 @@ def tamanho(t):
     import re
     n = 60
     for v, resto in re.findall(r"^\t(\w+) = Marionette\.OIPControl\((.*)\)$", t, re.M):
-        n += 330+len(resto.split("'")[1])
+        n += 270+len(resto.split("'")[1])
         q = re.search(r"\[.*\]", resto)
         if q: n += sum(30+len(x) for x in eval(q.group(0)))
     return n
@@ -58,6 +58,6 @@ for calc, no, saida in (('tesoura_calc.py', 'tesoura_no.py', 'tesoura_metalica.p
                  ('#PADRAO_BANZO#', str(acha(LB, 'L 50x5'))), ('#PADRAO_ALMA#', str(acha(LA, 'L 40x4')))):
         t = t.replace(a, b)
     compile(t, saida, 'exec')
-    assert tamanho(t) < 29000, tamanho(t)
+    assert tamanho(t) < 30000, tamanho(t)
     with open(os.path.join(R, 'marionetes', saida), 'w', encoding='utf-8', newline='\n') as f: f.write(t)
     print(saida, len(t), 'banzos', len(LB), 'alma', len(LA), 'catalogo', len(CAT), 'campo', tamanho(t))

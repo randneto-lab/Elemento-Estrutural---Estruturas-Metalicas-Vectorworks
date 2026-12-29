@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Tesoura de duas aguas: secoes, geometria, esforcos e esbeltez. Python puro, sem Vectorworks.
+"""Tesouras: secoes, geometria, esforcos e esbeltez. Python puro, sem Vectorworks.
 Unidades: mm, kN, kg. Este arquivo e copiado para dentro da Marionete por ferramentas/montar_marionetes.py."""
 import math, re
 
@@ -126,46 +126,95 @@ def espelhar(s):
     return r
 
 
-TIPOS = ('Pratt', 'Howe', 'Warren com montantes')
+TIPOS = ('Pratt', 'Howe', 'Warren com montantes', 'W (Fink)', 'Asnas (pendural e escoras)')
+FORMATOS = ('Duas aguas', 'Meia agua', 'Shed', 'Banzos paralelos', 'Sem linha', 'Mansarda', 'Alpendre')
 
 
-def geometria(vao, incl, h0, n, tipo):
-    """nos e barras; incl em fracao; h0 = altura entre eixos no apoio (0 = triangular); n = paineis por agua"""
-    if not 2 <= n <= 12: raise ValueError('Paineis por agua: use de 2 a 12')
-    if not 2000 <= vao <= 60000: raise ValueError('Vao: use de 2 a 60 m')
-    if not .02 <= incl <= 1.5: raise ValueError('Inclinacao: use de 2 a 150 %')
-    if h0 < 0 or 0 < h0 < 100: raise ValueError('Altura no apoio: 0 (triangular) ou pelo menos 100 mm')
-    N = 2*n; dx = float(vao)/N; tri = h0 == 0
-    X = [i*dx for i in range(N+1)]; H = [h0+incl*min(x, vao-x) for x in X]
-    nos = [(x, 0.) for x in X]; sup = {}
-    for i in range(N+1):
-        if tri and i in (0, N): sup[i] = i
-        else: sup[i] = len(nos); nos.append((X[i], H[i]))
-    B = [('Banzo inferior', i, i+1) for i in range(N)]+[('Banzo superior', sup[i], sup[i+1]) for i in range(N)]
-    B += [('Montante', i, sup[i]) for i in range(N+1) if sup[i] != i]
-    for i in range(N):
-        e = i < n      # agua esquerda
-        desce = {'Pratt': e, 'Howe': not e}.get(tipo, i % 2 == 0)      # desce = do banzo superior (i) ao inferior (i+1)
-        a, b = (sup[i], i+1) if desce else (i, sup[i+1])
-        if tri and i in (0, N-1): continue      # painel de ponta ja e um triangulo
-        B.append(('Diagonal', a, b))
-    return dict(nos=nos, barras=B, sup=[sup[i] for i in range(N+1)], X=X, H=H, dx=dx, N=N, vao=float(vao), incl=incl, tri=tri)
+def geometria(vao, incl, h0, n, tipo, formato='Duas aguas', cume=.85, incl_inf=.05, aba=2000., incl_aba=1.5, lant=0., alt_lant=1000.):
+    """nos e barras. incl em fracao; h0 = altura entre eixos no apoio (0 = termina em ponta); n = paineis por agua.
+    cume: posicao da cumeeira do shed; incl_inf: banzo inferior da tesoura sem linha; aba, incl_aba: mansarda; lant: largura do lanternim"""
+    if formato not in FORMATOS or tipo not in TIPOS: raise ValueError('Formato ou trelicamento desconhecido')
+    if not 1 <= n <= 12: raise ValueError('Paineis por agua: use de 1 a 12')
+    if not 1000 <= vao <= 60000: raise ValueError('Vao: use de 1 a 60 m')
+    if formato == 'Banzos paralelos': incl = 0.
+    elif not .02 <= incl <= 1.5: raise ValueError('Inclinacao: use de 2 a 150 %')
+    if h0 < 0 or 0 < h0 < 100: raise ValueError('Altura no apoio: 0 (ponta) ou pelo menos 100 mm')
+    if formato == 'Banzos paralelos' and not h0: raise ValueError('Banzos paralelos: informe a altura no apoio')
+    V = float(vao); mono = formato in ('Meia agua', 'Alpendre'); c = V if mono else V/2
+    if formato == 'Shed':
+        if not .55 <= cume <= .95: raise ValueError('Cumeeira do shed: use de 55 a 95 %')
+        c = V*cume
+    if tipo == TIPOS[4] and (n != 2 or h0 or mono): raise ValueError('Asnas: use 2 paineis por agua, altura no apoio 0 e duas aguas')
+    X = [c*i/n for i in range(n+1)]
+    if not mono:
+        m = max(1, int(round(n*(V-c)/c))); X += [c+(V-c)*i/m for i in range(1, m+1)]
+    if formato == 'Mansarda':
+        if n < 2: raise ValueError('Mansarda: use pelo menos 2 paineis por agua')
+        if not (.05*V <= aba <= .4*V and incl < incl_aba <= 5): raise ValueError('Mansarda: aba de 5 a 40 % do vao e mais inclinada que o telhado')
+        X = [0.]+[aba+(c-aba)*i/(n-1) for i in range(n)]; X += [V-x for x in reversed(X[:-1])]
+    S = len(X)-1; hc = h0+incl*c
+    def topo(x):
+        if formato == 'Mansarda':
+            y = min(x, V-x); return h0+incl_aba*min(y, aba)+incl*max(0., y-aba)
+        return h0+incl*x if x <= c+1e-6 else hc-(hc-h0)*(x-c)/(V-c)
+    def base(x): return incl_inf*min(x, V-x) if formato == 'Sem linha' else 0.
+    if formato == 'Sem linha' and not 0 < incl_inf <= incl-(0 if h0 else .02): raise ValueError('Sem linha: banzo inferior menos inclinado que o telhado')
+    T = [topo(x) for x in X]; nos = []; B = []; ci = X.index(c) if c in X else min(range(S+1), key=lambda i: abs(X[i]-c))
+    def no(x, z): nos.append((x, z)); return len(nos)-1
+    ponta = lambda i: i in (0, S) and T[i]-base(X[i]) < 1.
+    # nos do banzo inferior
+    if tipo == TIPOS[3]:
+        if S < 2: raise ValueError('W (Fink): use mais paineis')
+        xi = [0.]+[X[k]+(X[k+1]-X[k])*k/(S-1.) for k in range(1, S-1)]+[V]
+    elif tipo == TIPOS[4]: xi = [0., c, V]
+    else: xi = X
+    inf = [no(x, base(x)) for x in xi]
+    sup = [(inf[0] if i == 0 else inf[-1]) if ponta(i) else no(X[i], T[i]) for i in range(S+1)]
+    B += [('Banzo inferior', inf[k], inf[k+1]) for k in range(len(inf)-1)]+[('Banzo superior', sup[k], sup[k+1]) for k in range(S)]
+    if tipo == TIPOS[3]:
+        if not ponta(0): B += [('Montante', inf[0], sup[0]), ('Diagonal', inf[0], sup[1])]
+        if not ponta(S): B += [('Montante', inf[-1], sup[S]), ('Diagonal', inf[-1], sup[S-1])]
+        for k in range(1, S-1): B += [('Diagonal', inf[k], sup[k]), ('Diagonal', inf[k], sup[k+1])]
+    elif tipo == TIPOS[4]:
+        B += [('Montante', inf[1], sup[2]), ('Diagonal', inf[1], sup[1]), ('Diagonal', inf[1], sup[3])]
+    else:
+        B += [('Montante', inf[k], sup[k]) for k in range(S+1) if not ponta(k)]
+        for k in range(S):
+            if (k == 0 and ponta(0)) or (k == S-1 and ponta(S)): continue      # painel de ponta ja e um triangulo
+            e = (X[k]+X[k+1])/2 < V/2
+            if formato == 'Alpendre': e = False      # em balanco, o cortante inverte
+            desce = {'Pratt': e, 'Howe': not e}.get(tipo, k % 2 == 0)      # do banzo superior (k) ao inferior (k+1)
+            B.append(('Diagonal', sup[k], inf[k+1]) if desce else ('Diagonal', inf[k], sup[k+1]))
+    tel = [(sup[k], sup[k+1]) for k in range(S)]; cad = [sup]; lan = None
+    if lant:
+        if mono or formato in ('Shed', 'Banzos paralelos'): raise ValueError('Lanternim: use com cumeeira central')
+        q = min(range(1, ci+1), key=lambda q: abs(X[ci+q]-X[ci-q]-lant)); a, b = ci-q, ci+q
+        if a <= 0: raise ValueError('Lanternim: use mais paineis por agua')
+        zl = T[a]+alt_lant; w = X[b]-X[a]; ic = incl
+        if zl < T[ci]+100: raise ValueError('Lanternim: altura de pelo menos %.2f m' % ((T[ci]-T[a]+100)/1000))
+        p1, p2 = no(X[a], zl), no(X[b], zl); ap = no(c, zl+ic*w/2)
+        B += [('Montante', sup[a], p1), ('Montante', sup[b], p2), ('Diagonal', sup[ci], p1), ('Diagonal', sup[ci], p2), ('Banzo superior', p1, ap), ('Banzo superior', ap, p2)]
+        tel = [t for k, t in enumerate(tel) if not a <= k < b]+[(p1, ap), (ap, p2)]; cad.append([p1, ap, p2]); lan = w
+    if len(B)+3 != 2*len(nos): raise ValueError('Combinacao de formato e trelicamento sem solucao; mude os paineis')
+    A = [(inf[0], 0), (inf[0], 1), (inf[-1], 1)]
+    if formato == 'Alpendre': A = [(inf[-1], 0), (inf[-1], 1), (sup[-1], 0)]      # engastada na parede: apoio embaixo, tirante em cima
+    return dict(nos=nos, barras=B, sup=sup, inf=inf, X=X, H=T, N=S, vao=V, incl=incl, cume=c, tel=tel, cadeias=cad, apoios=A, formato=formato, lant=lan)
 
 
 def resolver(g, F):
-    """trelica isostatica: apoio fixo a esquerda e movel a direita. F = {no: (Fx, Fz)} kN. Devolve normais (+ tracao) e reacoes"""
+    """trelica isostatica. F = {no: (Fx, Fz)} kN. Devolve normais (+ tracao) e as 3 reacoes, na ordem de g['apoios']"""
     nos, B = g['nos'], g['barras']; J = len(nos); m = len(B)
     if m+3 != 2*J: raise ValueError('Trelica nao isostatica')
     M = [[0.]*(m+4) for _ in range(2*J)]      # equilibrio dos nos: soma das normais + reacoes = -F
     for c, (_, i, j) in enumerate(B):
         dx, dz = nos[j][0]-nos[i][0], nos[j][1]-nos[i][1]; L = math.hypot(dx, dz)
         for a, s in ((i, 1), (j, -1)): M[2*a][c] = s*dx/L; M[2*a+1][c] = s*dz/L
-    M[0][m] = 1.; M[1][m+1] = 1.; M[2*g['N']+1][m+2] = 1.
+    for k, (a, d) in enumerate(g['apoios']): M[2*a+d][m+k] = 1.
     for a, (fx, fz) in F.items(): M[2*a][-1] -= fx; M[2*a+1][-1] -= fz
     n = 2*J
     for c in range(n):
         p = max(range(c, n), key=lambda r: abs(M[r][c]))
-        if abs(M[p][c]) < 1e-9: raise ValueError('Trelica instavel')
+        if abs(M[p][c]) < 1e-9: raise ValueError('Trelica instavel; mude os paineis ou as alturas')
         M[c], M[p] = M[p], M[c]
         for r in range(c+1, n):
             f = M[r][c]/M[c][c]
@@ -177,12 +226,12 @@ def resolver(g, F):
 
 
 def cargas(g, q, esp, normal=False):
-    """q em kN/m2 nos nos do banzo superior. normal=False: vertical para baixo, por area em planta. True: succao, normal ao telhado, para fora"""
-    F = {}; s = g['sup']; e = esp/1000.
-    for i in range(g['N']):
-        a, b = g['nos'][s[i]], g['nos'][s[i+1]]; dx, dz = (b[0]-a[0])/1000., (b[1]-a[1])/1000.
+    """q em kN/m2 nos nos do telhado. normal=False: vertical para baixo, por area em planta. True: succao, normal ao telhado, para fora"""
+    F = {}; e = esp/1000.
+    for i, j in g['tel']:
+        a, b = g['nos'][i], g['nos'][j]; dx, dz = (b[0]-a[0])/1000., (b[1]-a[1])/1000.
         f = (-q*e*dz, q*e*dx) if normal else (0., -q*e*dx)
-        for k in (s[i], s[i+1]): u = F.get(k, (0., 0.)); F[k] = (u[0]+f[0]/2, u[1]+f[1]/2)
+        for k in (i, j): u = F.get(k, (0., 0.)); F[k] = (u[0]+f[0]/2, u[1]+f[1]/2)
     return F
 
 
@@ -196,25 +245,30 @@ def somar(*L):
 GRUPOS = ('Banzo superior', 'Banzo inferior', 'Montante', 'Diagonal')
 
 
-def tesoura(vao, incl, h0, n, tipo, perfis, esp, cp, sc, vento):
+def tesoura(vao, incl, h0, n, tipo, perfis, esp, cp, sc, vento, **forma):
     """perfis = secoes (banzo superior, banzo inferior, montantes, diagonais). Devolve geometria, pecas e resumo por grupo"""
-    g = geometria(vao, incl, h0, n, tipo); S = dict(zip(GRUPOS, perfis)); nos = g['nos']; pecas = []
-    ss = S['Banzo superior'] = espelhar(S['Banzo superior']); si = S['Banzo inferior']
-    c = math.sqrt(1+incl*incl); half = g['vao']/2
-    pecas.append(('Banzo inferior', (0., 0.), (g['vao'], 0.), 1))
-    ap = nos[g['sup'][0]]; cu = nos[g['sup'][n]]; fi = nos[g['sup'][-1]]
-    pecas += [('Banzo superior', ap, cu, 1), ('Banzo superior', cu, fi, 1)]
+    g = geometria(vao, incl, h0, n, tipo, **forma); S = dict(zip(GRUPOS, perfis)); nos = g['nos']; pecas = []
+    ss = S['Banzo superior'] = espelhar(S['Banzo superior']); si = S['Banzo inferior']; corda = {}
+    def cadeia(L, fn, face):
+        "uma peca por trecho reto; guarda a direcao do banzo em cada no"
+        U = []
+        for a, b in zip(L, L[1:]):
+            d = math.hypot(nos[b][0]-nos[a][0], nos[b][1]-nos[a][1]); U.append(((nos[b][0]-nos[a][0])/d, (nos[b][1]-nos[a][1])/d))
+        ini = 0
+        for k in range(1, len(U)+1):
+            if k == len(U) or abs(U[k][0]*U[ini][1]-U[k][1]*U[ini][0]) > 1e-6: pecas.append((fn, nos[L[ini]], nos[L[k]], 1)); ini = k
+        for k, v in enumerate(L):
+            u = [U[z] for z in (k-1, k) if 0 <= z < len(U)]; x, y = sum(z[0] for z in u), sum(z[1] for z in u); d = math.hypot(x, y)
+            corda.setdefault(v, ((x/d, y/d), face))
+    cadeia(g['inf'], 'Banzo inferior', max(0., si['ymax']))
+    for L in g['cadeias']: cadeia(L, 'Banzo superior', max(0., -ss['ymin']))
     for fn, i, j in g['barras']:
         if fn[:5] == 'Banzo': continue
-        a, b = nos[i], nos[j]
-        if a[1] > b[1]: a, b = b, a      # de baixo para cima
-        L = math.hypot(b[0]-a[0], b[1]-a[1]); u = ((b[0]-a[0])/L, (b[1]-a[1])/L)
-        ra = max(0., si['ymax'])/max(u[1], .2)                                       # ate a face do banzo inferior
-        sg = 1. if b[0] < half-1e-6 else -1. if b[0] > half+1e-6 else 0.
-        nv = (-incl*sg/c, 1/c)                                                        # normal do banzo superior
-        rb = max(0., -ss['ymin'])/max(abs(u[0]*nv[0]+u[1]*nv[1]), .2)
-        if ra+rb > .6*L: ra, rb = ra*.6*L/(ra+rb), rb*.6*L/(ra+rb)
-        pecas.append((fn, (a[0]+u[0]*ra, a[1]+u[1]*ra), (b[0]-u[0]*rb, b[1]-u[1]*rb), 0))
+        if nos[i][1] > nos[j][1]: i, j = j, i      # de baixo para cima
+        a, b = nos[i], nos[j]; L = math.hypot(b[0]-a[0], b[1]-a[1]); u = ((b[0]-a[0])/L, (b[1]-a[1])/L); r = []
+        for v in (i, j): d, f = corda[v]; r.append(f/max(abs(u[0]*d[1]-u[1]*d[0]), .2))      # ate a face do banzo
+        if sum(r) > .6*L: r = [z*.6*L/sum(r) for z in r]
+        pecas.append((fn, (a[0]+u[0]*r[0], a[1]+u[1]*r[0]), (b[0]-u[0]*r[1], b[1]-u[1]*r[1]), 0))
     comp = lambda p: math.hypot(p[2][0]-p[1][0], p[2][1]-p[1][1])
     peso = sum(comp(p)*S[p[0]]['kgm']/1000 for p in pecas)
     pp = peso*G/(g['vao']/1000*esp/1000)                                              # peso proprio por m2 em planta
@@ -230,4 +284,4 @@ def tesoura(vao, incl, h0, n, tipo, perfis, esp, cp, sc, vento):
         R[k] = dict(perfil=S[k]['nome'], kgm=S[k]['kgm'], n=len([p for p in pecas if p[0] == k]), comp=sum(comp(p) for p in pecas if p[0] == k),
                     peso=sum(comp(p) for p in pecas if p[0] == k)*S[k]['kgm']/1000, tracao=max(0., max(T)), compressao=max(0., -min(T)), lc=lc, lt=lt, ok=lc <= 200 and lt <= 300)
     ang = [math.degrees(math.atan2(abs(nos[j][1]-nos[i][1]), abs(nos[j][0]-nos[i][0]))) for f, i, j in g['barras'] if f == 'Diagonal']
-    return dict(g=g, S=S, pecas=[p+(comp(p),) for p in pecas], peso=peso, grupos=R, altura=max(g['H']), reacao=R1, reacao_vento=R2, ang=(min(ang), max(ang)) if ang else (0., 0.), N=(N1, N2))
+    return dict(g=g, S=S, pecas=[p+(comp(p),) for p in pecas], peso=peso, grupos=R, altura=max(z for x, z in nos)-min(z for x, z in nos), reacao=R1, reacao_vento=R2, ang=(min(ang), max(ang)) if ang else (0., 0.), N=(N1, N2))

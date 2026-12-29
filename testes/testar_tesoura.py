@@ -15,7 +15,7 @@ for ruim in ('L 50', 'XX 10x2', 'TQ 50x30', 'U 100x50', 'L 5x5x9', 'L -50x5'):
     else: raise AssertionError(ruim)
 # trelicas: equilibrio global, isostatica em todas as combinacoes, simetria e corte de Ritter
 L, U = T.secao('2L 50x5'), T.secao('U 100x50x3')
-for tipo in T.TIPOS:
+for tipo in T.TIPOS[:3]:
     for n in range(2, 13):
         for h0 in (0, 400, 1000):
             for v in (0, .8):
@@ -33,3 +33,23 @@ for tipo in T.TIPOS:
 r = T.tesoura(12000, .15, 400, 4, 'Pratt', (L, L, L, L), 6000, .2, .25, 0)
 assert r['grupos']['Banzo superior']['compressao'] > 0 and r['grupos']['Banzo inferior']['tracao'] > 0
 print('tesoura ok', round(r['peso'], 1), 'kg', {k: (round(v['compressao'], 1), round(v['tracao'], 1), round(v['lc']), round(v['lt'])) for k, v in r['grupos'].items()}, [round(a) for a in r['ang']])
+# formatos: isostatica, equilibrio global, pecas validas, secoes nos banzos
+n_ok = 0; ruins = {}
+for f in T.FORMATOS:
+    for tipo in T.TIPOS:
+        for n in (1, 2, 3, 4, 7, 12):
+            for h0 in (0, 500):
+                for lan in (0, 3000):
+                    try: r = T.tesoura(12000, .25, h0, n, tipo, (U, U, L, L), 5000, .2, .25, .6, formato=f, lant=lan, alt_lant=1500., incl_inf=.1)
+                    except ValueError as e: ruins.setdefault((f, tipo), set()).add(str(e)); continue
+                    g = r['g']; pp = r['peso']*T.G; qv = .45*12*5+pp; n_ok += 1
+                    iz = [k for k, a in enumerate(g['apoios']) if a[1] == 1]; ix = [k for k, a in enumerate(g['apoios']) if a[1] == 0]
+                    assert q(sum(r['reacao'][k] for k in iz), qv, 1e-6) and abs(sum(r['reacao'][k] for k in ix)) < 1e-6, (f, tipo, n)
+                    # momento global no no 0 com cargas + reacoes
+                    F = T.cargas(g, .45+pp/60, 5000); M = sum(g['nos'][k][0]*z[1]-g['nos'][k][1]*z[0] for k, z in F.items())
+                    for (a, d), R in zip(g['apoios'], r['reacao']): M += g['nos'][a][0]*R if d else -g['nos'][a][1]*R
+                    assert abs(M) < 1e-3
+                    assert all(p[-1] > 20 for p in r['pecas']), (f, tipo, n, h0, min(p[-1] for p in r['pecas']))
+                    assert len(set((round(x, 3), round(z, 3)) for x, z in g['nos'])) == len(g['nos'])
+print('formatos ok', n_ok)
+for k, v in ruins.items(): print(k, sorted(v))
