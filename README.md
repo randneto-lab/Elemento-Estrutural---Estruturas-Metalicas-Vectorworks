@@ -13,7 +13,8 @@ Perfis metálicos de fabricantes brasileiros para o Vectorworks 2027 (Windows), 
 | `vwx_perfis/biblioteca.py` | Pastas por fabricante, símbolos, registro, IFC e quantitativo |
 | `vwx_perfis/lsf_vwx.py` | Steel frame: lê a parede, cria as peças e a lista de corte |
 | `marionetes/tesoura_metalica.py` | Tesoura paramétrica em vários formatos (código para colar no nó) |
-| `vwx_perfis/tesoura_calc.py` | Cálculo da tesoura em Python puro; `ferramentas/montar_marionetes.py` junta cálculo e nó |
+| `marionetes/pilar_metalico.py` | Pilar paramétrico simples, treliçado ou em caixa |
+| `vwx_perfis/tesoura_calc.py`, `pilar_calc.py` | Cálculo da tesoura em Python puro; `ferramentas/montar_marionetes.py` junta cálculo e nó |
 | `comandos/` | Scripts dos comandos de menu: criar biblioteca, atualizar peças, steel frame da parede |
 | `testes/` | Testes que rodam fora do Vectorworks |
 
@@ -60,6 +61,16 @@ Em planta (Top/Plan) aparece a faixa do banzo superior com os nós; a treliça s
 - **Avisos:** esbeltez acima de 200 (compressão) ou 300 (tração), com comprimento entre nós e o menor raio de giração, e diagonais fora de 30 a 60 graus.
 - **Não verifica:** resistência das barras, ligações, flambagem do banzo fora do plano entre contenções, flecha, nem combinações de norma. Isso cabe ao responsável técnico.
 - **Registros:** cada peça recebe `Perfil estrutural BR`; a tesoura recebe `Tesoura metalica BR` e IFC (`IfcElementAssembly`, tipo TRUSS).
+
+## Marionete: pilar metálico
+
+Mesmos passos da tesoura, com `marionetes/pilar_metalico.py`. Um objeto cria a malha de pilares (filas no vão e pórticos no comprimento).
+
+- **Tipos:** perfil simples ou duplo, treliçado de dois banzos e caixa de quatro cantoneiras. O U a 90 graus abre para dentro.
+- **Inclui:** placa de base, placa de topo e chumbadores (medidas nominais).
+- **Calcula:** peso, raios de giração e esbeltez (K informado pelo usuário). **Não verifica** resistência, placa, chumbadores nem fundação.
+
+![Pilares](imagens/tipos_de_pilar.png)
 
 ## Origem dos pesos
 

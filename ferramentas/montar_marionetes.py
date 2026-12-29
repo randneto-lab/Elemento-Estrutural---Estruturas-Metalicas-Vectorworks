@@ -43,21 +43,30 @@ def tamanho(t):
     return n
 
 
-for calc, no, saida in (('tesoura_calc.py', 'tesoura_no.py', 'tesoura_metalica.py'),):
-    c = open(os.path.join(R, 'vwx_perfis', calc), encoding='utf-8').read().split('\n')
+def embutir(nome):
+    """modulo de calculo com o recuo de dentro do RunNode"""
     out = []
-    for l in c:
+    for l in open(os.path.join(R, 'vwx_perfis', nome), encoding='utf-8').read().split('\n'):
         if l.startswith('# -*-'): continue
         n = len(l)-len(l.lstrip(' '))
         out.append('\t'+'\t'*(n//4)+' '*(n % 4)+l.lstrip(' ') if l.strip() else '')
+    return '\n'.join(out).rstrip()
+
+
+LB, LA = lista(False), lista(True)
+LP = [rot('Gerdau', r) for r in G]
+LP += [rot('Arcelor', r) for r in A if r['familia'] == 'U laminado' or (r['familia'] in ('U dobrado', 'U enrijecido') and num(r['perfil'].split(' ')[1].split('x')[0]) >= 100
+       and num(r['perfil'].split(' ')[1].split('x')[1]) >= 50 and not r['perfil'].endswith('x2,25'))]
+LP += [rot('Arcelor', r) for r in A if r['familia'] == 'Cantoneira metrica' and num(r['perfil'].split(' ')[1].split('x')[0]) >= 50 and num(r['perfil'].split('x')[1]) >= 5]
+acha = lambda L, p: [i for i, x in enumerate(L) if x.startswith(p+' -')][0]
+TROCA = (('\t#CALCULO#', embutir('tesoura_calc.py')), ('\t#CALCULO_PILAR#', embutir('pilar_calc.py')), ('#CATALOGO#', '\n'.join(CAT)), ('#LISTA_BANZO#', repr(LB)), ('#LISTA_ALMA#', repr(LA)), ('#LISTA_PILAR#', repr(LP)),
+         ('#PADRAO_BANZO#', str(acha(LB, 'L 50x5'))), ('#PADRAO_ALMA#', str(acha(LA, 'L 40x4'))), ('#PADRAO_PILAR#', str(acha(LP, 'U 150x50x3'))))
+for no, saida in (('tesoura_no.py', 'tesoura_metalica.py'), ('pilar_no.py', 'pilar_metalico.py')):
     t = open(os.path.join(R, 'marionetes', no), encoding='utf-8').read()
     assert t.count('\t#CALCULO#') == 1
-    LB, LA = lista(False), lista(True)
-    acha = lambda L, p: [i for i, x in enumerate(L) if x.startswith(p+' -')][0]
-    for a, b in (('\t#CALCULO#', '\n'.join(out).rstrip()), ('#CATALOGO#', '\n'.join(CAT)), ('#LISTA_BANZO#', repr(LB)), ('#LISTA_ALMA#', repr(LA)),
-                 ('#PADRAO_BANZO#', str(acha(LB, 'L 50x5'))), ('#PADRAO_ALMA#', str(acha(LA, 'L 40x4')))):
-        t = t.replace(a, b)
+    for a, b in TROCA: t = t.replace(a, b)
     compile(t, saida, 'exec')
     assert tamanho(t) < 33000, tamanho(t)
     with open(os.path.join(R, 'marionetes', saida), 'w', encoding='utf-8', newline='\n') as f: f.write(t)
-    print(saida, len(t), 'banzos', len(LB), 'alma', len(LA), 'catalogo', len(CAT), 'campo', tamanho(t))
+    print(saida, len(t), 'campo', tamanho(t))
+print('listas', len(LB), len(LA), len(LP), 'catalogo', len(CAT))

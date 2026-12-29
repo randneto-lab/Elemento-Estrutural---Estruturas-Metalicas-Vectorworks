@@ -15,9 +15,9 @@ class Node:
     def __getattr__(s, n): return lambda *a: None
 class Meta(type): pass
 M = types.SimpleNamespace(NodeDefinition=lambda c: c, OrderedClass=Meta, Node=Node, OIPControl=Ctl, PortOut=Ctl, PortIn=Ctl, WidgetType=types.SimpleNamespace(Popup=1, Real=2, Int=3, Bool=4, Text=5))
-def rodar(**k):
+def rodar(arq='tesoura_metalica.py', **k):
     v = VS('vs'); v.log = []; G = {'vs': v, 'Marionette': M}
-    exec(open(os.path.join(R, 'marionetes', 'tesoura_metalica.py'), encoding='utf-8').read(), G)
+    exec(open(os.path.join(R, 'marionetes', arq), encoding='utf-8').read(), G)
     for a, b in k.items(): getattr(G['Params'], [n for n in dir(G['Params']) if n.startswith(a+'_')][0]).value = b
     G['RunNode'](types.SimpleNamespace(Params=G['Params'])); return G['Params'].obj.value, [a[0] for n, a in v.log if n == 'CreateText']
 o, t = rodar(); assert len(o) == 50 and ' kg' in t[0], (len(o), t); print(t)
