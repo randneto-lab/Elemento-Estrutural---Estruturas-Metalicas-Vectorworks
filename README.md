@@ -13,6 +13,7 @@ Perfis metálicos de fabricantes brasileiros para o Vectorworks 2027 (Windows), 
 | `vwx_perfis/biblioteca.py` | Pastas por fabricante, símbolos, registro, IFC e quantitativo |
 | `vwx_perfis/lsf_vwx.py` | Steel frame: lê a parede, cria as peças e a lista de corte |
 | `marionetes/tesoura_metalica.py` | Tesoura paramétrica em vários formatos (código para colar no nó) |
+| `marionetes/galpao.py` | Viga de pórtico, terças, contraventamentos, longarinas e telhas |
 | `marionetes/pilar_metalico.py` | Pilar paramétrico simples, treliçado ou em caixa |
 | `vwx_perfis/tesoura_calc.py`, `pilar_calc.py` | Cálculo da tesoura em Python puro; `ferramentas/montar_marionetes.py` junta cálculo e nó |
 | `comandos/` | Scripts dos comandos de menu: criar biblioteca, atualizar peças, steel frame da parede |
@@ -71,6 +72,24 @@ Mesmos passos da tesoura, com `marionetes/pilar_metalico.py`. Um objeto cria a m
 - **Calcula:** peso, raios de giração e esbeltez (K informado pelo usuário). **Não verifica** resistência, placa, chumbadores nem fundação.
 
 ![Pilares](imagens/tipos_de_pilar.png)
+
+## Marionete: galpão
+
+`marionetes/galpao.py` completa a estrutura. Funciona **com tesoura** (outro objeto) ou com **viga de pórtico W**, com mísula. Inclui terças, correntes, mãos-francesas, contraventamentos em X da cobertura e verticais, longarinas laterais e telhas.
+
+Para encaixar os três objetos, insira todos na mesma origem e repita:
+
+| Medida | Galpão | Tesoura | Pilar |
+|---|---|---|---|
+| Vão | Vao | Vao | Distancia entre filas |
+| Espaçamento | Distancia entre porticos | Espacamento entre tesouras | Distancia entre porticos |
+| Quantidade | N vãos | Quantidade = N + 1 | Porticos = N + 1 |
+| Altura | Altura do pilar | Altura do banzo inferior | Altura do pilar |
+| Tesoura | altura no apoio, inclinação, painéis | iguais | |
+
+Faltam: oitões, calhas, chapas de ligação e parafusos, telhado em arco, borboleta e shed repetido.
+
+![Galpão](imagens/galpao_montado.png)
 
 ## Origem dos pesos
 

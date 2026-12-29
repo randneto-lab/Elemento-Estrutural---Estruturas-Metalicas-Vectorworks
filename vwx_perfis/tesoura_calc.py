@@ -39,14 +39,14 @@ def secao(texto, folga=8., biblioteca=None, giro=0):
     """interpreta o nome do perfil. biblioteca(nome) devolve dict(d, bf, tw, tf, kgm, nome, fab, area) ou None.
     x = lateral, y = no plano da tesoura; origem no centroide. giro: 0, 90, -90 ou 180 graus, em cada peca antes de montar a dupla
     (U a 90 = aberto para cima no banzo inferior e para baixo no superior, ou seja, para dentro da tesoura)"""
-    t = ' '.join(texto.replace('X', 'x').split())
+    t = ' '.join(texto.split(' - ')[0].replace('X', 'x').split())
     b = biblioteca(t) if biblioteca else None
     if b:
         d, m, w, f = b['d'], b['bf'], b['tw'], b['tf']
         P = [([(-m/2, -d/2), (m/2, -d/2), (m/2, f-d/2), (w/2, f-d/2), (w/2, d/2-f), (m/2, d/2-f), (m/2, d/2), (-m/2, d/2), (-m/2, d/2-f), (-w/2, d/2-f), (-w/2, f-d/2), (-m/2, f-d/2)], 1)]
         P = [(girar(x, giro), z) for x, z in P]
         return _fecha(P, b['nome'], b['fab'], b['kgm'], 'Catalogo do fabricante', giro)
-    r = re.match(r'^(2L|L|2UL|UL|2U|U|2Ue|Ue|TQ|TR|TC)\s*([\d.,x ]+)$', t, re.I)
+    r = re.match(r'^(2L|L|2UL|UL|2U|U|2Ue|Ue|TQ|TR|TC|BR)\s*([\d.,x ]+)$', t, re.I)
     if not r:
         raise ValueError('Perfil nao reconhecido: ' + texto)
     k = r.group(1).upper()
@@ -76,9 +76,10 @@ def secao(texto, folga=8., biblioteca=None, giro=0):
         a, c, e = _tres(v, 3, texto); cond = 2*e < min(a, c)
         base = ret(0, 0, c, a); furo = ret(e, e, c-e, a-e)
     else:
-        D, e = _tres(v, 2, texto); cond = 2*e < D
+        if q == 'BR': v = v+[v[0]/2]      # barra redonda macica
+        D, e = _tres(v, 2, texto); cond = 2*e < D or q == 'BR'
         cir = lambda R: [(R*math.cos(math.pi*i/18), R*math.sin(math.pi*i/18)) for i in range(36)]
-        base = cir(D/2); furo = cir(D/2-e)
+        base = cir(D/2); furo = cir(D/2-e) if q != 'BR' else None; v = v[:1] if q == 'BR' else v
     if not cond:
         raise ValueError('Espessura incompativel: ' + texto)
     if q in ('U', 'UL', 'UE') and giro == 90 and not dup: livre = a-2*v[-1]      # espaco entre as abas, onde entram montantes e diagonais
@@ -88,7 +89,7 @@ def secao(texto, folga=8., biblioteca=None, giro=0):
     P = [(base, 1)]+([(furo, -1)] if furo else [])
     if dup:
         P.append(([(-x, y) for x, y in base], 1))
-    nome = '%s %s' % (r.group(1).replace('l', 'L').replace('u', 'U').replace('t', 'T').replace('q', 'Q').replace('r', 'R').replace('c', 'C').replace('E', 'e'), 'x'.join(('%g' % z).replace('.', ',') for z in v))
+    nome = '%s %s' % (r.group(1).replace('l', 'L').replace('u', 'U').replace('t', 'T').replace('q', 'Q').replace('r', 'R').replace('c', 'C').replace('b', 'B').replace('E', 'e'), 'x'.join(('%g' % z).replace('.', ',') for z in v))
     return _fecha(P, nome, 'GENERICO', None, 'Calculado pela secao, aco 7,85', giro, livre)
 
 
@@ -111,7 +112,7 @@ def do_catalogo(C, texto, duplo=False, folga=8., giro=0):
     fab, nome, sec, k = c
     if nome[0] in 'WH':      # W e HP: sempre simples
         d, b, w, f = [float(z.replace(',', '.')) for z in sec.split('x')]
-        return secao(nome, folga, lambda t: dict(d=d, bf=b, tw=w, tf=f, kgm=k, nome=nome, fab=fab), giro)
+        s = secao(nome, folga, lambda t: dict(d=d, bf=b, tw=w, tf=f, kgm=k, nome=nome, fab=fab), giro); s.update(tw=w, tf=f); return s
     s = secao(('2' if duplo else '')+sec, folga, None, giro)
     s.update(nome=('2' if duplo else '')+nome, fab=fab, kgm=k*(2 if duplo else 1), origem='Catalogo do fabricante')
     return s
