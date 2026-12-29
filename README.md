@@ -55,6 +55,7 @@ Em planta (Top/Plan) aparece a faixa do banzo superior com os nós; a treliça s
 
 ![Giro](imagens/giro_do_perfil_U.png)
 
+- **Montante de apoio e montante do lanternim:** iguais aos montantes, ao banzo superior, ao banzo inferior ou com perfil próprio. O U a 90 graus abre para o meio do vão nos dois lados.
 - **Esforços:** treliça de nós rotulados, com permanente (mais o peso da tesoura), sobrecarga e sucção do vento, valores característicos. As cargas iniciais são só exemplo.
 - **Avisos:** esbeltez acima de 200 (compressão) ou 300 (tração), com comprimento entre nós e o menor raio de giração, e diagonais fora de 30 a 60 graus.
 - **Não verifica:** resistência das barras, ligações, flambagem do banzo fora do plano entre contenções, flecha, nem combinações de norma. Isso cabe ao responsável técnico.

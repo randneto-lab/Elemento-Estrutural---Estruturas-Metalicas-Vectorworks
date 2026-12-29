@@ -31,6 +31,10 @@ class Params(metaclass = Marionette.OrderedClass):
 	d02_moduplo = Marionette.OIPControl( 'Duplo montantes', Marionette.WidgetType.Bool, True)
 	d03_mogiro = Marionette.OIPControl( 'Giro montantes (graus)', Marionette.WidgetType.Popup, 0, ['0', '90', '-90', '180'])
 	d04_mooutro = Marionette.OIPControl( 'Outro perfil montantes', Marionette.WidgetType.Text, '')
+	d05_apoioperfil = Marionette.OIPControl( 'Montante de apoio (pontas)', Marionette.WidgetType.Popup, 0, ['Igual aos montantes', 'Igual ao banzo superior', 'Igual ao banzo inferior', 'Outro (campo abaixo)'])
+	d06_apoiooutro = Marionette.OIPControl( 'Outro perfil montante de apoio', Marionette.WidgetType.Text, '')
+	d07_lantperfil = Marionette.OIPControl( 'Montante do lanternim', Marionette.WidgetType.Popup, 0, ['Igual aos montantes', 'Igual ao banzo superior', 'Igual ao banzo inferior', 'Outro (campo abaixo)'])
+	d08_lantoutro = Marionette.OIPControl( 'Outro perfil montante do lanternim', Marionette.WidgetType.Text, '')
 	e01_diperfil = Marionette.OIPControl( 'Perfil diagonais', Marionette.WidgetType.Popup, 1, ['L 40x3 - 1,84 kg/m (Arcelor)', 'L 40x4 - 2,42 kg/m (Arcelor)', 'L 40x5 - 2,97 kg/m (Arcelor)', 'L 45x3 - 2,09 kg/m (Arcelor)', 'L 45x4 - 2,74 kg/m (Arcelor)', 'L 45x5 - 3,38 kg/m (Arcelor)', 'L 45x6 - 4,07 kg/m (Arcelor)', 'L 50x3 - 2,33 kg/m (Arcelor)', 'L 50x4 - 3,06 kg/m (Arcelor)', 'L 50x5 - 3,77 kg/m (Arcelor)', 'L 50x6 - 4,47 kg/m (Arcelor)', 'L 60x4 - 3,7 kg/m (Arcelor)', 'L 60x5 - 4,57 kg/m (Arcelor)', 'L 60x6 - 5,42 kg/m (Arcelor)', 'L 65x4 - 4,03 kg/m (Arcelor)', 'L 65x5 - 4,98 kg/m (Arcelor)', 'L 65x6 - 5,91 kg/m (Arcelor)', 'L 25,4x3,17 - 1,19 kg/m (Arcelor)', 'L 25,4x4,76 - 1,73 kg/m (Arcelor)', 'L 25,4x6,35 - 2,22 kg/m (Arcelor)', 'L 31,75x3,17 - 1,53 kg/m (Arcelor)', 'L 31,75x4,76 - 2,22 kg/m (Arcelor)', 'L 31,75x6,35 - 2,86 kg/m (Arcelor)', 'L 38,1x3,17 - 1,84 kg/m (Arcelor)', 'L 38,1x4,76 - 2,69 kg/m (Arcelor)', 'L 38,1x6,35 - 3,5 kg/m (Arcelor)', 'L 44,45x3,17 - 2,16 kg/m (Arcelor)', 'L 44,45x4,76 - 3,17 kg/m (Arcelor)', 'L 44,45x6,35 - 4,14 kg/m (Arcelor)', 'L 50,8x3,17 - 2,46 kg/m (Arcelor)', 'L 50,8x4,76 - 3,63 kg/m (Arcelor)', 'L 50,8x6,35 - 4,75 kg/m (Arcelor)', 'L 63,5x4,76 - 4,57 kg/m (Arcelor)', 'L 63,5x6,35 - 6,1 kg/m (Arcelor)', 'U 50x25x2 - 1,45 kg/m (Arcelor)', 'U 50x25x2,65 - 1,85 kg/m (Arcelor)', 'U 50x25x3 - 2,07 kg/m (Arcelor)', 'U 75x40x2 - 2,3 kg/m (Arcelor)', 'U 75x40x2,65 - 3 kg/m (Arcelor)', 'U 75x40x3 - 3,37 kg/m (Arcelor)', 'U 100x40x2 - 2,7 kg/m (Arcelor)', 'U 100x40x2,65 - 3,52 kg/m (Arcelor)', 'U 100x40x3 - 3,95 kg/m (Arcelor)', 'U 100x50x2 - 3,02 kg/m (Arcelor)', 'U 100x50x2,65 - 3,93 kg/m (Arcelor)', 'U 100x50x3 - 4,43 kg/m (Arcelor)', 'Ue 75x40x15x2 - 2,65 kg/m (Arcelor)', 'Ue 75x40x15x2,65 - 3,42 kg/m (Arcelor)', 'Ue 75x40x15x3 - 3,87 kg/m (Arcelor)', 'Ue 100x40x15x2 - 3,05 kg/m (Arcelor)', 'Ue 100x40x15x2,65 - 3,95 kg/m (Arcelor)', 'Ue 100x40x15x3 - 4,47 kg/m (Arcelor)', 'Ue 100x50x17x2 - 3,42 kg/m (Arcelor)', 'Ue 100x50x17x2,65 - 4,45 kg/m (Arcelor)', 'Ue 100x50x17x3 - 5,03 kg/m (Arcelor)'])
 	e02_diduplo = Marionette.OIPControl( 'Duplo diagonais', Marionette.WidgetType.Bool, True)
 	e03_digiro = Marionette.OIPControl( 'Giro diagonais (graus)', Marionette.WidgetType.Popup, 0, ['0', '90', '-90', '180'])
@@ -228,13 +232,13 @@ def RunNode(self):
 		sup = [(inf[0] if i == 0 else inf[-1]) if ponta(i) else no(X[i], T[i]) for i in range(S+1)]
 		B += [('Banzo inferior', inf[k], inf[k+1]) for k in range(len(inf)-1)]+[('Banzo superior', sup[k], sup[k+1]) for k in range(S)]
 		if tipo == TIPOS[3]:
-			if not ponta(0): B += [('Montante', inf[0], sup[0]), ('Diagonal', inf[0], sup[1])]
-			if not ponta(S): B += [('Montante', inf[-1], sup[S]), ('Diagonal', inf[-1], sup[S-1])]
+			if not ponta(0): B += [('Montante de apoio', inf[0], sup[0]), ('Diagonal', inf[0], sup[1])]
+			if not ponta(S): B += [('Montante de apoio', inf[-1], sup[S]), ('Diagonal', inf[-1], sup[S-1])]
 			for k in range(1, S-1): B += [('Diagonal', inf[k], sup[k]), ('Diagonal', inf[k], sup[k+1])]
 		elif tipo == TIPOS[4]:
 			B += [('Montante', inf[1], sup[2]), ('Diagonal', inf[1], sup[1]), ('Diagonal', inf[1], sup[3])]
 		else:
-			B += [('Montante', inf[k], sup[k]) for k in range(S+1) if not ponta(k)]
+			B += [('Montante de apoio' if k in (0, S) else 'Montante', inf[k], sup[k]) for k in range(S+1) if not ponta(k)]
 			for k in range(S):
 				if (k == 0 and ponta(0)) or (k == S-1 and ponta(S)): continue      # painel de ponta ja e um triangulo
 				e = (X[k]+X[k+1])/2 < V/2
@@ -249,7 +253,7 @@ def RunNode(self):
 			zl = T[a]+alt_lant; w = X[b]-X[a]; ic = incl
 			if zl < T[ci]+100: raise ValueError('Lanternim: altura de pelo menos %.2f m' % ((T[ci]-T[a]+100)/1000))
 			p1, p2 = no(X[a], zl), no(X[b], zl); ap = no(c, zl+ic*w/2)
-			B += [('Montante', sup[a], p1), ('Montante', sup[b], p2), ('Diagonal', sup[ci], p1), ('Diagonal', sup[ci], p2), ('Banzo superior', p1, ap), ('Banzo superior', ap, p2)]
+			B += [('Montante do lanternim', sup[a], p1), ('Montante do lanternim', sup[b], p2), ('Diagonal', sup[ci], p1), ('Diagonal', sup[ci], p2), ('Banzo superior', p1, ap), ('Banzo superior', ap, p2)]
 			tel = [t for k, t in enumerate(tel) if not a <= k < b]+[(p1, ap), (ap, p2)]; cad.append([p1, ap, p2]); lan = w
 		if len(B)+3 != 2*len(nos): raise ValueError('Combinacao de formato e trelicamento sem solucao; mude os paineis')
 		A = [(inf[0], 0), (inf[0], 1), (inf[-1], 1)]
@@ -298,12 +302,13 @@ def RunNode(self):
 		return F
 
 
-	GRUPOS = ('Banzo superior', 'Banzo inferior', 'Montante', 'Diagonal')
+	GRUPOS = ('Banzo superior', 'Banzo inferior', 'Montante', 'Diagonal', 'Montante de apoio', 'Montante do lanternim')
 
 
 	def tesoura(vao, incl, h0, n, tipo, perfis, esp, cp, sc, vento, **forma):
-		"""perfis = secoes (banzo superior, banzo inferior, montantes, diagonais). Devolve geometria, pecas e resumo por grupo"""
-		g = geometria(vao, incl, h0, n, tipo, **forma); S = dict(zip(GRUPOS, perfis)); nos = g['nos']; pecas = []
+		"""perfis = secoes (banzo superior, banzo inferior, montantes, diagonais e, se diferentes dos montantes, apoio e lanternim).
+		Peca: (funcao, inicio, fim, marca, comprimento); marca 1 = banzo, 2 = secao espelhada (abertura do U para o meio do vao). Devolve geometria, pecas e resumo por grupo"""
+		g = geometria(vao, incl, h0, n, tipo, **forma); S = dict(zip(GRUPOS, list(perfis)+[perfis[2]]*(6-len(perfis)))); nos = g['nos']; pecas = []
 		ss = S['Banzo superior'] = espelhar(S['Banzo superior']); si = S['Banzo inferior']; corda = {}
 		def cadeia(L, fn, face):
 			"uma peca por trecho reto; guarda a direcao do banzo em cada no"
@@ -316,16 +321,15 @@ def RunNode(self):
 			for k, v in enumerate(L):
 				u = [U[z] for z in (k-1, k) if 0 <= z < len(U)]; x, y = sum(z[0] for z in u), sum(z[1] for z in u); d = math.hypot(x, y)
 				corda.setdefault(v, ((x/d, y/d), face))
-		larg = max(S[k]['xmax']-S[k]['xmin'] for k in ('Montante', 'Diagonal'))
-		cadeia(g['inf'], 'Banzo inferior', 0. if larg <= si['livre'] else max(0., si['ymax']))
-		for L in g['cadeias']: cadeia(L, 'Banzo superior', 0. if larg <= ss['livre'] else max(0., -ss['ymin']))
+		cadeia(g['inf'], 'Banzo inferior', (si['livre'], max(0., si['ymax'])))
+		for L in g['cadeias']: cadeia(L, 'Banzo superior', (ss['livre'], max(0., -ss['ymin'])))
 		for fn, i, j in g['barras']:
 			if fn[:5] == 'Banzo': continue
 			if nos[i][1] > nos[j][1]: i, j = j, i      # de baixo para cima
 			a, b = nos[i], nos[j]; L = math.hypot(b[0]-a[0], b[1]-a[1]); u = ((b[0]-a[0])/L, (b[1]-a[1])/L); r = []
-			for v in (i, j): d, f = corda[v]; r.append(f/max(abs(u[0]*d[1]-u[1]*d[0]), .2))      # ate a face do banzo
+			for v in (i, j): d, (li, f) = corda[v]; f = 0. if S[fn]['xmax']-S[fn]['xmin'] <= li else f; r.append(f/max(abs(u[0]*d[1]-u[1]*d[0]), .2))      # ate a face do banzo, ou ate o eixo se cabe dentro do U deitado
 			if sum(r) > .6*L: r = [z*.6*L/sum(r) for z in r]
-			pecas.append((fn, (a[0]+u[0]*r[0], a[1]+u[1]*r[0]), (b[0]-u[0]*r[1], b[1]-u[1]*r[1]), 0))
+			pecas.append((fn, (a[0]+u[0]*r[0], a[1]+u[1]*r[0]), (b[0]-u[0]*r[1], b[1]-u[1]*r[1]), 2 if len(fn) > 8 and a[0] < g['cume']-1 else 0))
 		comp = lambda p: math.hypot(p[2][0]-p[1][0], p[2][1]-p[1][1])
 		peso = sum(comp(p)*S[p[0]]['kgm']/1000 for p in pecas)
 		pp = peso*G/(g['vao']/1000*esp/1000)                                              # peso proprio por m2 em planta
@@ -347,7 +351,7 @@ def RunNode(self):
 	K=float(vs.GetUnits()[3])/25.4
 	REC,RT='Perfil estrutural BR','Tesoura metalica BR'
 	br=lambda v,c=2: (('%.*f'%(c,v)).rstrip('0').rstrip('.') if c else '%.0f'%v).replace('.',',') or '0'
-	CL={'Banzo superior':('Tesoura-Banzos',(120,135,150)),'Banzo inferior':('Tesoura-Banzos',(120,135,150)),'Montante':('Tesoura-Montantes',(165,175,185)),'Diagonal':('Tesoura-Diagonais',(200,150,85)),'Legenda':('Tesoura-Legenda',(0,0,0))}
+	CL={'Banzo superior':('Tesoura-Banzos',(120,135,150)),'Banzo inferior':('Tesoura-Banzos',(120,135,150)),'Montante':('Tesoura-Montantes',(165,175,185)),'Montante de apoio':('Tesoura-Montantes',(165,175,185)),'Montante do lanternim':('Tesoura-Montantes',(165,175,185)),'Diagonal':('Tesoura-Diagonais',(200,150,85)),'Legenda':('Tesoura-Legenda',(0,0,0))}
 	ativa=vs.ActiveClass()
 	for c_,rgb in CL.values():
 		if not ok(vs.GetObject(c_)):
@@ -678,12 +682,19 @@ GERDAU|W 150x13,0|148x100x4,3x4,9|13,0
 		if s: return s
 		if dup and tx[0]!='2' and tx[:1].upper() in('L','U'): tx='2'+tx
 		return secao(tx,v_('f01_chapa'),None,gi)
+	def extremo(op,outro,nome):
+		"montantes das pontas: segue os montantes, um dos banzos ou um perfil proprio (com o giro dos montantes)"
+		k=int(op.value); tx=str(outro.value or '').strip()
+		if k<3: return PF[(2,0,1)[k]]
+		if not tx: raise ValueError(nome+': escreva o perfil no campo Outro perfil')
+		return do_catalogo(CAT,tx,False,v_('f01_chapa'),PF[2]['giro']) or secao(tx,v_('f01_chapa'),None,PF[2]['giro'])
 	try:
+		PF=[escolha(g,l) for g,l in(('b',L_BANZO),('c',L_BANZO),('d',L_ALMA),('e',L_ALMA))]
 		VAO,ESP,Q=v_('a03_vao')*1000,v_('a14_espac')*1000,int(pa.a13_quant.value)
 		if not 1<=Q<=100: raise ValueError('Quantidade de tesouras: use de 1 a 100')
 		if not 500<=ESP<=20000: raise ValueError('Espacamento: use de 0,5 a 20 m')
 		if min(v_('g01_perm'),v_('g02_sobre'),v_('g03_vento'),v_('f01_chapa'))<0: raise ValueError('Cargas e chapa de ligacao: use valores positivos')
-		R=tesoura(VAO,v_('a04_inclin')/100,v_('a05_altapoio'),int(pa.a06_paineis.value),TIPOS[int(pa.a02_trelica.value)],[escolha(g,l) for g,l in(('b',L_BANZO),('c',L_BANZO),('d',L_ALMA),('e',L_ALMA))],ESP,v_('g01_perm'),v_('g02_sobre'),v_('g03_vento'),formato=FORMATOS[int(pa.a01_formato.value)],cume=v_('a07_shed')/100,incl_inf=v_('a08_semlinha')/100,aba=v_('a09_abalarg')*1000,incl_aba=v_('a10_abaincl')/100,lant=v_('a11_lantlarg')*1000,alt_lant=v_('a12_lantalt')*1000)
+		R=tesoura(VAO,v_('a04_inclin')/100,v_('a05_altapoio'),int(pa.a06_paineis.value),TIPOS[int(pa.a02_trelica.value)],PF+[extremo(pa.d05_apoioperfil,pa.d06_apoiooutro,'Montante de apoio'),extremo(pa.d07_lantperfil,pa.d08_lantoutro,'Montante do lanternim')],ESP,v_('g01_perm'),v_('g02_sobre'),v_('g03_vento'),formato=FORMATOS[int(pa.a01_formato.value)],cume=v_('a07_shed')/100,incl_inf=v_('a08_semlinha')/100,aba=v_('a09_abalarg')*1000,incl_aba=v_('a10_abaincl')/100,lant=v_('a11_lantlarg')*1000,alt_lant=v_('a12_lantalt')*1000)
 	except ValueError as e:
 		texto('TESOURA: '+str(e),6000); pa.obj.value=saida; return
 	Z0=v_('a15_cota')*1000
@@ -711,8 +722,8 @@ GERDAU|W 150x13,0|148x100x4,3x4,9|13,0
 		c=flat(vs.Get3DCntr(x)); vs.Move3DObj(x,al[0]-c[0],al[1]-c[1],al[2]-c[2])
 	etiq='T %s m'%br(VAO/1000)
 	for k in range(Q):
-		for fn,a,b,_,L in R['pecas']:
-			s=R['S'][fn]; dx,dz=(b[0]-a[0])/L,(b[1]-a[1])/L; ext=[p for p,g_ in s['polis'] if g_>0]; furo=[p for p,g_ in s['polis'] if g_<0]
+		for fn,a,b,mk,L in R['pecas']:
+			s=espelhar(R['S'][fn]) if mk==2 else R['S'][fn]; dx,dz=(b[0]-a[0])/L,(b[1]-a[1])/L; ext=[p for p,g_ in s['polis'] if g_>0]; furo=[p for p,g_ in s['polis'] if g_<0]
 			for i,p in enumerate(ext):      # perfil duplo: dois solidos, cada um com o seu peso
 				h=solido([p]+furo,L); local(h,(a[0],k*ESP,a[1]+Z0),dx,dz); vs.SetClass(h,CL[fn][0]); porclasse(h); vs.SetRecord(h,REC)
 				m=len(ext); md=[s['ymax']-s['ymin'],(s['xmax']-s['xmin']-(v_('f01_chapa') if m==2 else 0))/m]

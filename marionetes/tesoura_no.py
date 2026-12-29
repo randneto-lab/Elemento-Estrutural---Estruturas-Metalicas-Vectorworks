@@ -31,6 +31,10 @@ class Params(metaclass = Marionette.OrderedClass):
 	d02_moduplo = Marionette.OIPControl( 'Duplo montantes', Marionette.WidgetType.Bool, True)
 	d03_mogiro = Marionette.OIPControl( 'Giro montantes (graus)', Marionette.WidgetType.Popup, 0, ['0', '90', '-90', '180'])
 	d04_mooutro = Marionette.OIPControl( 'Outro perfil montantes', Marionette.WidgetType.Text, '')
+	d05_apoioperfil = Marionette.OIPControl( 'Montante de apoio (pontas)', Marionette.WidgetType.Popup, 0, ['Igual aos montantes', 'Igual ao banzo superior', 'Igual ao banzo inferior', 'Outro (campo abaixo)'])
+	d06_apoiooutro = Marionette.OIPControl( 'Outro perfil montante de apoio', Marionette.WidgetType.Text, '')
+	d07_lantperfil = Marionette.OIPControl( 'Montante do lanternim', Marionette.WidgetType.Popup, 0, ['Igual aos montantes', 'Igual ao banzo superior', 'Igual ao banzo inferior', 'Outro (campo abaixo)'])
+	d08_lantoutro = Marionette.OIPControl( 'Outro perfil montante do lanternim', Marionette.WidgetType.Text, '')
 	e01_diperfil = Marionette.OIPControl( 'Perfil diagonais', Marionette.WidgetType.Popup, #PADRAO_ALMA#, #LISTA_ALMA#)
 	e02_diduplo = Marionette.OIPControl( 'Duplo diagonais', Marionette.WidgetType.Bool, True)
 	e03_digiro = Marionette.OIPControl( 'Giro diagonais (graus)', Marionette.WidgetType.Popup, 0, ['0', '90', '-90', '180'])
@@ -50,7 +54,7 @@ def RunNode(self):
 	K=float(vs.GetUnits()[3])/25.4
 	REC,RT='Perfil estrutural BR','Tesoura metalica BR'
 	br=lambda v,c=2: (('%.*f'%(c,v)).rstrip('0').rstrip('.') if c else '%.0f'%v).replace('.',',') or '0'
-	CL={'Banzo superior':('Tesoura-Banzos',(120,135,150)),'Banzo inferior':('Tesoura-Banzos',(120,135,150)),'Montante':('Tesoura-Montantes',(165,175,185)),'Diagonal':('Tesoura-Diagonais',(200,150,85)),'Legenda':('Tesoura-Legenda',(0,0,0))}
+	CL={'Banzo superior':('Tesoura-Banzos',(120,135,150)),'Banzo inferior':('Tesoura-Banzos',(120,135,150)),'Montante':('Tesoura-Montantes',(165,175,185)),'Montante de apoio':('Tesoura-Montantes',(165,175,185)),'Montante do lanternim':('Tesoura-Montantes',(165,175,185)),'Diagonal':('Tesoura-Diagonais',(200,150,85)),'Legenda':('Tesoura-Legenda',(0,0,0))}
 	ativa=vs.ActiveClass()
 	for c_,rgb in CL.values():
 		if not ok(vs.GetObject(c_)):
@@ -87,12 +91,19 @@ def RunNode(self):
 		if s: return s
 		if dup and tx[0]!='2' and tx[:1].upper() in('L','U'): tx='2'+tx
 		return secao(tx,v_('f01_chapa'),None,gi)
+	def extremo(op,outro,nome):
+		"montantes das pontas: segue os montantes, um dos banzos ou um perfil proprio (com o giro dos montantes)"
+		k=int(op.value); tx=str(outro.value or '').strip()
+		if k<3: return PF[(2,0,1)[k]]
+		if not tx: raise ValueError(nome+': escreva o perfil no campo Outro perfil')
+		return do_catalogo(CAT,tx,False,v_('f01_chapa'),PF[2]['giro']) or secao(tx,v_('f01_chapa'),None,PF[2]['giro'])
 	try:
+		PF=[escolha(g,l) for g,l in(('b',L_BANZO),('c',L_BANZO),('d',L_ALMA),('e',L_ALMA))]
 		VAO,ESP,Q=v_('a03_vao')*1000,v_('a14_espac')*1000,int(pa.a13_quant.value)
 		if not 1<=Q<=100: raise ValueError('Quantidade de tesouras: use de 1 a 100')
 		if not 500<=ESP<=20000: raise ValueError('Espacamento: use de 0,5 a 20 m')
 		if min(v_('g01_perm'),v_('g02_sobre'),v_('g03_vento'),v_('f01_chapa'))<0: raise ValueError('Cargas e chapa de ligacao: use valores positivos')
-		R=tesoura(VAO,v_('a04_inclin')/100,v_('a05_altapoio'),int(pa.a06_paineis.value),TIPOS[int(pa.a02_trelica.value)],[escolha(g,l) for g,l in(('b',L_BANZO),('c',L_BANZO),('d',L_ALMA),('e',L_ALMA))],ESP,v_('g01_perm'),v_('g02_sobre'),v_('g03_vento'),formato=FORMATOS[int(pa.a01_formato.value)],cume=v_('a07_shed')/100,incl_inf=v_('a08_semlinha')/100,aba=v_('a09_abalarg')*1000,incl_aba=v_('a10_abaincl')/100,lant=v_('a11_lantlarg')*1000,alt_lant=v_('a12_lantalt')*1000)
+		R=tesoura(VAO,v_('a04_inclin')/100,v_('a05_altapoio'),int(pa.a06_paineis.value),TIPOS[int(pa.a02_trelica.value)],PF+[extremo(pa.d05_apoioperfil,pa.d06_apoiooutro,'Montante de apoio'),extremo(pa.d07_lantperfil,pa.d08_lantoutro,'Montante do lanternim')],ESP,v_('g01_perm'),v_('g02_sobre'),v_('g03_vento'),formato=FORMATOS[int(pa.a01_formato.value)],cume=v_('a07_shed')/100,incl_inf=v_('a08_semlinha')/100,aba=v_('a09_abalarg')*1000,incl_aba=v_('a10_abaincl')/100,lant=v_('a11_lantlarg')*1000,alt_lant=v_('a12_lantalt')*1000)
 	except ValueError as e:
 		texto('TESOURA: '+str(e),6000); pa.obj.value=saida; return
 	Z0=v_('a15_cota')*1000
@@ -120,8 +131,8 @@ def RunNode(self):
 		c=flat(vs.Get3DCntr(x)); vs.Move3DObj(x,al[0]-c[0],al[1]-c[1],al[2]-c[2])
 	etiq='T %s m'%br(VAO/1000)
 	for k in range(Q):
-		for fn,a,b,_,L in R['pecas']:
-			s=R['S'][fn]; dx,dz=(b[0]-a[0])/L,(b[1]-a[1])/L; ext=[p for p,g_ in s['polis'] if g_>0]; furo=[p for p,g_ in s['polis'] if g_<0]
+		for fn,a,b,mk,L in R['pecas']:
+			s=espelhar(R['S'][fn]) if mk==2 else R['S'][fn]; dx,dz=(b[0]-a[0])/L,(b[1]-a[1])/L; ext=[p for p,g_ in s['polis'] if g_>0]; furo=[p for p,g_ in s['polis'] if g_<0]
 			for i,p in enumerate(ext):      # perfil duplo: dois solidos, cada um com o seu peso
 				h=solido([p]+furo,L); local(h,(a[0],k*ESP,a[1]+Z0),dx,dz); vs.SetClass(h,CL[fn][0]); porclasse(h); vs.SetRecord(h,REC)
 				m=len(ext); md=[s['ymax']-s['ymin'],(s['xmax']-s['xmin']-(v_('f01_chapa') if m==2 else 0))/m]

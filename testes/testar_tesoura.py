@@ -65,3 +65,10 @@ x = T.do_catalogo(T.catalogo('GERDAU|W 150x13,0|148x100x4,3x4,9|13,0'), 'W 150x1
 m = T.secao('TQ 50x50x3'); D = T.secao('U 100x50x3', 8, None, 90); a1 = T.tesoura(12000, .15, 800, 5, 'Pratt', (D, D, m, m), 6000, .2, .25, 0); a2 = T.tesoura(12000, .15, 800, 5, 'Pratt', (u, u, m, m), 6000, .2, .25, 0)
 assert a1['pecas'][5][-1] > a2['pecas'][5][-1]      # montante entra no U
 print('giro ok')
+# pontas: perfil proprio so nos montantes de apoio e do lanternim; U a 90 abre para o meio dos dois lados
+X = T.secao('U 100x50x3', 8, None, 90); Y = T.secao('TQ 80x80x3')
+r = T.tesoura(12000, .3, 600, 4, 'Pratt', (U, U, L, L, X, Y), 5000, .2, .25, 0, lant=3000., alt_lant=1500.)
+c = [p for p in r['pecas'] if p[0] == 'Montante de apoio']; l = [p for p in r['pecas'] if p[0] == 'Montante do lanternim']
+assert len(c) == 2 and len(l) == 2 and [p[3] for p in sorted(c, key=lambda p: p[1][0])] == [2, 0] and r['grupos']['Montante de apoio']['perfil'] == X['nome'] and r['grupos']['Montante do lanternim']['perfil'] == Y['nome']
+b = T.tesoura(12000, .3, 600, 4, 'Pratt', (U, U, L, L), 5000, .2, .25, 0, lant=3000., alt_lant=1500.); assert [p[1:3] for p in b['pecas'] if p[0] == 'Diagonal'] == [p[1:3] for p in r['pecas'] if p[0] == 'Diagonal']
+print('pontas ok')

@@ -183,13 +183,13 @@ def geometria(vao, incl, h0, n, tipo, formato='Duas aguas', cume=.85, incl_inf=.
     sup = [(inf[0] if i == 0 else inf[-1]) if ponta(i) else no(X[i], T[i]) for i in range(S+1)]
     B += [('Banzo inferior', inf[k], inf[k+1]) for k in range(len(inf)-1)]+[('Banzo superior', sup[k], sup[k+1]) for k in range(S)]
     if tipo == TIPOS[3]:
-        if not ponta(0): B += [('Montante', inf[0], sup[0]), ('Diagonal', inf[0], sup[1])]
-        if not ponta(S): B += [('Montante', inf[-1], sup[S]), ('Diagonal', inf[-1], sup[S-1])]
+        if not ponta(0): B += [('Montante de apoio', inf[0], sup[0]), ('Diagonal', inf[0], sup[1])]
+        if not ponta(S): B += [('Montante de apoio', inf[-1], sup[S]), ('Diagonal', inf[-1], sup[S-1])]
         for k in range(1, S-1): B += [('Diagonal', inf[k], sup[k]), ('Diagonal', inf[k], sup[k+1])]
     elif tipo == TIPOS[4]:
         B += [('Montante', inf[1], sup[2]), ('Diagonal', inf[1], sup[1]), ('Diagonal', inf[1], sup[3])]
     else:
-        B += [('Montante', inf[k], sup[k]) for k in range(S+1) if not ponta(k)]
+        B += [('Montante de apoio' if k in (0, S) else 'Montante', inf[k], sup[k]) for k in range(S+1) if not ponta(k)]
         for k in range(S):
             if (k == 0 and ponta(0)) or (k == S-1 and ponta(S)): continue      # painel de ponta ja e um triangulo
             e = (X[k]+X[k+1])/2 < V/2
@@ -204,7 +204,7 @@ def geometria(vao, incl, h0, n, tipo, formato='Duas aguas', cume=.85, incl_inf=.
         zl = T[a]+alt_lant; w = X[b]-X[a]; ic = incl
         if zl < T[ci]+100: raise ValueError('Lanternim: altura de pelo menos %.2f m' % ((T[ci]-T[a]+100)/1000))
         p1, p2 = no(X[a], zl), no(X[b], zl); ap = no(c, zl+ic*w/2)
-        B += [('Montante', sup[a], p1), ('Montante', sup[b], p2), ('Diagonal', sup[ci], p1), ('Diagonal', sup[ci], p2), ('Banzo superior', p1, ap), ('Banzo superior', ap, p2)]
+        B += [('Montante do lanternim', sup[a], p1), ('Montante do lanternim', sup[b], p2), ('Diagonal', sup[ci], p1), ('Diagonal', sup[ci], p2), ('Banzo superior', p1, ap), ('Banzo superior', ap, p2)]
         tel = [t for k, t in enumerate(tel) if not a <= k < b]+[(p1, ap), (ap, p2)]; cad.append([p1, ap, p2]); lan = w
     if len(B)+3 != 2*len(nos): raise ValueError('Combinacao de formato e trelicamento sem solucao; mude os paineis')
     A = [(inf[0], 0), (inf[0], 1), (inf[-1], 1)]
@@ -253,12 +253,13 @@ def somar(*L):
     return F
 
 
-GRUPOS = ('Banzo superior', 'Banzo inferior', 'Montante', 'Diagonal')
+GRUPOS = ('Banzo superior', 'Banzo inferior', 'Montante', 'Diagonal', 'Montante de apoio', 'Montante do lanternim')
 
 
 def tesoura(vao, incl, h0, n, tipo, perfis, esp, cp, sc, vento, **forma):
-    """perfis = secoes (banzo superior, banzo inferior, montantes, diagonais). Devolve geometria, pecas e resumo por grupo"""
-    g = geometria(vao, incl, h0, n, tipo, **forma); S = dict(zip(GRUPOS, perfis)); nos = g['nos']; pecas = []
+    """perfis = secoes (banzo superior, banzo inferior, montantes, diagonais e, se diferentes dos montantes, apoio e lanternim).
+    Peca: (funcao, inicio, fim, marca, comprimento); marca 1 = banzo, 2 = secao espelhada (abertura do U para o meio do vao). Devolve geometria, pecas e resumo por grupo"""
+    g = geometria(vao, incl, h0, n, tipo, **forma); S = dict(zip(GRUPOS, list(perfis)+[perfis[2]]*(6-len(perfis)))); nos = g['nos']; pecas = []
     ss = S['Banzo superior'] = espelhar(S['Banzo superior']); si = S['Banzo inferior']; corda = {}
     def cadeia(L, fn, face):
         "uma peca por trecho reto; guarda a direcao do banzo em cada no"
@@ -271,16 +272,15 @@ def tesoura(vao, incl, h0, n, tipo, perfis, esp, cp, sc, vento, **forma):
         for k, v in enumerate(L):
             u = [U[z] for z in (k-1, k) if 0 <= z < len(U)]; x, y = sum(z[0] for z in u), sum(z[1] for z in u); d = math.hypot(x, y)
             corda.setdefault(v, ((x/d, y/d), face))
-    larg = max(S[k]['xmax']-S[k]['xmin'] for k in ('Montante', 'Diagonal'))
-    cadeia(g['inf'], 'Banzo inferior', 0. if larg <= si['livre'] else max(0., si['ymax']))
-    for L in g['cadeias']: cadeia(L, 'Banzo superior', 0. if larg <= ss['livre'] else max(0., -ss['ymin']))
+    cadeia(g['inf'], 'Banzo inferior', (si['livre'], max(0., si['ymax'])))
+    for L in g['cadeias']: cadeia(L, 'Banzo superior', (ss['livre'], max(0., -ss['ymin'])))
     for fn, i, j in g['barras']:
         if fn[:5] == 'Banzo': continue
         if nos[i][1] > nos[j][1]: i, j = j, i      # de baixo para cima
         a, b = nos[i], nos[j]; L = math.hypot(b[0]-a[0], b[1]-a[1]); u = ((b[0]-a[0])/L, (b[1]-a[1])/L); r = []
-        for v in (i, j): d, f = corda[v]; r.append(f/max(abs(u[0]*d[1]-u[1]*d[0]), .2))      # ate a face do banzo
+        for v in (i, j): d, (li, f) = corda[v]; f = 0. if S[fn]['xmax']-S[fn]['xmin'] <= li else f; r.append(f/max(abs(u[0]*d[1]-u[1]*d[0]), .2))      # ate a face do banzo, ou ate o eixo se cabe dentro do U deitado
         if sum(r) > .6*L: r = [z*.6*L/sum(r) for z in r]
-        pecas.append((fn, (a[0]+u[0]*r[0], a[1]+u[1]*r[0]), (b[0]-u[0]*r[1], b[1]-u[1]*r[1]), 0))
+        pecas.append((fn, (a[0]+u[0]*r[0], a[1]+u[1]*r[0]), (b[0]-u[0]*r[1], b[1]-u[1]*r[1]), 2 if len(fn) > 8 and a[0] < g['cume']-1 else 0))
     comp = lambda p: math.hypot(p[2][0]-p[1][0], p[2][1]-p[1][1])
     peso = sum(comp(p)*S[p[0]]['kgm']/1000 for p in pecas)
     pp = peso*G/(g['vao']/1000*esp/1000)                                              # peso proprio por m2 em planta
