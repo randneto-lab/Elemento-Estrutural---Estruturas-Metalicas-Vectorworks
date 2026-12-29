@@ -458,7 +458,7 @@ def RunNode(self):
 			try: f(h)
 			except Exception: pass
 	def texto(s,alvo):
-		vs.TextOrigin(0,0); vs.CreateText(s); h=vs.LNewObj(); vs.SetPlanarRef(h,0); vs.SetClass(h,'Pilar-Legenda'); vs.SetTextJust(h,1); vs.SetTextSize(h,0,len(s),6.)
+		vs.TextOrigin(0,0); vs.CreateText(s); h=vs.LNewObj(); vs.SetPlanarRefIDToGround(h); vs.SetClass(h,'Pilar-Legenda'); vs.SetTextJust(h,1); vs.SetTextSize(h,0,len(s),6.)
 		w=vs.GetTextWidth(h) if hasattr(vs,'GetTextWidth') else 0
 		if w>0: vs.SetTextSize(h,0,len(s),max(3.,min(18.,6.*alvo*K/w)))
 		saida.append(h); return h
@@ -836,14 +836,7 @@ GERDAU|W 150x13,0|148x100x4,3x4,9|13,0
 			for x,y in CH:
 				h=solido([[(x+X0+DCH/2*math.cos(math.pi*k/8),y+Y0+DCH/2*math.sin(math.pi*k/8)) for k in range(16)]],Z0-LCH,Z0+v_('c01_base')+60)
 				dados(h,'Chumbador',{'Fabricante':'GENERICO','Perfil':'Chumbador %s mm'%br(DCH),'kg/m':br(math.pi*DCH*DCH/4*ACO*1000),'Largura mm':br(DCH),'Origem do peso':'Calculado, aco 7,85','Fonte':'Medidas informadas','Comprimento mm':'%d'%round(LCH+v_('c01_base')+60),'Peso kg':br(kch,3)})
-			# planta 2D: contorno da placa e corte do pilar
-			vs.BeginGroup(); L2=[]
-			if v_('c01_base'):
-				_,x0,y0,x1,y1=R['placas'][0][:5]; h=poli([(x0+X0,y0+Y0),(x1+X0,y0+Y0),(x1+X0,y1+Y0),(x0+X0,y1+Y0)]); L2.append((h,'Pilar-Placas'))
-			for x,y in CH: h=poli([(x+X0+DCH/2*math.cos(math.pi*k/6),y+Y0+DCH/2*math.sin(math.pi*k/6)) for k in range(12)]); L2.append((h,'Pilar-Chumbadores'))
-			for q,g in R['secao']: h=poli([(x+X0,y+Y0) for x,y in q]); L2.append((h,'Pilar-Perfis' if g>0 else 'Pilar-Placas'))
-			for h,c in L2: vs.SetPlanarRef(h,0); vs.SetClass(h,c); porclasse(h)
-			vs.EndGroup(); h=vs.LNewObj(); vs.SetPlanarRef(h,0); vs.SetClass(h,'Pilar-Perfis'); saida.append(h)
+	# sem tracos 2D: em planta aparece o proprio 3D, e nada fica virado para a tela nas isometricas
 	# ---- concreto: registro proprio, para nao somar no aco
 	RC='Concreto BR'; R=RF[0]; vol=0.
 	campos(RC,[('Elemento',4),('Dimensoes',4),('Volume m3',3),('Forma m2',3),('Peso kg',3),('Painel',4),('Observacao',4)])
@@ -865,10 +858,6 @@ GERDAU|W 150x13,0|148x100x4,3x4,9|13,0
 			for a,b in zip(YP,YP[1:]): vol+=bloco('Viga baldrame',X0+xm-l,a+q[4],X0+xm+l,b+q[2],zb,zt)
 		for Y0 in sorted(set([YP[0],YP[-1]])):
 			for a,b in zip(XF,XF[1:]): vol+=bloco('Viga baldrame',a+q[3],Y0+ym-l,b+q[1],Y0+ym+l,zb,zt)
-	if FV:      # planta 2D do bloco
-		b=[q for q in FV if q[0][:5]=='Bloco'][0]; vs.BeginGroup(); L2=[poli([(b[1]+x,b[2]+y),(b[3]+x,b[2]+y),(b[3]+x,b[4]+y),(b[1]+x,b[4]+y)]) for x in XF for y in YP]
-		for h in L2: vs.SetPlanarRef(h,0); vs.SetClass(h,'Fundacao-Concreto'); porclasse(h); vs.SetFPat(h,0)
-		vs.EndGroup(); h=vs.LNewObj(); vs.SetPlanarRef(h,0); vs.SetClass(h,'Fundacao-Concreto'); saida.append(h)
 	PU=R['peso']+kch*NCH; av=[]; lm=max((r['lam'] for r in RF),key=max); PTOT=sum(r['peso']+kch*NCH for r in RF)*PO
 	if max(lm)>200: av.append('Esbeltez %.0f, acima de 200'%max(lm))
 	F_=[('Tipo',4,TP),('Altura m',3,HT/1000),('Perfil',4,S1['nome']),('kg/m do pilar',3,R['kgm']),('Perfil da trelica',4,S2['nome'] if tre else ''),('Quantidade',1,NP),('Peso por pilar kg',3,PU),('Peso total kg',3,PTOT),('Altura da ultima fila m',3,HF/1000),('Fundacao',4,FUND[int(pa.g01_fund.value)]),('Concreto m3',3,vol),('Area cm2',3,R['A']/100),('Raio de giracao no plano cm',3,R['rx']/10),('Raio de giracao fora do plano cm',3,R['ry']/10),('Esbeltez no plano',3,lm[0]),('Esbeltez fora do plano',3,lm[1]),('Esbeltez local do banzo',3,lm[2] if tre else 0.),('Placa de base',4,'CH %sx%sx%s'%(br(R['placas'][0][3]-R['placas'][0][1],0),br(R['placas'][0][4]-R['placas'][0][2],0),br(v_('c01_base'))) if v_('c01_base') else 'Sem'),('Chumbadores',4,'%d x %s mm, %s mm'%(NCH,br(DCH),br(LCH,0)) if NCH else 'Sem'),('Aviso',4,'; '.join(av) or 'Sem aviso de esbeltez'),('Observacao',4,'Placas e chumbadores nominais. K informado pelo usuario. No trelicado a esbeltez nao inclui a deformacao por cortante. Falta o dimensionamento (NBR 8800 ou NBR 14762) pelo responsavel tecnico')]

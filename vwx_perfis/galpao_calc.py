@@ -39,7 +39,7 @@ def galpao(vao, incl, nv, esp, hp, h0, meio, meia_agua=False, viga=None, misula=
     if eixo is not None and not viga: ref = eixo+h0      # eixo do banzo inferior recebido da tesoura
     pe = ref-h0; c = V if meia_agua else cume or V/2; incl2 = incl if meia_agua else incl*c/(V-c)      # segunda agua: mesma altura nos dois apoios
     aguas = [(0., 1, c, incl)]+([] if meia_agua else [(V, -1, V-c, incl2)])      # origem no beiral, sentido, projecao, inclinacao
-    alt = lambda x: ref+(incl*x if x <= c else incl2*(V-x))
+    folgas = []; alt = lambda x: ref+(incl*x if x <= c else incl2*(V-x))
     def barra(fn, a, b, u, sec, esc=1.):
         w = vet(a, b); L = math.sqrt(sum(z*z for z in w)); w = unit(w); k = sum(u[i]*w[i] for i in range(3)); u = unit(tuple(u[i]-k*w[i] for i in range(3)))
         P.append(dict(fn=fn, a=a, u=u, v=cruz(w, u), w=w, L=L, sec=sec, kg=sec['kgm']*L/1000))
@@ -66,6 +66,8 @@ def galpao(vao, incl, nv, esp, hp, h0, meio, meia_agua=False, viga=None, misula=
         elif paineis: T = [comp*k/paineis for k in range(paineis+1)]
         else: n = max(1, int(math.ceil((comp*q-200.)/dmax))); T = [comp*k/n for k in range(n+1)]
         T[-1] = comp-150.*co if not meia_agua else comp
+        if not (lados[0] if sx > 0 else lados[1]): T[0] = 330.      # encontro de naves: abre espaco para a calha central
+        folgas.append(max(b-a for a, b in zip(T, T[1:]))*q)
         if min(b-a for a, b in zip(T, T[1:])) < 150: raise ValueError('Tercas muito proximas; reduza os paineis')
         nt = terca['ymax']-terca['ymin'] if terca else 0.
         if terca:
@@ -110,4 +112,4 @@ def galpao(vao, incl, nv, esp, hp, h0, meio, meia_agua=False, viga=None, misula=
             h = zt-cota; chapa('Telha de fechamento', ret(-h/2, 0., h/2, 30.), (x+n*(meio+nl), 0., cota+h/2), cruz((n, 0., 0.), (0., 1., 0.)), (0., 1., 0.), C, 'Telha %s kg/m2' % ('%g' % kgm2).replace('.', ','), h*C/1e6*kgm2)
     G = {}
     for p in P: a = G.setdefault(p['fn'], [0, 0., 0.]); a[0] += 1; a[1] += p['L']; a[2] += p['kg']
-    return dict(pecas=P, grupos=G, peso=sum(p['kg'] for p in P), area=V*C/1e6, comprimento=C, ref=ref)
+    return dict(pecas=P, grupos=G, peso=sum(p['kg'] for p in P), area=V*C/1e6, comprimento=C, ref=ref, folga=max(folgas), fech=dict(V=V, C=C, Y=Y, aguas=aguas, ref=ref, apoio=apoio, nt=terca['ymax']-terca['ymin'] if terca else 0., nl=longa['ymax']-longa['ymin'] if longa else 0., meio=float(meio), cota=float(cota), meia=bool(meia_agua)))

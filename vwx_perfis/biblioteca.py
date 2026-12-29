@@ -215,3 +215,11 @@ def concreto(pos=None):
     return _planilha('Quantitativo de concreto', 'QUANTITATIVO DE CONCRETO', "(R IN ['Concreto BR'])",
                      (('Elemento', R % 'Elemento'), ('Dimens\u00f5es', R % 'Dimensoes'), ('Quantidade', '=COUNT'), ('Volume (m\u00b3)', R % 'Volume m3'), ('F\u00f4rma (m\u00b2)', R % 'Forma m2')),
                      (1, 2), (4, 5), (130, 170, 75, 85, 85), pos)
+
+
+def fechamentos(pos=None):
+    """telhas, calhas, condutores, cumeeira e rufos do no Telhas e calhas"""
+    R = "='Fechamento BR'.'%s'"
+    return _planilha('Quantitativo de fechamentos', 'QUANTITATIVO DE TELHAS E CALHAS', "(R IN ['Fechamento BR'])",
+                     (('Elemento', R % 'Elemento'), ('Descri\u00e7\u00e3o', R % 'Descricao'), ('Unidade', R % 'Unidade'), ('Quantidade', R % 'Quantidade'), ('\u00c1rea (m\u00b2) ou comprimento (m)', R % 'Medida'), ('Peso (kg)', R % 'Peso kg')),
+                     (1, 2), (4, 5, 6), (130, 300, 55, 75, 110, 75), pos)

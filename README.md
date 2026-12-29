@@ -13,7 +13,8 @@ Perfis metálicos de fabricantes brasileiros para o Vectorworks 2027 (Windows), 
 | `vwx_perfis/biblioteca.py` | Pastas por fabricante, símbolos, registro, IFC e quantitativo |
 | `vwx_perfis/lsf_vwx.py` | Steel frame: lê a parede, cria as peças e a lista de corte |
 | `marionetes/tesoura_metalica.py` | Tesoura paramétrica em vários formatos (código para colar no nó) |
-| `marionetes/galpao.py` | Viga de pórtico, terças, contraventamentos, longarinas e telhas |
+| `marionetes/galpao.py` | Viga de pórtico, terças, contraventamentos e longarinas |
+| `marionetes/telhas_e_calhas.py` | Telhas de cobertura, laterais e oitões, calhas, condutores, cumeeira e rufos |
 | `marionetes/pilar_metalico.py` | Pilar paramétrico simples, treliçado ou em caixa |
 | `vwx_perfis/tesoura_calc.py`, `pilar_calc.py` | Cálculo da tesoura em Python puro; `ferramentas/montar_marionetes.py` junta cálculo e nó |
 | `comandos/` | Scripts dos comandos de menu: criar biblioteca, atualizar peças, steel frame da parede |
@@ -44,7 +45,7 @@ Selecione as paredes na camada ativa e rode o comando. Cada parede vira um paine
 3. Botão direito no nó: **Wrap Marionette Network**. Botão direito no Wrapper: **Convert to Object Node**.
 4. Mude os valores na paleta de informações.
 
-Em planta (Top/Plan) aparece a faixa do banzo superior com os nós; a treliça se vê na frontal ou em isométrica.
+Os nós só geram geometria 3D, sem traços no plano da tela; a legenda fica no plano da camada e acompanha as vistas 3D.
 
 - **Formato:** duas águas, meia água, shed, banzos paralelos, sem linha (banzo inferior inclinado), mansarda e alpendre preso na parede. Lanternim opcional nas de cumeeira central.
 - **Treliçamento:** Pratt, Howe, Warren com montantes, W (Fink) e asnas.
@@ -75,7 +76,7 @@ Mesmos passos da tesoura, com `marionetes/pilar_metalico.py`. Um objeto cria a m
 
 ## Marionete: galpão
 
-`marionetes/galpao.py` completa a estrutura. Funciona **com tesoura** (outro objeto) ou com **viga de pórtico W**, com mísula. Inclui terças, correntes, mãos-francesas, contraventamentos em X da cobertura e verticais, longarinas laterais e telhas.
+`marionetes/galpao.py` completa a estrutura. Funciona **com tesoura** (outro objeto) ou com **viga de pórtico W**, com mísula. Inclui terças, correntes, mãos-francesas, contraventamentos em X da cobertura e verticais e longarinas laterais. As telhas e calhas ficam no nó 4.
 
 Para encaixar os três objetos, insira todos na mesma origem e repita:
 
@@ -87,19 +88,20 @@ Para encaixar os três objetos, insira todos na mesma origem e repita:
 | Altura | Altura do pilar | Altura do banzo inferior | Altura do pilar |
 | Tesoura | altura no apoio, inclinação, painéis | iguais | |
 
-Faltam: oitões, calhas, chapas de ligação e parafusos, telhado em arco, borboleta e shed repetido.
+Faltam: estrutura dos oitões, chapas de ligação e parafusos, telhado em arco, borboleta e shed repetido.
 
 ![Galpão](imagens/galpao_montado.png)
 
 ## Três nós ligados
 
-**Base, fundação e pilares → Tesoura → Galpão.** Cada medida é definida uma vez e segue pela porta `Dados`.
+**Base, fundação e pilares → Tesoura → Galpão → Telhas e calhas.** Cada medida é definida uma vez e segue pela porta `Dados`.
 
 | Nó | Define | Recebe |
 |---|---|---|
 | 1. Base, fundação e pilares | vão, espaçamento, número de pórticos e de filas, alturas, cota, fundação | |
 | 2. Tesoura | formato, inclinação, altura no apoio, painéis, perfis | vão, espaçamento, quantidade, altura |
-| 3. Galpão | terças, contraventamentos, longarinas, telhas, viga de pórtico | tudo dos anteriores |
+| 3. Galpão | terças, contraventamentos, longarinas, viga de pórtico | tudo dos anteriores |
+| 4. Telhas e calhas | telha por fabricante, portão, mureta, calhas, condutores, arremates | tudo dos anteriores |
 
 - Ligue a saída `Dados` de um nó à entrada `Dados` do seguinte, em planta (Top/Plan), e clique em **Run**. Rodar de novo substitui o resultado.
 - Campos recebidos do nó anterior são ignorados no nó que recebe. Sem ligação, cada nó funciona sozinho.
@@ -121,3 +123,9 @@ Faltam: oitões, calhas, chapas de ligação e parafusos, telhado em arco, borbo
 - A fazer: bloqueadores, fitas de contraventamento, furos, outros perfis (cantoneiras, U, I, tubos, U e Z dobrados) e outros fabricantes.
 
 Os nomes dos fabricantes identificam a origem das medidas; este projeto não tem vínculo com eles.
+
+## Telhas por fabricante
+
+`dados/telhas.csv` traz fabricante, modelo, largura útil, espessura e kg/m² com a fonte. A largura útil e os pesos vêm das fontes; altura e passo da onda foram deduzidos do nome do modelo e servem só ao desenho. O peso da Gravia foi convertido de kg/m para kg/m². Na TP-40 da Kingspan Isoeste a fonte lista espessuras e pesos na mesma ordem, sem ligar um ao outro. Confira com a ficha do fabricante antes de comprar.
+
+A calha recebe um aviso quando a vazão da chuva informada passa da capacidade calculada (Manning). É pré-verificação, não projeto de drenagem.

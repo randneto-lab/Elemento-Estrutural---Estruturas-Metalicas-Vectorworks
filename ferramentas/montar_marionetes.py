@@ -63,10 +63,13 @@ LT = [rot('Arcelor', r) for r in A if r['familia'] in ('U enrijecido', 'U dobrad
 LC = ['BR %s - %s kg/m' % (('%g' % d).replace('.', ','), ('%.2f' % (3.14159*d*d/4*7.85e-3)).replace('.', ',')) for d in (9.5, 12.7, 15.9, 19.1, 22.2, 25.4)]
 LC += [rot('Arcelor', r) for r in A if r['familia'] == 'Cantoneira metrica' and 40 <= num(r['perfil'].split(' ')[1].split('x')[0]) <= 75 and num(r['perfil'].split('x')[1]) <= 6]
 acha = lambda L, p: [i for i, x in enumerate(L) if x.startswith(p+' -')][0]
-TROCA = (('\t#CALCULO#', embutir('tesoura_calc.py')), ('\t#CALCULO_PILAR#', embutir('pilar_calc.py')), ('\t#CALCULO_GALPAO#', embutir('galpao_calc.py')), ('#LISTA_VIGA#', repr(LV)), ('#LISTA_TERCA#', repr(LT)), ('#LISTA_CONTRA#', repr(LC)), ('#PADRAO_VIGA#', str(acha(LV, 'W 310x32,7'))),
+TE = ler('telhas.csv')
+CT = ['|'.join(r[k] for k in ('fabricante', 'modelo', 'util_mm', 'altura_mm', 'passo_mm', 'espessura_mm', 'kg_m2')) for r in TE]
+RT_ = ['%s %s - %s mm - %s kg/m2' % (r['fabricante'], r['modelo'], r['espessura_mm'], r['kg_m2']) for r in TE]
+TROCA = (('#LISTA_TELHA#', repr(['Medidas digitadas']+RT_)), ('#LISTA_TELHA_LAT#', repr(['Igual a cobertura']+RT_)), ('#TELHAS#', '\n'.join(CT)), ('\t#CALCULO#', embutir('tesoura_calc.py')), ('\t#CALCULO_PILAR#', embutir('pilar_calc.py')), ('\t#CALCULO_GALPAO#', embutir('galpao_calc.py')), ('\t#CALCULO_FECHAMENTO#', embutir('fechamento_calc.py')), ('#LISTA_VIGA#', repr(LV)), ('#LISTA_TERCA#', repr(LT)), ('#LISTA_CONTRA#', repr(LC)), ('#PADRAO_VIGA#', str(acha(LV, 'W 310x32,7'))),
          ('#PADRAO_TERCA#', str(acha(LT, 'Ue 150x60x20x2'))), ('#PADRAO_LONGA#', str(acha(LT, 'Ue 127x50x17x2'))), ('#PADRAO_CONTRA_L#', str(acha(LC, 'L 40x4'))), ('#CATALOGO#', '\n'.join(CAT)), ('#LISTA_BANZO#', repr(LB)), ('#LISTA_ALMA#', repr(LA)), ('#LISTA_PILAR#', repr(LP)),
          ('#PADRAO_BANZO#', str(acha(LB, 'L 50x5'))), ('#PADRAO_ALMA#', str(acha(LA, 'L 40x4'))), ('#PADRAO_PILAR#', str(acha(LP, 'U 150x50x3'))))
-for no, saida in (('tesoura_no.py', 'tesoura_metalica.py'), ('pilar_no.py', 'pilar_metalico.py'), ('galpao_no.py', 'galpao.py')):
+for no, saida in (('tesoura_no.py', 'tesoura_metalica.py'), ('pilar_no.py', 'pilar_metalico.py'), ('galpao_no.py', 'galpao.py'), ('fechamento_no.py', 'telhas_e_calhas.py')):
     t = open(os.path.join(R, 'marionetes', no), encoding='utf-8').read()
     assert t.count('\t#CALCULO#') == 1
     for a, b in TROCA: t = t.replace(a, b)

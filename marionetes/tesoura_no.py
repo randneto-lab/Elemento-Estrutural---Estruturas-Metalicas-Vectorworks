@@ -6,7 +6,7 @@ class Params(metaclass = Marionette.OrderedClass):
 	# nome interno = ordem + significado: ao mudar a ordem, o valor antigo nao cai em outro campo
 	a01_formato = Marionette.OIPControl( 'Formato', Marionette.WidgetType.Popup, 0, ['Duas aguas', 'Meia agua', 'Shed', 'Banzos paralelos', 'Sem linha', 'Mansarda', 'Alpendre (preso na parede)', 'Sem tesoura (portico)'])
 	a02_trelica = Marionette.OIPControl( 'Trelicamento', Marionette.WidgetType.Popup, 0, ['Pratt', 'Howe', 'Warren com montantes', 'W (Fink)', 'Asnas (pendural e escoras)'])
-	a03_vao = Marionette.OIPControl( 'Vao (m)', Marionette.WidgetType.Real, 12)
+	a03_vao = Marionette.OIPControl( 'Vao (m) (vem do no 1)', Marionette.WidgetType.Real, 12)
 	a04_inclin = Marionette.OIPControl( 'Inclinacao (%)', Marionette.WidgetType.Real, 15)
 	a05_altapoio = Marionette.OIPControl( 'Altura no apoio (mm), 0 = em ponta', Marionette.WidgetType.Real, 800)
 	a06_paineis = Marionette.OIPControl( 'Paineis por agua', Marionette.WidgetType.Int, 5)
@@ -16,9 +16,9 @@ class Params(metaclass = Marionette.OrderedClass):
 	a10_abaincl = Marionette.OIPControl( 'Mansarda: inclinacao da aba (%)', Marionette.WidgetType.Real, 150)
 	a11_lantlarg = Marionette.OIPControl( 'Lanternim: largura (m), 0 = sem', Marionette.WidgetType.Real, 0)
 	a12_lantalt = Marionette.OIPControl( 'Lanternim: altura (m)', Marionette.WidgetType.Real, 1)
-	a13_quant = Marionette.OIPControl( 'Quantidade de tesouras', Marionette.WidgetType.Int, 1)
-	a14_espac = Marionette.OIPControl( 'Espacamento entre tesouras (m)', Marionette.WidgetType.Real, 6)
-	a15_cota = Marionette.OIPControl( 'Altura do banzo inferior (m)', Marionette.WidgetType.Real, 0)
+	a13_quant = Marionette.OIPControl( 'Quantidade de tesouras (vem do no 1)', Marionette.WidgetType.Int, 1)
+	a14_espac = Marionette.OIPControl( 'Espacamento entre tesouras (m) (vem do no 1)', Marionette.WidgetType.Real, 6)
+	a15_cota = Marionette.OIPControl( 'Altura do banzo inferior (m) (vem do no 1)', Marionette.WidgetType.Real, 0)
 	b01_bsperfil = Marionette.OIPControl( 'Perfil banzo superior', Marionette.WidgetType.Popup, #PADRAO_BANZO#, #LISTA_BANZO#)
 	b02_bsduplo = Marionette.OIPControl( 'Duplo banzo superior', Marionette.WidgetType.Bool, True)
 	b03_bsgiro = Marionette.OIPControl( 'Giro banzo superior (graus)', Marionette.WidgetType.Popup, 0, ['0', '90', '-90', '180'])
@@ -68,7 +68,7 @@ def RunNode(self):
 			try: f(h)
 			except Exception: pass
 	def texto(s,alvo):
-		vs.TextOrigin(0,0); vs.CreateText(s); h=vs.LNewObj(); vs.SetPlanarRef(h,0); vs.SetClass(h,'Tesoura-Legenda'); vs.SetTextJust(h,1); vs.SetTextSize(h,0,len(s),6.)
+		vs.TextOrigin(0,0); vs.CreateText(s); h=vs.LNewObj(); vs.SetPlanarRefIDToGround(h); vs.SetClass(h,'Tesoura-Legenda'); vs.SetTextJust(h,1); vs.SetTextSize(h,0,len(s),6.)
 		w=vs.GetTextWidth(h) if hasattr(vs,'GetTextWidth') else 0
 		if w>0: vs.SetTextSize(h,0,len(s),max(3.,min(24.,6.*alvo*K/w)))
 		saida.append(h); return h
@@ -156,17 +156,7 @@ def RunNode(self):
 				if s['giro'] in(90,-90): md.reverse()
 				for c,t in(('Fabricante',s['fab']),('Familia','Tesoura'),('Perfil',s['nome'][1:] if m==2 else s['nome']),('kg/m',br(s['kgm']/m)),('Altura mm',br(md[0],1)),('Largura mm',br(md[1],1)),('Area cm2',br(s['A']/100/m,3)),('Aco','A definir no projeto'),('Origem do peso',s['origem']),('Fonte',{'GERDAU':'Catalogo Perfis Estruturais Gerdau','ARCELORMITTAL':'Catalogos Barras e Perfis e Perfil UDC ArcelorMittal'}.get(s['fab'],'Medidas informadas')),('Painel',etiq),('Funcao',fn),('Comprimento mm','%d'%round(L)),('Peso kg',br(s['kgm']/m*L/1000,3))): vs.SetRField(h,REC,c,t)
 				saida.append(h)
-	# ---- planta: em Top/Plan o objeto mostra so o que e 2D; faixa do banzo superior e posicao dos nos
-	bs=R['S']['Banzo superior']; m0,m1=bs['xmin'],bs['xmax']
-	for k,XS in [(k,x) for x in SPX for k in range(Q)]:
-		vs.BeginGroup(); vs.ClosePoly(); vs.BeginPoly()
-		for x,y in((0,m0),(VAO,m0),(VAO,m1),(0,m1)): vs.AddPoint(((x+XS)*K,(y+k*ESP)*K))
-		vs.EndPoly(); L2=[vs.LNewObj()]
-		for x in R['g']['X'][1:-1]:
-			e=30. if abs(x-R['g']['cume'])<1 else 0.      # cumeeira com traco maior
-			vs.MoveTo(((x+XS)*K,(m0-e+k*ESP)*K)); vs.LineTo(((x+XS)*K,(m1+e+k*ESP)*K)); L2.append(vs.LNewObj())
-		for h in L2: vs.SetPlanarRef(h,0); vs.SetClass(h,'Tesoura-Banzos'); porclasse(h)
-		vs.EndGroup(); h=vs.LNewObj(); vs.SetPlanarRef(h,0); vs.SetClass(h,'Tesoura-Banzos'); saida.append(h)
+	# sem tracos 2D: em planta aparece o proprio 3D, e nada fica virado para a tela nas isometricas
 	GR=R['grupos']; area=VAO*ESP/1e6; av=[]
 	for k in GRUPOS:
 		if k in GR and not GR[k]['ok']: av.append('%s: esbeltez %.0f'%(k,max(GR[k]['lc'],GR[k]['lt'])))

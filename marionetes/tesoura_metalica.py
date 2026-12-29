@@ -6,7 +6,7 @@ class Params(metaclass = Marionette.OrderedClass):
 	# nome interno = ordem + significado: ao mudar a ordem, o valor antigo nao cai em outro campo
 	a01_formato = Marionette.OIPControl( 'Formato', Marionette.WidgetType.Popup, 0, ['Duas aguas', 'Meia agua', 'Shed', 'Banzos paralelos', 'Sem linha', 'Mansarda', 'Alpendre (preso na parede)', 'Sem tesoura (portico)'])
 	a02_trelica = Marionette.OIPControl( 'Trelicamento', Marionette.WidgetType.Popup, 0, ['Pratt', 'Howe', 'Warren com montantes', 'W (Fink)', 'Asnas (pendural e escoras)'])
-	a03_vao = Marionette.OIPControl( 'Vao (m)', Marionette.WidgetType.Real, 12)
+	a03_vao = Marionette.OIPControl( 'Vao (m) (vem do no 1)', Marionette.WidgetType.Real, 12)
 	a04_inclin = Marionette.OIPControl( 'Inclinacao (%)', Marionette.WidgetType.Real, 15)
 	a05_altapoio = Marionette.OIPControl( 'Altura no apoio (mm), 0 = em ponta', Marionette.WidgetType.Real, 800)
 	a06_paineis = Marionette.OIPControl( 'Paineis por agua', Marionette.WidgetType.Int, 5)
@@ -16,9 +16,9 @@ class Params(metaclass = Marionette.OrderedClass):
 	a10_abaincl = Marionette.OIPControl( 'Mansarda: inclinacao da aba (%)', Marionette.WidgetType.Real, 150)
 	a11_lantlarg = Marionette.OIPControl( 'Lanternim: largura (m), 0 = sem', Marionette.WidgetType.Real, 0)
 	a12_lantalt = Marionette.OIPControl( 'Lanternim: altura (m)', Marionette.WidgetType.Real, 1)
-	a13_quant = Marionette.OIPControl( 'Quantidade de tesouras', Marionette.WidgetType.Int, 1)
-	a14_espac = Marionette.OIPControl( 'Espacamento entre tesouras (m)', Marionette.WidgetType.Real, 6)
-	a15_cota = Marionette.OIPControl( 'Altura do banzo inferior (m)', Marionette.WidgetType.Real, 0)
+	a13_quant = Marionette.OIPControl( 'Quantidade de tesouras (vem do no 1)', Marionette.WidgetType.Int, 1)
+	a14_espac = Marionette.OIPControl( 'Espacamento entre tesouras (m) (vem do no 1)', Marionette.WidgetType.Real, 6)
+	a15_cota = Marionette.OIPControl( 'Altura do banzo inferior (m) (vem do no 1)', Marionette.WidgetType.Real, 0)
 	b01_bsperfil = Marionette.OIPControl( 'Perfil banzo superior', Marionette.WidgetType.Popup, 4, ['L 45x4 - 2,74 kg/m (Arcelor)', 'L 45x5 - 3,38 kg/m (Arcelor)', 'L 45x6 - 4,07 kg/m (Arcelor)', 'L 50x4 - 3,06 kg/m (Arcelor)', 'L 50x5 - 3,77 kg/m (Arcelor)', 'L 50x6 - 4,47 kg/m (Arcelor)', 'L 60x4 - 3,7 kg/m (Arcelor)', 'L 60x5 - 4,57 kg/m (Arcelor)', 'L 60x6 - 5,42 kg/m (Arcelor)', 'L 65x4 - 4,03 kg/m (Arcelor)', 'L 65x5 - 4,98 kg/m (Arcelor)', 'L 65x6 - 5,91 kg/m (Arcelor)', 'L 75x5 - 5,71 kg/m (Arcelor)', 'L 75x6 - 6,87 kg/m (Arcelor)', 'L 75x7 - 7,92 kg/m (Arcelor)', 'L 75x8 - 8,95 kg/m (Arcelor)', 'L 75x9 - 10,03 kg/m (Arcelor)', 'L 75x10 - 11 kg/m (Arcelor)', 'L 90x6 - 8,3 kg/m (Arcelor)', 'L 90x7 - 9,6 kg/m (Arcelor)', 'L 90x8 - 10,9 kg/m (Arcelor)', 'L 90x9 - 12,2 kg/m (Arcelor)', 'L 90x10 - 13,4 kg/m (Arcelor)', 'L 100x6 - 9,3 kg/m (Arcelor)', 'L 100x7 - 10,7 kg/m (Arcelor)', 'L 100x8 - 12,2 kg/m (Arcelor)', 'L 100x9 - 13,49 kg/m (Arcelor)', 'L 100x10 - 15 kg/m (Arcelor)', 'L 50,8x4,76 - 3,63 kg/m (Arcelor)', 'L 50,8x6,35 - 4,75 kg/m (Arcelor)', 'L 50,8x7,94 - 5,83 kg/m (Arcelor)', 'L 50,8x9,53 - 6,99 kg/m (Arcelor)', 'L 63,5x4,76 - 4,57 kg/m (Arcelor)', 'L 63,5x6,35 - 6,1 kg/m (Arcelor)', 'L 63,5x7,94 - 7,45 kg/m (Arcelor)', 'L 63,5x9,53 - 8,78 kg/m (Arcelor)', 'L 76,2x4,76 - 5,52 kg/m (Arcelor)', 'L 76,2x6,35 - 7,29 kg/m (Arcelor)', 'L 76,2x7,94 - 9,07 kg/m (Arcelor)', 'L 76,2x9,53 - 10,71 kg/m (Arcelor)', 'L 88,9x6,35 - 8,62 kg/m (Arcelor)', 'L 88,9x7,94 - 10,71 kg/m (Arcelor)', 'L 88,9x9,53 - 12,65 kg/m (Arcelor)', 'L 101,6x6,35 - 9,82 kg/m (Arcelor)', 'L 101,6x7,94 - 12,23 kg/m (Arcelor)', 'L 101,6x9,53 - 14,58 kg/m (Arcelor)', 'U 76,2 x 6,1 - 6,1 kg/m (Arcelor)', 'U 76,2 x 7,44 - 7,44 kg/m (Arcelor)', 'U 101,6 x 8,04 - 8,04 kg/m (Arcelor)', 'U 101,6 x 9,3 - 9,3 kg/m (Arcelor)', 'U 152,4 x 12,2 - 12,2 kg/m (Arcelor)', 'U 152,4 x 15,62 - 15,62 kg/m (Arcelor)', 'U 100x40x2 - 2,7 kg/m (Arcelor)', 'U 100x40x2,65 - 3,52 kg/m (Arcelor)', 'U 100x40x3 - 3,95 kg/m (Arcelor)', 'U 100x50x2 - 3,02 kg/m (Arcelor)', 'U 100x50x2,65 - 3,93 kg/m (Arcelor)', 'U 100x50x3 - 4,43 kg/m (Arcelor)', 'U 127x50x2 - 3,43 kg/m (Arcelor)', 'U 127x50x2,65 - 4,5 kg/m (Arcelor)', 'U 127x50x3 - 5,07 kg/m (Arcelor)', 'U 150x50x2 - 3,8 kg/m (Arcelor)', 'U 150x50x2,65 - 4,97 kg/m (Arcelor)', 'U 150x50x3 - 5,6 kg/m (Arcelor)', 'U 150x60x2 - 4,12 kg/m (Arcelor)', 'U 150x60x2,65 - 5,38 kg/m (Arcelor)', 'U 150x60x3 - 6,08 kg/m (Arcelor)', 'Ue 100x50x17x2 - 3,42 kg/m (Arcelor)', 'Ue 100x50x17x2,65 - 4,45 kg/m (Arcelor)', 'Ue 100x50x17x3 - 5,03 kg/m (Arcelor)', 'Ue 127x50x17x2 - 3,85 kg/m (Arcelor)', 'Ue 127x50x17x2,65 - 5 kg/m (Arcelor)', 'Ue 127x50x17x3 - 5,65 kg/m (Arcelor)', 'Ue 150x50x17x2 - 4,2 kg/m (Arcelor)', 'Ue 150x50x17x2,65 - 5,5 kg/m (Arcelor)', 'Ue 150x50x17x3 - 6,22 kg/m (Arcelor)', 'Ue 150x60x20x2 - 4,62 kg/m (Arcelor)', 'Ue 150x60x20x2,65 - 6,02 kg/m (Arcelor)', 'Ue 150x60x20x3 - 6,78 kg/m (Arcelor)', 'W 150x13,0 - 13,0 kg/m (Gerdau)', 'W 200x15,0 - 15,0 kg/m (Gerdau)', 'W 250x17,9 - 17,9 kg/m (Gerdau)', 'W 150x18,0 - 18,0 kg/m (Gerdau)', 'W 200x19,3 - 19,3 kg/m (Gerdau)', 'W 310x21,0 - 21,0 kg/m (Gerdau)', 'W 250x22,3 - 22,3 kg/m (Gerdau)', 'W 200x22,5 - 22,5 kg/m (Gerdau)', 'W 150x22,5 (H) - 22,5 kg/m (Gerdau)', 'W 310x23,8 - 23,8 kg/m (Gerdau)', 'W 150x24,0 - 24,0 kg/m (Gerdau)', 'W 250x25,3 - 25,3 kg/m (Gerdau)', 'W 200x26,6 - 26,6 kg/m (Gerdau)', 'W 310x28,3 - 28,3 kg/m (Gerdau)', 'W 250x28,4 - 28,4 kg/m (Gerdau)', 'W 150x29,8 (H) - 29,8 kg/m (Gerdau)', 'W 200x31,3 - 31,3 kg/m (Gerdau)', 'W 310x32,7 - 32,7 kg/m (Gerdau)', 'W 250x32,7 - 32,7 kg/m (Gerdau)', 'W 360x32,9 - 32,9 kg/m (Gerdau)'])
 	b02_bsduplo = Marionette.OIPControl( 'Duplo banzo superior', Marionette.WidgetType.Bool, True)
 	b03_bsgiro = Marionette.OIPControl( 'Giro banzo superior (graus)', Marionette.WidgetType.Popup, 0, ['0', '90', '-90', '180'])
@@ -366,7 +366,7 @@ def RunNode(self):
 			try: f(h)
 			except Exception: pass
 	def texto(s,alvo):
-		vs.TextOrigin(0,0); vs.CreateText(s); h=vs.LNewObj(); vs.SetPlanarRef(h,0); vs.SetClass(h,'Tesoura-Legenda'); vs.SetTextJust(h,1); vs.SetTextSize(h,0,len(s),6.)
+		vs.TextOrigin(0,0); vs.CreateText(s); h=vs.LNewObj(); vs.SetPlanarRefIDToGround(h); vs.SetClass(h,'Tesoura-Legenda'); vs.SetTextJust(h,1); vs.SetTextSize(h,0,len(s),6.)
 		w=vs.GetTextWidth(h) if hasattr(vs,'GetTextWidth') else 0
 		if w>0: vs.SetTextSize(h,0,len(s),max(3.,min(24.,6.*alvo*K/w)))
 		saida.append(h); return h
@@ -748,17 +748,7 @@ GERDAU|W 150x13,0|148x100x4,3x4,9|13,0
 				if s['giro'] in(90,-90): md.reverse()
 				for c,t in(('Fabricante',s['fab']),('Familia','Tesoura'),('Perfil',s['nome'][1:] if m==2 else s['nome']),('kg/m',br(s['kgm']/m)),('Altura mm',br(md[0],1)),('Largura mm',br(md[1],1)),('Area cm2',br(s['A']/100/m,3)),('Aco','A definir no projeto'),('Origem do peso',s['origem']),('Fonte',{'GERDAU':'Catalogo Perfis Estruturais Gerdau','ARCELORMITTAL':'Catalogos Barras e Perfis e Perfil UDC ArcelorMittal'}.get(s['fab'],'Medidas informadas')),('Painel',etiq),('Funcao',fn),('Comprimento mm','%d'%round(L)),('Peso kg',br(s['kgm']/m*L/1000,3))): vs.SetRField(h,REC,c,t)
 				saida.append(h)
-	# ---- planta: em Top/Plan o objeto mostra so o que e 2D; faixa do banzo superior e posicao dos nos
-	bs=R['S']['Banzo superior']; m0,m1=bs['xmin'],bs['xmax']
-	for k,XS in [(k,x) for x in SPX for k in range(Q)]:
-		vs.BeginGroup(); vs.ClosePoly(); vs.BeginPoly()
-		for x,y in((0,m0),(VAO,m0),(VAO,m1),(0,m1)): vs.AddPoint(((x+XS)*K,(y+k*ESP)*K))
-		vs.EndPoly(); L2=[vs.LNewObj()]
-		for x in R['g']['X'][1:-1]:
-			e=30. if abs(x-R['g']['cume'])<1 else 0.      # cumeeira com traco maior
-			vs.MoveTo(((x+XS)*K,(m0-e+k*ESP)*K)); vs.LineTo(((x+XS)*K,(m1+e+k*ESP)*K)); L2.append(vs.LNewObj())
-		for h in L2: vs.SetPlanarRef(h,0); vs.SetClass(h,'Tesoura-Banzos'); porclasse(h)
-		vs.EndGroup(); h=vs.LNewObj(); vs.SetPlanarRef(h,0); vs.SetClass(h,'Tesoura-Banzos'); saida.append(h)
+	# sem tracos 2D: em planta aparece o proprio 3D, e nada fica virado para a tela nas isometricas
 	GR=R['grupos']; area=VAO*ESP/1e6; av=[]
 	for k in GRUPOS:
 		if k in GR and not GR[k]['ok']: av.append('%s: esbeltez %.0f'%(k,max(GR[k]['lc'],GR[k]['lt'])))

@@ -37,6 +37,6 @@ for k in (dict(vao=100.), dict(incl=0.), dict(nv=0), dict(paineis=60)):
     else: raise AssertionError(k)
 import testar_no as N
 o, x = N.rodar('galpao.py'); assert x[0].startswith('GALPAO 12 x 24 m'), x; print(x, len(o))
-for k in (dict(b01=1), dict(b01=1, a01=1, c04=0), dict(a01=1), dict(c01=False), dict(d01=False, e01=0, e04=0, f01=False, c06=0), dict(g01=True, g02=True, a07=1.), dict(e01=3, e04=2, a04=1), dict(c03='Ue 200x75x25x3', c06=2), dict(b01=1, b05='W 410x60,0', b06=0.)): assert len(N.rodar('galpao.py', **k)[0]) > 5, k
+for k in (dict(b01=1), dict(b01=1, a01=1, c04=0), dict(a01=1), dict(c01=False), dict(d01=False, e01=0, e04=0, f01=False, c06=0), dict(a07=1.), dict(e01=3, e04=2, a04=1), dict(c03='Ue 200x75x25x3', c06=2), dict(b01=1, b05='W 410x60,0', b06=0.)): assert len(N.rodar('galpao.py', **k)[0]) > 5, k
 for k in (dict(b01=1, b05='U 100x50x3'), dict(a02=0.), dict(a03=0.), dict(c04=80), dict(c03='x'), dict(b01=1, b06=9000.)): o, x = N.rodar('galpao.py', **k); assert len(o) == 1 and x[0].startswith('GALPAO: '), (k, x)
 print('galpao ok')

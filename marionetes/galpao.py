@@ -1,19 +1,19 @@
 @Marionette.NodeDefinition
 class Params(metaclass = Marionette.OrderedClass):
 	this = Marionette.Node( 'Galpao' )
-	this.SetDescription( 'Completa o galpao: viga de portico W ou apoio sobre tesoura, tercas, correntes, maos-francesas, contraventamentos, longarinas e telhas. Usar o mesmo vao, inclinacao e espacamento da tesoura e do pilar. Quantitativo; nao substitui o dimensionamento.' )
+	this.SetDescription( 'Completa o galpao: viga de portico W ou apoio sobre tesoura, tercas, correntes, maos-francesas, contraventamentos, longarinas. As telhas e calhas ficam no no Telhas e calhas. Usar o mesmo vao, inclinacao e espacamento da tesoura e do pilar. Quantitativo; nao substitui o dimensionamento.' )
 	this.SetListAbsorb()
-	a01_forma = Marionette.OIPControl( 'Telhado', Marionette.WidgetType.Popup, 0, ['Duas aguas', 'Meia agua'])
-	a02_vao = Marionette.OIPControl( 'Vao (m)', Marionette.WidgetType.Real, 12)
-	a03_incl = Marionette.OIPControl( 'Inclinacao (%)', Marionette.WidgetType.Real, 15)
-	a04_modulos = Marionette.OIPControl( 'Quantidade de vaos no comprimento', Marionette.WidgetType.Int, 4)
-	a05_espac = Marionette.OIPControl( 'Distancia entre porticos (m)', Marionette.WidgetType.Real, 6)
-	a06_hpilar = Marionette.OIPControl( 'Altura do pilar (m)', Marionette.WidgetType.Real, 6)
-	a07_cota = Marionette.OIPControl( 'Cota da base (m)', Marionette.WidgetType.Real, 0)
-	a08_meio = Marionette.OIPControl( 'Meia largura do pilar (mm)', Marionette.WidgetType.Real, 215)
-	b01_viga = Marionette.OIPControl( 'Estrutura principal', Marionette.WidgetType.Popup, 0, ['Com tesoura (outro objeto)', 'Viga de portico W'])
-	b02_h0 = Marionette.OIPControl( 'Tesoura: altura no apoio (mm)', Marionette.WidgetType.Real, 800)
-	b03_topo = Marionette.OIPControl( 'Tesoura: do eixo ao topo do banzo (mm)', Marionette.WidgetType.Real, 40)
+	a01_forma = Marionette.OIPControl( 'Telhado (vem do no 2)', Marionette.WidgetType.Popup, 0, ['Duas aguas', 'Meia agua'])
+	a02_vao = Marionette.OIPControl( 'Vao (m) (vem do no 1)', Marionette.WidgetType.Real, 12)
+	a03_incl = Marionette.OIPControl( 'Inclinacao (%) (vem do no 2)', Marionette.WidgetType.Real, 15)
+	a04_modulos = Marionette.OIPControl( 'Quantidade de vaos no comprimento (vem do no 1)', Marionette.WidgetType.Int, 4)
+	a05_espac = Marionette.OIPControl( 'Distancia entre porticos (m) (vem do no 1)', Marionette.WidgetType.Real, 6)
+	a06_hpilar = Marionette.OIPControl( 'Altura do pilar (m) (vem do no 1)', Marionette.WidgetType.Real, 6)
+	a07_cota = Marionette.OIPControl( 'Cota da base (m) (vem do no 1)', Marionette.WidgetType.Real, 0)
+	a08_meio = Marionette.OIPControl( 'Meia largura do pilar (mm) (vem do no 1)', Marionette.WidgetType.Real, 215)
+	b01_viga = Marionette.OIPControl( 'Estrutura principal (vem do no 2)', Marionette.WidgetType.Popup, 0, ['Com tesoura (outro objeto)', 'Viga de portico W'])
+	b02_h0 = Marionette.OIPControl( 'Tesoura: altura no apoio (mm) (vem do no 2)', Marionette.WidgetType.Real, 800)
+	b03_topo = Marionette.OIPControl( 'Tesoura: do eixo ao topo do banzo (mm) (vem do no 2)', Marionette.WidgetType.Real, 40)
 	b04_vperfil = Marionette.OIPControl( 'Viga: perfil', Marionette.WidgetType.Popup, 17, ['W 150x13,0 - 13,0 kg/m (Gerdau)', 'W 200x15,0 - 15,0 kg/m (Gerdau)', 'W 250x17,9 - 17,9 kg/m (Gerdau)', 'W 150x18,0 - 18,0 kg/m (Gerdau)', 'W 200x19,3 - 19,3 kg/m (Gerdau)', 'W 310x21,0 - 21,0 kg/m (Gerdau)', 'W 250x22,3 - 22,3 kg/m (Gerdau)', 'W 200x22,5 - 22,5 kg/m (Gerdau)', 'W 150x22,5 (H) - 22,5 kg/m (Gerdau)', 'W 310x23,8 - 23,8 kg/m (Gerdau)', 'W 150x24,0 - 24,0 kg/m (Gerdau)', 'W 250x25,3 - 25,3 kg/m (Gerdau)', 'W 200x26,6 - 26,6 kg/m (Gerdau)', 'W 310x28,3 - 28,3 kg/m (Gerdau)', 'W 250x28,4 - 28,4 kg/m (Gerdau)', 'W 150x29,8 (H) - 29,8 kg/m (Gerdau)', 'W 200x31,3 - 31,3 kg/m (Gerdau)', 'W 310x32,7 - 32,7 kg/m (Gerdau)', 'W 250x32,7 - 32,7 kg/m (Gerdau)', 'W 360x32,9 - 32,9 kg/m (Gerdau)', 'W 200x35,9 (H) - 35,9 kg/m (Gerdau)', 'W 150x37,1 (H) - 37,1 kg/m (Gerdau)', 'W 250x38,5 - 38,5 kg/m (Gerdau)', 'W 310x38,7 - 38,7 kg/m (Gerdau)', 'W 410x38,8 - 38,8 kg/m (Gerdau)', 'W 360x39,0 - 39,0 kg/m (Gerdau)', 'W 200x41,7 (H) - 41,7 kg/m (Gerdau)', 'W 310x44,5 - 44,5 kg/m (Gerdau)', 'W 360x44,6 - 44,6 kg/m (Gerdau)', 'W 250x44,8 - 44,8 kg/m (Gerdau)', 'W 410x46,1 - 46,1 kg/m (Gerdau)', 'W 200x46,1 (H) - 46,1 kg/m (Gerdau)', 'W 360x51,0 - 51,0 kg/m (Gerdau)', 'W 460x52,0 - 52,0 kg/m (Gerdau)', 'W 310x52,0 - 52,0 kg/m (Gerdau)', 'W 200x52,0 (H) - 52,0 kg/m (Gerdau)', 'W 410x53,0 - 53,0 kg/m (Gerdau)', 'W 360x58,0 - 58,0 kg/m (Gerdau)', 'W 200x59,0 (H) - 59,0 kg/m (Gerdau)', 'W 460x60,0 - 60,0 kg/m (Gerdau)', 'W 410x60,0 - 60,0 kg/m (Gerdau)', 'W 360x64,0 - 64,0 kg/m (Gerdau)', 'W 530x66,0 - 66,0 kg/m (Gerdau)', 'W 410x67,0 - 67,0 kg/m (Gerdau)', 'W 460x68,0 - 68,0 kg/m (Gerdau)', 'W 200x71,0 (H) - 71,0 kg/m (Gerdau)', 'W 530x72,0 - 72,0 kg/m (Gerdau)', 'W 360x72,0 - 72,0 kg/m (Gerdau)', 'W 250x73,0 (H) - 73,0 kg/m (Gerdau)', 'W 530x74,0 - 74,0 kg/m (Gerdau)', 'W 460x74,0 - 74,0 kg/m (Gerdau)', 'W 410x75,0 - 75,0 kg/m (Gerdau)', 'W 360x79,0 - 79,0 kg/m (Gerdau)', 'W 250x80,0 (H) - 80,0 kg/m (Gerdau)', 'W 530x82,0 - 82,0 kg/m (Gerdau)', 'W 460x82,0 - 82,0 kg/m (Gerdau)', 'W 530x85,0 - 85,0 kg/m (Gerdau)', 'W 410x85,0 - 85,0 kg/m (Gerdau)', 'W 200x86,0 (H) - 86,0 kg/m (Gerdau)', 'W 460x89,0 - 89,0 kg/m (Gerdau)', 'W 250x89,0 (H) - 89,0 kg/m (Gerdau)'])
 	b05_voutro = Marionette.OIPControl( 'Viga: outro perfil', Marionette.WidgetType.Text, '')
 	b06_misula = Marionette.OIPControl( 'Viga: comprimento da misula (mm), 0 = sem', Marionette.WidgetType.Real, 1200)
@@ -35,12 +35,10 @@ class Params(metaclass = Marionette.OrderedClass):
 	f01_longa = Marionette.OIPControl( 'Longarinas de fechamento lateral', Marionette.WidgetType.Bool, True)
 	f02_lperfil = Marionette.OIPControl( 'Longarina: perfil', Marionette.WidgetType.Popup, 42, ['U 75x40x2 - 2,3 kg/m (Arcelor)', 'U 75x40x2,65 - 3 kg/m (Arcelor)', 'U 75x40x3 - 3,37 kg/m (Arcelor)', 'U 100x40x2 - 2,7 kg/m (Arcelor)', 'U 100x40x2,65 - 3,52 kg/m (Arcelor)', 'U 100x40x3 - 3,95 kg/m (Arcelor)', 'U 100x50x2 - 3,02 kg/m (Arcelor)', 'U 100x50x2,65 - 3,93 kg/m (Arcelor)', 'U 100x50x3 - 4,43 kg/m (Arcelor)', 'U 120x40x2 - 3,02 kg/m (Arcelor)', 'U 120x40x2,65 - 3,93 kg/m (Arcelor)', 'U 120x40x3 - 4,43 kg/m (Arcelor)', 'U 127x50x2 - 3,43 kg/m (Arcelor)', 'U 127x50x2,65 - 4,5 kg/m (Arcelor)', 'U 127x50x3 - 5,07 kg/m (Arcelor)', 'U 150x50x2 - 3,8 kg/m (Arcelor)', 'U 150x50x2,65 - 4,97 kg/m (Arcelor)', 'U 150x50x3 - 5,6 kg/m (Arcelor)', 'U 150x60x2 - 4,12 kg/m (Arcelor)', 'U 150x60x2,65 - 5,38 kg/m (Arcelor)', 'U 150x60x3 - 6,08 kg/m (Arcelor)', 'U 200x50x2 - 4,58 kg/m (Arcelor)', 'U 200x50x2,65 - 6,02 kg/m (Arcelor)', 'U 200x50x3 - 6,78 kg/m (Arcelor)', 'U 200x75x2 - 5,37 kg/m (Arcelor)', 'U 200x75x2,65 - 7,05 kg/m (Arcelor)', 'U 200x75x3 - 7,97 kg/m (Arcelor)', 'U 300x75x2 - 6,93 kg/m (Arcelor)', 'U 300x75x2,65 - 9,13 kg/m (Arcelor)', 'U 300x75x3 - 10,32 kg/m (Arcelor)', 'Ue 75x40x15x2 - 2,65 kg/m (Arcelor)', 'Ue 75x40x15x2,65 - 3,42 kg/m (Arcelor)', 'Ue 75x40x15x3 - 3,87 kg/m (Arcelor)', 'Ue 90x60x20x2 - 3,67 kg/m (Arcelor)', 'Ue 90x60x20x2,65 - 4,77 kg/m (Arcelor)', 'Ue 90x60x20x3 - 5,32 kg/m (Arcelor)', 'Ue 100x40x15x2 - 3,05 kg/m (Arcelor)', 'Ue 100x40x15x2,65 - 3,95 kg/m (Arcelor)', 'Ue 100x40x15x3 - 4,47 kg/m (Arcelor)', 'Ue 100x50x17x2 - 3,42 kg/m (Arcelor)', 'Ue 100x50x17x2,65 - 4,45 kg/m (Arcelor)', 'Ue 100x50x17x3 - 5,03 kg/m (Arcelor)', 'Ue 127x50x17x2 - 3,85 kg/m (Arcelor)', 'Ue 127x50x17x2,65 - 5 kg/m (Arcelor)', 'Ue 127x50x17x3 - 5,65 kg/m (Arcelor)', 'Ue 150x50x17x2 - 4,2 kg/m (Arcelor)', 'Ue 150x50x17x2,65 - 5,5 kg/m (Arcelor)', 'Ue 150x50x17x3 - 6,22 kg/m (Arcelor)', 'Ue 150x60x20x2 - 4,62 kg/m (Arcelor)', 'Ue 150x60x20x2,65 - 6,02 kg/m (Arcelor)', 'Ue 150x60x20x3 - 6,78 kg/m (Arcelor)', 'Ue 200x75x25x2 - 5,98 kg/m (Arcelor)', 'Ue 200x75x25x2,65 - 7,82 kg/m (Arcelor)', 'Ue 200x75x25x3 - 8,85 kg/m (Arcelor)', 'Ue 250x75x25x2 - 6,75 kg/m (Arcelor)', 'Ue 250x75x25x2,65 - 8,82 kg/m (Arcelor)', 'Ue 250x75x25x3 - 9,98 kg/m (Arcelor)', 'Ue 300x75x25x2 - 7,5 kg/m (Arcelor)', 'Ue 300x75x25x2,65 - 9,9 kg/m (Arcelor)', 'Ue 300x75x25x3 - 11,22 kg/m (Arcelor)'])
 	f03_ldist = Marionette.OIPControl( 'Longarina: distancia maxima (mm)', Marionette.WidgetType.Real, 1500)
-	g01_telha = Marionette.OIPControl( 'Telha da cobertura', Marionette.WidgetType.Bool, False)
-	g02_tlat = Marionette.OIPControl( 'Telha lateral', Marionette.WidgetType.Bool, False)
-	g03_kgm2 = Marionette.OIPControl( 'Telha: peso (kg/m2)', Marionette.WidgetType.Real, 5)
 	h01_legenda = Marionette.OIPControl( 'Mostrar legenda', Marionette.WidgetType.Bool, True)
 	entra = Marionette.PortIn([], 'Dados')
 	obj = Marionette.PortOut('hObjs')
+	dados = Marionette.PortOut('Dados')
 	this.SetLinksObjects()
 
 def RunNode(self):
@@ -383,7 +381,7 @@ def RunNode(self):
 		if eixo is not None and not viga: ref = eixo+h0      # eixo do banzo inferior recebido da tesoura
 		pe = ref-h0; c = V if meia_agua else cume or V/2; incl2 = incl if meia_agua else incl*c/(V-c)      # segunda agua: mesma altura nos dois apoios
 		aguas = [(0., 1, c, incl)]+([] if meia_agua else [(V, -1, V-c, incl2)])      # origem no beiral, sentido, projecao, inclinacao
-		alt = lambda x: ref+(incl*x if x <= c else incl2*(V-x))
+		folgas = []; alt = lambda x: ref+(incl*x if x <= c else incl2*(V-x))
 		def barra(fn, a, b, u, sec, esc=1.):
 			w = vet(a, b); L = math.sqrt(sum(z*z for z in w)); w = unit(w); k = sum(u[i]*w[i] for i in range(3)); u = unit(tuple(u[i]-k*w[i] for i in range(3)))
 			P.append(dict(fn=fn, a=a, u=u, v=cruz(w, u), w=w, L=L, sec=sec, kg=sec['kgm']*L/1000))
@@ -410,6 +408,8 @@ def RunNode(self):
 			elif paineis: T = [comp*k/paineis for k in range(paineis+1)]
 			else: n = max(1, int(math.ceil((comp*q-200.)/dmax))); T = [comp*k/n for k in range(n+1)]
 			T[-1] = comp-150.*co if not meia_agua else comp
+			if not (lados[0] if sx > 0 else lados[1]): T[0] = 330.      # encontro de naves: abre espaco para a calha central
+			folgas.append(max(b-a for a, b in zip(T, T[1:]))*q)
 			if min(b-a for a, b in zip(T, T[1:])) < 150: raise ValueError('Tercas muito proximas; reduza os paineis')
 			nt = terca['ymax']-terca['ymin'] if terca else 0.
 			if terca:
@@ -454,7 +454,7 @@ def RunNode(self):
 				h = zt-cota; chapa('Telha de fechamento', ret(-h/2, 0., h/2, 30.), (x+n*(meio+nl), 0., cota+h/2), cruz((n, 0., 0.), (0., 1., 0.)), (0., 1., 0.), C, 'Telha %s kg/m2' % ('%g' % kgm2).replace('.', ','), h*C/1e6*kgm2)
 		G = {}
 		for p in P: a = G.setdefault(p['fn'], [0, 0., 0.]); a[0] += 1; a[1] += p['L']; a[2] += p['kg']
-		return dict(pecas=P, grupos=G, peso=sum(p['kg'] for p in P), area=V*C/1e6, comprimento=C, ref=ref)
+		return dict(pecas=P, grupos=G, peso=sum(p['kg'] for p in P), area=V*C/1e6, comprimento=C, ref=ref, folga=max(folgas), fech=dict(V=V, C=C, Y=Y, aguas=aguas, ref=ref, apoio=apoio, nt=terca['ymax']-terca['ymin'] if terca else 0., nl=longa['ymax']-longa['ymin'] if longa else 0., meio=float(meio), cota=float(cota), meia=bool(meia_agua)))
 	NIL=vs.Handle(0)
 	ok=lambda h: bool(h) and h!=NIL
 	K=float(vs.GetUnits()[3])/25.4
@@ -472,7 +472,7 @@ def RunNode(self):
 			try: f(h)
 			except Exception: pass
 	def texto(s,alvo):
-		vs.TextOrigin(0,0); vs.CreateText(s); h=vs.LNewObj(); vs.SetPlanarRef(h,0); vs.SetClass(h,'Galpao-Legenda'); vs.SetTextJust(h,1); vs.SetTextSize(h,0,len(s),6.)
+		vs.TextOrigin(0,0); vs.CreateText(s); h=vs.LNewObj(); vs.SetPlanarRefIDToGround(h); vs.SetClass(h,'Galpao-Legenda'); vs.SetTextJust(h,1); vs.SetTextSize(h,0,len(s),6.)
 		w=vs.GetTextWidth(h) if hasattr(vs,'GetTextWidth') else 0
 		if w>0: vs.SetTextSize(h,0,len(s),max(3.,min(18.,6.*alvo*K/w)))
 		saida.append(h); return h
@@ -809,12 +809,12 @@ GERDAU|W 150x13,0|148x100x4,3x4,9|13,0
 		if v_('a08_meio')<0 or v_('b03_topo')<0 or n_('d02_mcada')<1 or n_('e02_xpain')<1 or not 0<=n_('c06_corr')<=5 or not 300<=v_('c05_dmax')<=5000 or not 300<=v_('f03_ldist')<=6000: raise ValueError('Confira distancias de tercas e longarinas, correntes (0 a 5) e quantidades')
 		R=dict(pecas=[],grupos={},peso=0.,area=0.)
 		for sp in range(NSP):      # filas de pilares a mais: naves lado a lado
-			r_=galpao(v_('a02_vao')*1000,v_('a03_incl')/100,n_('a04_modulos'),v_('a05_espac')*1000,v_('a06_hpilar')*1000,v_('b02_h0'),v_('a08_meio'),n_('a01_forma')==1,VI,mis,escolha(pa.c02_tperfil,L_TERCA,pa.c03_toutro) if pa.c01_tem.value else None,max(0,n_('c04_paineis')),v_('c05_dmax'),v_('b03_topo'),n_('c06_corr'),escolha(pa.c07_cperfil,L_CONTRA),escolha(pa.d03_mperfil,L_CONTRA) if pa.d01_mao.value else None,n_('d02_mcada'),escolha(pa.e03_xcperfil,L_CONTRA) if n_('e01_xcob') else None,VAOS_X[n_('e01_xcob')],n_('e02_xpain'),escolha(pa.e05_xvperfil,L_CONTRA) if n_('e04_xver') else None,VAOS_X[n_('e04_xver')],escolha(pa.f02_lperfil,L_TERCA) if pa.f01_longa.value else None,v_('f03_ldist'),bool(pa.g01_telha.value),bool(pa.g02_tlat.value),v_('g03_kgm2'),v_('a07_cota')*1000,lados=(sp==0,sp==NSP-1),**EX)
+			r_=galpao(v_('a02_vao')*1000,v_('a03_incl')/100,n_('a04_modulos'),v_('a05_espac')*1000,v_('a06_hpilar')*1000,v_('b02_h0'),v_('a08_meio'),n_('a01_forma')==1,VI,mis,escolha(pa.c02_tperfil,L_TERCA,pa.c03_toutro) if pa.c01_tem.value else None,max(0,n_('c04_paineis')),v_('c05_dmax'),v_('b03_topo'),n_('c06_corr'),escolha(pa.c07_cperfil,L_CONTRA),escolha(pa.d03_mperfil,L_CONTRA) if pa.d01_mao.value else None,n_('d02_mcada'),escolha(pa.e03_xcperfil,L_CONTRA) if n_('e01_xcob') else None,VAOS_X[n_('e01_xcob')],n_('e02_xpain'),escolha(pa.e05_xvperfil,L_CONTRA) if n_('e04_xver') else None,VAOS_X[n_('e04_xver')],escolha(pa.f02_lperfil,L_TERCA) if pa.f01_longa.value else None,v_('f03_ldist'),False,False,0.,v_('a07_cota')*1000,lados=(sp==0,sp==NSP-1),**EX)
 			for p in r_['pecas']: p['a']=(p['a'][0]+sp*v_('a02_vao')*1000,p['a'][1],p['a'][2]); R['pecas'].append(p)
 			for a,g in r_['grupos'].items(): t=R['grupos'].setdefault(a,[0,0.,0.]); R['grupos'][a]=[x+y for x,y in zip(t,g)]
-			R['peso']+=r_['peso']; R['area']+=r_['area']; R['comprimento']=r_['comprimento']
+			R['peso']+=r_['peso']; R['area']+=r_['area']; R['comprimento']=r_['comprimento']; R['fech']=dict(r_['fech'],naves=NSP); R['folga']=max(R.get('folga',0.),r_['folga'])
 	except ValueError as e:
-		texto('GALPAO: '+str(e),8000); pa.obj.value=saida; return
+		texto('GALPAO: '+str(e),8000); pa.obj.value=saida; pa.dados.value={'erro':'corrija o no Galpao'}; return
 	CP_=[('Fabricante',4),('Familia',4),('Perfil',4),('kg/m',3),('Altura mm',3),('Largura mm',3),('Alma mm',3),('Mesa mm',3),('Area cm2',3),('Aco',4),('Origem do peso',4),('Fonte',4),('Painel',4),('Funcao',4),('Comprimento mm',1),('Peso kg',3)]
 	def campos(rec,L):
 		r=vs.GetObject(rec); ja=[vs.GetFldName(r,i) for i in range(1,vs.NumFields(r)+1)] if ok(r) else []
@@ -843,20 +843,13 @@ GERDAU|W 150x13,0|148x100x4,3x4,9|13,0
 		else: D={'Fabricante':'GENERICO','Perfil':p['nome'],'Origem do peso':'Calculado pelo volume, aco 7,85' if fn=='Misula' else 'Peso por m2 informado','Fonte':'Medidas informadas'}
 		for c,t in dict({'Familia':'Galpao','Painel':etiq,'Funcao':fn,'Aco':'A definir no projeto','Peso kg':br(p['kg'],3)},**D).items(): vs.SetRField(h,REC,c,t)
 		saida.append(h)
-	# planta 2D: uma linha por peca
-	vs.BeginGroup(); L2=[]
-	for p in R['pecas']:
-		if p['fn'] in('Telha da cobertura','Telha de fechamento','Misula','Contraventamento vertical'): continue
-		a,w=p['a'],p['w']; b=[a[k]+w[k]*p['L'] for k in range(3)]
-		if math.hypot(b[0]-a[0],b[1]-a[1])<1: continue
-		vs.MoveTo((a[0]*K,a[1]*K)); vs.LineTo((b[0]*K,b[1]*K)); L2.append((vs.LNewObj(),CL[p['fn']][0]))
-	for h,c in L2: vs.SetPlanarRef(h,0); vs.SetClass(h,c); porclasse(h)
-	vs.EndGroup(); h=vs.LNewObj(); vs.SetPlanarRef(h,0); vs.SetClass(h,'Galpao-Tercas'); saida.append(h)
+	# sem tracos 2D: em planta aparece o proprio 3D, e nada fica virado para a tela nas isometricas
 	NM=lambda fn: next((p['sec']['nome'] for p in R['pecas'] if p['fn']==fn and p.get('sec')),'Sem'); av=[]
+	if pa.c01_tem.value and R['folga']>v_('c05_dmax')+30: av.append('Tercas a cada %.2f m, acima do limite de %.2f m: aumente os paineis por agua'%(R['folga']/1000,v_('c05_dmax')/1000))
 	F_=[('Telhado',4,('Duas aguas','Meia agua')[n_('a01_forma')]),('Vao m',3,v_('a02_vao')),('Comprimento m',3,R['comprimento']/1000),('Inclinacao %',3,v_('a03_incl')),('Altura do pilar m',3,v_('a06_hpilar')),('Area em planta m2',3,R['area']),('Estrutura principal',4,'Viga de portico '+NM('Viga de portico') if VG else 'Tesoura em outro objeto'),('Peso total kg',3,R['peso']),('Peso kg/m2',3,R['peso']/R['area'])]
 	for fn in('Viga de portico','Terca','Corrente','Mao-francesa','Contraventamento da cobertura','Contraventamento vertical','Longarina de fechamento'):
 		g=R['grupos'].get(fn,[0,0.,0.]); F_+=[(fn,4,NM(fn)),(fn+' un',1,g[0]),(fn+' kg',3,g[2])]
-	F_+=[('Observacao',4,'Nao inclui tesouras e pilares. Ligacoes nao detalhadas. Falta o dimensionamento (NBR 8800 ou NBR 14762, vento pela NBR 6123) pelo responsavel tecnico')]
+	F_+=[('Distancia entre tercas m',3,R['folga']/1000),('Aviso',4,'; '.join(av) or 'Sem aviso'),('Observacao',4,'Nao inclui tesouras e pilares. Ligacoes nao detalhadas. Falta o dimensionamento (NBR 8800 ou NBR 14762, vento pela NBR 6123) pelo responsavel tecnico')]
 	campos(RT,[(a,t) for a,t,_ in F_])
 	po=NIL; vs.Locus((0,0)); lt=vs.LNewObj(); q=vs.GetParent(lt)
 	for _ in range(8):
@@ -879,5 +872,6 @@ GERDAU|W 150x13,0|148x100x4,3x4,9|13,0
 		except Exception: pass      # sem o modulo IFC, o registro continua valendo
 	if pa.h01_legenda.value:
 		s=('GALPAO %d naves de '%NSP if NSP>1 else 'GALPAO ')+'%s x %s m  i=%s%%\r%s: %s kg  (%s kg/m2)'%(br(v_('a02_vao')),br(R['comprimento']/1000),br(v_('a03_incl')),'Porticos e secundarios' if VG else 'Secundarios, sem tesouras e pilares',br(R['peso'],0),br(R['peso']/R['area'],1))
+		if av: s+='\r'+'; '.join(av)
 		h=texto(s,v_('a02_vao')*700); vs.HMove(h,v_('a02_vao')*100*K,-(1200 if not OV else 2900)*K)
-	pa.obj.value=saida
+	pa.obj.value=saida; pa.dados.value={'fech':R['fech']}

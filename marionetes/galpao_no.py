@@ -1,19 +1,19 @@
 @Marionette.NodeDefinition
 class Params(metaclass = Marionette.OrderedClass):
 	this = Marionette.Node( 'Galpao' )
-	this.SetDescription( 'Completa o galpao: viga de portico W ou apoio sobre tesoura, tercas, correntes, maos-francesas, contraventamentos, longarinas e telhas. Usar o mesmo vao, inclinacao e espacamento da tesoura e do pilar. Quantitativo; nao substitui o dimensionamento.' )
+	this.SetDescription( 'Completa o galpao: viga de portico W ou apoio sobre tesoura, tercas, correntes, maos-francesas, contraventamentos, longarinas. As telhas e calhas ficam no no Telhas e calhas. Usar o mesmo vao, inclinacao e espacamento da tesoura e do pilar. Quantitativo; nao substitui o dimensionamento.' )
 	this.SetListAbsorb()
-	a01_forma = Marionette.OIPControl( 'Telhado', Marionette.WidgetType.Popup, 0, ['Duas aguas', 'Meia agua'])
-	a02_vao = Marionette.OIPControl( 'Vao (m)', Marionette.WidgetType.Real, 12)
-	a03_incl = Marionette.OIPControl( 'Inclinacao (%)', Marionette.WidgetType.Real, 15)
-	a04_modulos = Marionette.OIPControl( 'Quantidade de vaos no comprimento', Marionette.WidgetType.Int, 4)
-	a05_espac = Marionette.OIPControl( 'Distancia entre porticos (m)', Marionette.WidgetType.Real, 6)
-	a06_hpilar = Marionette.OIPControl( 'Altura do pilar (m)', Marionette.WidgetType.Real, 6)
-	a07_cota = Marionette.OIPControl( 'Cota da base (m)', Marionette.WidgetType.Real, 0)
-	a08_meio = Marionette.OIPControl( 'Meia largura do pilar (mm)', Marionette.WidgetType.Real, 215)
-	b01_viga = Marionette.OIPControl( 'Estrutura principal', Marionette.WidgetType.Popup, 0, ['Com tesoura (outro objeto)', 'Viga de portico W'])
-	b02_h0 = Marionette.OIPControl( 'Tesoura: altura no apoio (mm)', Marionette.WidgetType.Real, 800)
-	b03_topo = Marionette.OIPControl( 'Tesoura: do eixo ao topo do banzo (mm)', Marionette.WidgetType.Real, 40)
+	a01_forma = Marionette.OIPControl( 'Telhado (vem do no 2)', Marionette.WidgetType.Popup, 0, ['Duas aguas', 'Meia agua'])
+	a02_vao = Marionette.OIPControl( 'Vao (m) (vem do no 1)', Marionette.WidgetType.Real, 12)
+	a03_incl = Marionette.OIPControl( 'Inclinacao (%) (vem do no 2)', Marionette.WidgetType.Real, 15)
+	a04_modulos = Marionette.OIPControl( 'Quantidade de vaos no comprimento (vem do no 1)', Marionette.WidgetType.Int, 4)
+	a05_espac = Marionette.OIPControl( 'Distancia entre porticos (m) (vem do no 1)', Marionette.WidgetType.Real, 6)
+	a06_hpilar = Marionette.OIPControl( 'Altura do pilar (m) (vem do no 1)', Marionette.WidgetType.Real, 6)
+	a07_cota = Marionette.OIPControl( 'Cota da base (m) (vem do no 1)', Marionette.WidgetType.Real, 0)
+	a08_meio = Marionette.OIPControl( 'Meia largura do pilar (mm) (vem do no 1)', Marionette.WidgetType.Real, 215)
+	b01_viga = Marionette.OIPControl( 'Estrutura principal (vem do no 2)', Marionette.WidgetType.Popup, 0, ['Com tesoura (outro objeto)', 'Viga de portico W'])
+	b02_h0 = Marionette.OIPControl( 'Tesoura: altura no apoio (mm) (vem do no 2)', Marionette.WidgetType.Real, 800)
+	b03_topo = Marionette.OIPControl( 'Tesoura: do eixo ao topo do banzo (mm) (vem do no 2)', Marionette.WidgetType.Real, 40)
 	b04_vperfil = Marionette.OIPControl( 'Viga: perfil', Marionette.WidgetType.Popup, #PADRAO_VIGA#, #LISTA_VIGA#)
 	b05_voutro = Marionette.OIPControl( 'Viga: outro perfil', Marionette.WidgetType.Text, '')
 	b06_misula = Marionette.OIPControl( 'Viga: comprimento da misula (mm), 0 = sem', Marionette.WidgetType.Real, 1200)
@@ -35,12 +35,10 @@ class Params(metaclass = Marionette.OrderedClass):
 	f01_longa = Marionette.OIPControl( 'Longarinas de fechamento lateral', Marionette.WidgetType.Bool, True)
 	f02_lperfil = Marionette.OIPControl( 'Longarina: perfil', Marionette.WidgetType.Popup, #PADRAO_LONGA#, #LISTA_TERCA#)
 	f03_ldist = Marionette.OIPControl( 'Longarina: distancia maxima (mm)', Marionette.WidgetType.Real, 1500)
-	g01_telha = Marionette.OIPControl( 'Telha da cobertura', Marionette.WidgetType.Bool, False)
-	g02_tlat = Marionette.OIPControl( 'Telha lateral', Marionette.WidgetType.Bool, False)
-	g03_kgm2 = Marionette.OIPControl( 'Telha: peso (kg/m2)', Marionette.WidgetType.Real, 5)
 	h01_legenda = Marionette.OIPControl( 'Mostrar legenda', Marionette.WidgetType.Bool, True)
 	entra = Marionette.PortIn([], 'Dados')
 	obj = Marionette.PortOut('hObjs')
+	dados = Marionette.PortOut('Dados')
 	this.SetLinksObjects()
 
 def RunNode(self):
@@ -63,7 +61,7 @@ def RunNode(self):
 			try: f(h)
 			except Exception: pass
 	def texto(s,alvo):
-		vs.TextOrigin(0,0); vs.CreateText(s); h=vs.LNewObj(); vs.SetPlanarRef(h,0); vs.SetClass(h,'Galpao-Legenda'); vs.SetTextJust(h,1); vs.SetTextSize(h,0,len(s),6.)
+		vs.TextOrigin(0,0); vs.CreateText(s); h=vs.LNewObj(); vs.SetPlanarRefIDToGround(h); vs.SetClass(h,'Galpao-Legenda'); vs.SetTextJust(h,1); vs.SetTextSize(h,0,len(s),6.)
 		w=vs.GetTextWidth(h) if hasattr(vs,'GetTextWidth') else 0
 		if w>0: vs.SetTextSize(h,0,len(s),max(3.,min(18.,6.*alvo*K/w)))
 		saida.append(h); return h
@@ -106,12 +104,12 @@ def RunNode(self):
 		if v_('a08_meio')<0 or v_('b03_topo')<0 or n_('d02_mcada')<1 or n_('e02_xpain')<1 or not 0<=n_('c06_corr')<=5 or not 300<=v_('c05_dmax')<=5000 or not 300<=v_('f03_ldist')<=6000: raise ValueError('Confira distancias de tercas e longarinas, correntes (0 a 5) e quantidades')
 		R=dict(pecas=[],grupos={},peso=0.,area=0.)
 		for sp in range(NSP):      # filas de pilares a mais: naves lado a lado
-			r_=galpao(v_('a02_vao')*1000,v_('a03_incl')/100,n_('a04_modulos'),v_('a05_espac')*1000,v_('a06_hpilar')*1000,v_('b02_h0'),v_('a08_meio'),n_('a01_forma')==1,VI,mis,escolha(pa.c02_tperfil,L_TERCA,pa.c03_toutro) if pa.c01_tem.value else None,max(0,n_('c04_paineis')),v_('c05_dmax'),v_('b03_topo'),n_('c06_corr'),escolha(pa.c07_cperfil,L_CONTRA),escolha(pa.d03_mperfil,L_CONTRA) if pa.d01_mao.value else None,n_('d02_mcada'),escolha(pa.e03_xcperfil,L_CONTRA) if n_('e01_xcob') else None,VAOS_X[n_('e01_xcob')],n_('e02_xpain'),escolha(pa.e05_xvperfil,L_CONTRA) if n_('e04_xver') else None,VAOS_X[n_('e04_xver')],escolha(pa.f02_lperfil,L_TERCA) if pa.f01_longa.value else None,v_('f03_ldist'),bool(pa.g01_telha.value),bool(pa.g02_tlat.value),v_('g03_kgm2'),v_('a07_cota')*1000,lados=(sp==0,sp==NSP-1),**EX)
+			r_=galpao(v_('a02_vao')*1000,v_('a03_incl')/100,n_('a04_modulos'),v_('a05_espac')*1000,v_('a06_hpilar')*1000,v_('b02_h0'),v_('a08_meio'),n_('a01_forma')==1,VI,mis,escolha(pa.c02_tperfil,L_TERCA,pa.c03_toutro) if pa.c01_tem.value else None,max(0,n_('c04_paineis')),v_('c05_dmax'),v_('b03_topo'),n_('c06_corr'),escolha(pa.c07_cperfil,L_CONTRA),escolha(pa.d03_mperfil,L_CONTRA) if pa.d01_mao.value else None,n_('d02_mcada'),escolha(pa.e03_xcperfil,L_CONTRA) if n_('e01_xcob') else None,VAOS_X[n_('e01_xcob')],n_('e02_xpain'),escolha(pa.e05_xvperfil,L_CONTRA) if n_('e04_xver') else None,VAOS_X[n_('e04_xver')],escolha(pa.f02_lperfil,L_TERCA) if pa.f01_longa.value else None,v_('f03_ldist'),False,False,0.,v_('a07_cota')*1000,lados=(sp==0,sp==NSP-1),**EX)
 			for p in r_['pecas']: p['a']=(p['a'][0]+sp*v_('a02_vao')*1000,p['a'][1],p['a'][2]); R['pecas'].append(p)
 			for a,g in r_['grupos'].items(): t=R['grupos'].setdefault(a,[0,0.,0.]); R['grupos'][a]=[x+y for x,y in zip(t,g)]
-			R['peso']+=r_['peso']; R['area']+=r_['area']; R['comprimento']=r_['comprimento']
+			R['peso']+=r_['peso']; R['area']+=r_['area']; R['comprimento']=r_['comprimento']; R['fech']=dict(r_['fech'],naves=NSP); R['folga']=max(R.get('folga',0.),r_['folga'])
 	except ValueError as e:
-		texto('GALPAO: '+str(e),8000); pa.obj.value=saida; return
+		texto('GALPAO: '+str(e),8000); pa.obj.value=saida; pa.dados.value={'erro':'corrija o no Galpao'}; return
 	CP_=[('Fabricante',4),('Familia',4),('Perfil',4),('kg/m',3),('Altura mm',3),('Largura mm',3),('Alma mm',3),('Mesa mm',3),('Area cm2',3),('Aco',4),('Origem do peso',4),('Fonte',4),('Painel',4),('Funcao',4),('Comprimento mm',1),('Peso kg',3)]
 	def campos(rec,L):
 		r=vs.GetObject(rec); ja=[vs.GetFldName(r,i) for i in range(1,vs.NumFields(r)+1)] if ok(r) else []
@@ -140,20 +138,13 @@ def RunNode(self):
 		else: D={'Fabricante':'GENERICO','Perfil':p['nome'],'Origem do peso':'Calculado pelo volume, aco 7,85' if fn=='Misula' else 'Peso por m2 informado','Fonte':'Medidas informadas'}
 		for c,t in dict({'Familia':'Galpao','Painel':etiq,'Funcao':fn,'Aco':'A definir no projeto','Peso kg':br(p['kg'],3)},**D).items(): vs.SetRField(h,REC,c,t)
 		saida.append(h)
-	# planta 2D: uma linha por peca
-	vs.BeginGroup(); L2=[]
-	for p in R['pecas']:
-		if p['fn'] in('Telha da cobertura','Telha de fechamento','Misula','Contraventamento vertical'): continue
-		a,w=p['a'],p['w']; b=[a[k]+w[k]*p['L'] for k in range(3)]
-		if math.hypot(b[0]-a[0],b[1]-a[1])<1: continue
-		vs.MoveTo((a[0]*K,a[1]*K)); vs.LineTo((b[0]*K,b[1]*K)); L2.append((vs.LNewObj(),CL[p['fn']][0]))
-	for h,c in L2: vs.SetPlanarRef(h,0); vs.SetClass(h,c); porclasse(h)
-	vs.EndGroup(); h=vs.LNewObj(); vs.SetPlanarRef(h,0); vs.SetClass(h,'Galpao-Tercas'); saida.append(h)
+	# sem tracos 2D: em planta aparece o proprio 3D, e nada fica virado para a tela nas isometricas
 	NM=lambda fn: next((p['sec']['nome'] for p in R['pecas'] if p['fn']==fn and p.get('sec')),'Sem'); av=[]
+	if pa.c01_tem.value and R['folga']>v_('c05_dmax')+30: av.append('Tercas a cada %.2f m, acima do limite de %.2f m: aumente os paineis por agua'%(R['folga']/1000,v_('c05_dmax')/1000))
 	F_=[('Telhado',4,('Duas aguas','Meia agua')[n_('a01_forma')]),('Vao m',3,v_('a02_vao')),('Comprimento m',3,R['comprimento']/1000),('Inclinacao %',3,v_('a03_incl')),('Altura do pilar m',3,v_('a06_hpilar')),('Area em planta m2',3,R['area']),('Estrutura principal',4,'Viga de portico '+NM('Viga de portico') if VG else 'Tesoura em outro objeto'),('Peso total kg',3,R['peso']),('Peso kg/m2',3,R['peso']/R['area'])]
 	for fn in('Viga de portico','Terca','Corrente','Mao-francesa','Contraventamento da cobertura','Contraventamento vertical','Longarina de fechamento'):
 		g=R['grupos'].get(fn,[0,0.,0.]); F_+=[(fn,4,NM(fn)),(fn+' un',1,g[0]),(fn+' kg',3,g[2])]
-	F_+=[('Observacao',4,'Nao inclui tesouras e pilares. Ligacoes nao detalhadas. Falta o dimensionamento (NBR 8800 ou NBR 14762, vento pela NBR 6123) pelo responsavel tecnico')]
+	F_+=[('Distancia entre tercas m',3,R['folga']/1000),('Aviso',4,'; '.join(av) or 'Sem aviso'),('Observacao',4,'Nao inclui tesouras e pilares. Ligacoes nao detalhadas. Falta o dimensionamento (NBR 8800 ou NBR 14762, vento pela NBR 6123) pelo responsavel tecnico')]
 	campos(RT,[(a,t) for a,t,_ in F_])
 	po=NIL; vs.Locus((0,0)); lt=vs.LNewObj(); q=vs.GetParent(lt)
 	for _ in range(8):
@@ -176,5 +167,6 @@ def RunNode(self):
 		except Exception: pass      # sem o modulo IFC, o registro continua valendo
 	if pa.h01_legenda.value:
 		s=('GALPAO %d naves de '%NSP if NSP>1 else 'GALPAO ')+'%s x %s m  i=%s%%\r%s: %s kg  (%s kg/m2)'%(br(v_('a02_vao')),br(R['comprimento']/1000),br(v_('a03_incl')),'Porticos e secundarios' if VG else 'Secundarios, sem tesouras e pilares',br(R['peso'],0),br(R['peso']/R['area'],1))
+		if av: s+='\r'+'; '.join(av)
 		h=texto(s,v_('a02_vao')*700); vs.HMove(h,v_('a02_vao')*100*K,-(1200 if not OV else 2900)*K)
-	pa.obj.value=saida
+	pa.obj.value=saida; pa.dados.value={'fech':R['fech']}
