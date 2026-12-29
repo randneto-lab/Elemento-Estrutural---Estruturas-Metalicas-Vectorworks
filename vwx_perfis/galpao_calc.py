@@ -24,24 +24,29 @@ def vaos_com_x(modo, n):
 
 
 def galpao(vao, incl, nv, esp, hp, h0, meio, meia_agua=False, viga=None, misula=0., terca=None, paineis=5, dmax=1500., apoio=60., correntes=1, corrente=None,
-           mao=None, mao_cada=2, xcob=None, xcob_modo=VAOS_X[1], xcob_pain=2, xver=None, xver_modo=VAOS_X[1], longa=None, dlonga=1500., telha=False, telha_lat=False, kgm2=5., cota=0.):
+           mao=None, mao_cada=2, xcob=None, xcob_modo=VAOS_X[1], xcob_pain=2, xver=None, xver_modo=VAOS_X[1], longa=None, dlonga=1500., telha=False, telha_lat=False, kgm2=5., cota=0., cume=None, X=None, eixo=None, incl_inf=0., hult=None, lados=(True, True)):
     """viga, terca, corrente, mao, xcob, xver, longa = secoes (None = sem). hp = altura do pilar; h0 = altura da tesoura no apoio; meio = meia largura do pilar.
     Peca: dict(fn, a, u, v, w, L, sec ou pol, kg)"""
-    if not 2000 <= vao <= 60000 or not .02 <= incl <= 1.: raise ValueError('Vao de 2 a 60 m e inclinacao de 2 a 100 %')
+    if meia_agua and viga and hult and abs(hult-hp) > 1: incl = (hult-hp)/float(vao)      # portico de meia agua: a inclinacao vem das alturas dos pilares
+    if not 2000 <= vao <= 60000 or not (0 if cume else .02) <= incl <= 1.: raise ValueError('Vao de 2 a 60 m e inclinacao de 2 a 100 %')
     if not 1 <= nv <= 60 or not 1000 <= esp <= 15000: raise ValueError('Comprimento: de 1 a 60 vaos de 1 a 15 m')
     if not 1000 <= hp <= 30000 or h0 < 0: raise ValueError('Altura do pilar: use de 1 a 30 m')
-    V = float(vao); C = nv*float(esp); q = math.sqrt(1+incl*incl); co, se = 1/q, incl/q; P = []
+    V = float(vao); C = nv*float(esp); q = math.sqrt(1+incl*incl); P = []
+    if abs((hult or hp)-hp) > 1 and not (meia_agua and viga): raise ValueError('Pilares com alturas diferentes: so com portico de meia agua')
     if viga: ref = hp-(viga['ymax']-viga['ymin'])/2*q; apoio = viga['ymax']; hb = lambda z: z+viga['ymin']*q      # eixo da viga no beiral
-    else: ref = hp+h0; hb = lambda z: hp
-    ref += cota; c = V if meia_agua else V/2
-    aguas = [(0., 1, c)]+([] if meia_agua else [(V, -1, c)])      # origem no beiral, sentido, projecao
-    alt = lambda x: ref+incl*(x if meia_agua else min(x, V-x))
+    else: ref = hp+h0
+    ref += cota
+    if eixo is not None and not viga: ref = eixo+h0      # eixo do banzo inferior recebido da tesoura
+    pe = ref-h0; c = V if meia_agua else cume or V/2; incl2 = incl if meia_agua else incl*c/(V-c)      # segunda agua: mesma altura nos dois apoios
+    aguas = [(0., 1, c, incl)]+([] if meia_agua else [(V, -1, V-c, incl2)])      # origem no beiral, sentido, projecao, inclinacao
+    alt = lambda x: ref+(incl*x if x <= c else incl2*(V-x))
     def barra(fn, a, b, u, sec, esc=1.):
         w = vet(a, b); L = math.sqrt(sum(z*z for z in w)); w = unit(w); k = sum(u[i]*w[i] for i in range(3)); u = unit(tuple(u[i]-k*w[i] for i in range(3)))
         P.append(dict(fn=fn, a=a, u=u, v=cruz(w, u), w=w, L=L, sec=sec, kg=sec['kgm']*L/1000))
     def chapa(fn, pol, a, u, w, L, nome, kg): P.append(dict(fn=fn, a=a, u=u, v=cruz(w, u), w=w, L=L, pol=pol, nome=nome, kg=kg))
     Y = [j*float(esp) for j in range(nv+1)]
-    for x0, sx, comp in aguas:
+    for x0, sx, comp, incl in aguas:
+        q = math.sqrt(1+incl*incl); co, se = 1/q, incl/q
         N = (-sx*se, 0., co); d = (sx*co, 0., se)      # normal e direcao de subida
         pt = lambda x, n=0., y=0.: (x0+sx*x+N[0]*n, y, ref+incl*x+N[2]*n)
         if viga:
@@ -57,7 +62,8 @@ def galpao(vao, incl, nv, esp, hp, h0, meio, meia_agua=False, viga=None, misula=
                         m1, m2 = (x0+sx*A[2][0], y, A[2][1]), (x0+sx*A[1][0], y, A[1][1]); w = unit(vet(m1, m2)); L = math.sqrt(sum(z*z for z in vet(m1, m2)))
                         chapa('Misula', ret(-bf/2, -tf/2, bf/2, tf/2), m1, (0., 1., 0.), w, L, 'CH %.0fx%s' % (bf, ('%.1f' % tf).replace('.', ',')), bf*tf*L*ACO)
         # linhas de terca, medidas na horizontal a partir do beiral
-        if paineis: T = [comp*k/paineis for k in range(paineis+1)]
+        if X and paineis: T = [x for x in X if x <= c+1] if sx > 0 else [V-x for x in reversed(X) if x >= c-1]
+        elif paineis: T = [comp*k/paineis for k in range(paineis+1)]
         else: n = max(1, int(math.ceil((comp*q-200.)/dmax))); T = [comp*k/n for k in range(n+1)]
         T[-1] = comp-150.*co if not meia_agua else comp
         if min(b-a for a, b in zip(T, T[1:])) < 150: raise ValueError('Tercas muito proximas; reduza os paineis')
@@ -74,7 +80,7 @@ def galpao(vao, incl, nv, esp, hp, h0, meio, meia_agua=False, viga=None, misula=
             if mao:
                 for i, t in enumerate(T):
                     if i % mao_cada or i == 0: continue
-                    z = pt(t); zb = hb(z[2]); zt = pt(t, apoio+nt/3)[2]; h = zt-zb; dy = min(h, esp/3.)
+                    z = pt(t); zb = hb(z[2]) if viga else pe+incl_inf*min(z[0], V-z[0]); zt = pt(t, apoio+nt/3)[2]; h = zt-zb; dy = min(h, esp/3.)
                     for j, y in enumerate(Y):
                         for sy in (1, -1):
                             if 0 <= y+sy*dy <= C: barra('Mao-francesa', (z[0], y, zb), (pt(t, apoio+nt/3)[0], y+sy*dy, zt), (1., 0., 0.), mao)
@@ -89,11 +95,12 @@ def galpao(vao, incl, nv, esp, hp, h0, meio, meia_agua=False, viga=None, misula=
             chapa('Telha da cobertura', ret(-Ls/2, 0., Ls/2, 30.), (m[0], -100., m[2]), d, (0., 1., 0.), C+200., 'Telha %s kg/m2' % ('%g' % kgm2).replace('.', ','), Ls*(C+200.)/1e6*kgm2)
             # a normal de d x Y aponta para baixo quando sx > 0: espelha a chapa
             if cruz((0., 1., 0.), d)[2] < 0: P[-1]['pol'] = ret(-Ls/2, -30., Ls/2, 0.)
-    for x, n in ((0., -1.), (V, 1.)):      # paredes laterais
-        zt = alt(x)
+    for x, n, sim in ((0., -1., lados[0]), (V, 1., lados[1])):      # paredes laterais
+        if not sim: continue
+        zt = alt(x); hw = (hult or hp) if x else hp
         if xver:
             for j in vaos_com_x(xver_modo, nv):
-                for ya, yb, e in ((Y[j], Y[j+1], 0.), (Y[j+1], Y[j], (xver['xmax']-xver['xmin'])*1.)): barra('Contraventamento vertical', (x+e, ya, cota+200.), (x+e, yb, cota+hp-200.), (1., 0., 0.), xver)
+                for ya, yb, e in ((Y[j], Y[j+1], 0.), (Y[j+1], Y[j], (xver['xmax']-xver['xmin'])*1.)): barra('Contraventamento vertical', (x+e, ya, cota+200.), (x+e, yb, cota+hw-200.), (1., 0., 0.), xver)
         nl = 0.
         if longa:
             nl = longa['ymax']-longa['ymin']; m = max(1, int(math.ceil((zt-cota-300.)/dlonga))); Z = [cota+300.+(zt-cota-300.)*k/m for k in range(m+1)]

@@ -91,6 +91,23 @@ Faltam: oitões, calhas, chapas de ligação e parafusos, telhado em arco, borbo
 
 ![Galpão](imagens/galpao_montado.png)
 
+## Três nós ligados
+
+**Base, fundação e pilares → Tesoura → Galpão.** Cada medida é definida uma vez e segue pela porta `Dados`.
+
+| Nó | Define | Recebe |
+|---|---|---|
+| 1. Base, fundação e pilares | vão, espaçamento, número de pórticos e de filas, alturas, cota, fundação | |
+| 2. Tesoura | formato, inclinação, altura no apoio, painéis, perfis | vão, espaçamento, quantidade, altura |
+| 3. Galpão | terças, contraventamentos, longarinas, telhas, viga de pórtico | tudo dos anteriores |
+
+- Ligue a saída `Dados` de um nó à entrada `Dados` do seguinte, em planta (Top/Plan), e clique em **Run**. Rodar de novo substitui o resultado.
+- Campos recebidos do nó anterior são ignorados no nó que recebe. Sem ligação, cada nó funciona sozinho.
+- Três ou mais filas de pilares criam naves lado a lado; com formato Shed, viram shed repetido.
+- Formato **Sem tesoura (pórtico)** faz o Galpão criar vigas W.
+- Não junte os três num Wrapper: os campos passam do limite de 32.767 caracteres do Vectorworks.
+- Fundação: volumes e medidas informadas. O dimensionamento depende de sondagem e projeto (NBR 6122 e NBR 6118).
+
 ## Origem dos pesos
 
 - **Gerdau W e HP:** kg/m publicado no catálogo Perfis Estruturais Gerdau.

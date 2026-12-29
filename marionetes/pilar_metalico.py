@@ -1,7 +1,7 @@
 @Marionette.NodeDefinition
 class Params(metaclass = Marionette.OrderedClass):
-	this = Marionette.Node( 'Pilar metalico' )
-	this.SetDescription( 'Pilar metalico em malha: perfil simples ou duplo, trelicado ou caixa de cantoneiras, com placas e chumbadores. O campo Outro perfil, se preenchido, vale no lugar da lista. Quantitativo e esbeltez; nao substitui o dimensionamento.' )
+	this = Marionette.Node( 'Base, fundacao e pilares' )
+	this.SetDescription( 'Primeiro no do galpao: define vao, espacamento, quantidade e altura, e passa essas medidas pela porta Dados. Pilares, placas, chumbadores e fundacao. O campo Outro perfil, se preenchido, vale no lugar da lista. Quantitativo e esbeltez; nao substitui o dimensionamento.' )
 	this.SetListAbsorb()
 	a01_tipo = Marionette.OIPControl( 'Tipo de pilar', Marionette.WidgetType.Popup, 1, ['Perfil simples ou duplo', 'Trelicado (dois banzos)', 'Trelicado em caixa (quatro cantoneiras)'])
 	a02_altura = Marionette.OIPControl( 'Altura do pilar (m)', Marionette.WidgetType.Real, 6)
@@ -25,12 +25,26 @@ class Params(metaclass = Marionette.OrderedClass):
 	c06_lchumb = Marionette.OIPControl( 'Chumbador: comprimento enterrado (mm)', Marionette.WidgetType.Real, 500)
 	d01_filas = Marionette.OIPControl( 'Filas de pilares (no vao)', Marionette.WidgetType.Int, 2)
 	d02_vao = Marionette.OIPControl( 'Distancia entre filas (m)', Marionette.WidgetType.Real, 12)
-	d03_porticos = Marionette.OIPControl( 'Porticos (no comprimento)', Marionette.WidgetType.Int, 1)
+	d03_porticos = Marionette.OIPControl( 'Porticos (no comprimento)', Marionette.WidgetType.Int, 5)
 	d04_espac = Marionette.OIPControl( 'Distancia entre porticos (m)', Marionette.WidgetType.Real, 6)
+	d05_hult = Marionette.OIPControl( 'Altura dos pilares da ultima fila (m), 0 = igual', Marionette.WidgetType.Real, 0)
 	e01_k = Marionette.OIPControl( 'Coeficiente de flambagem K no plano', Marionette.WidgetType.Real, 2)
 	e02_lf = Marionette.OIPControl( 'Altura entre contencoes fora do plano (m), 0 = toda', Marionette.WidgetType.Real, 0)
+	g01_fund = Marionette.OIPControl( 'Fundacao', Marionette.WidgetType.Popup, 1, ['Sem', 'Bloco ou sapata', 'Bloco sobre estacas'])
+	g02_bx = Marionette.OIPControl( 'Bloco: medida no vao (mm)', Marionette.WidgetType.Real, 1200)
+	g03_by = Marionette.OIPControl( 'Bloco: medida no comprimento (mm)', Marionette.WidgetType.Real, 1000)
+	g04_bh = Marionette.OIPControl( 'Bloco: altura (mm)', Marionette.WidgetType.Real, 500)
+	g05_arr = Marionette.OIPControl( 'Arranque: altura (mm)', Marionette.WidgetType.Real, 400)
+	g06_graute = Marionette.OIPControl( 'Graute sob a placa (mm)', Marionette.WidgetType.Real, 30)
+	g07_magro = Marionette.OIPControl( 'Concreto magro (mm)', Marionette.WidgetType.Real, 50)
+	g08_ne = Marionette.OIPControl( 'Estacas por bloco', Marionette.WidgetType.Popup, 1, ['1', '2', '4'])
+	g09_de = Marionette.OIPControl( 'Estaca: diametro (mm)', Marionette.WidgetType.Real, 300)
+	g10_le = Marionette.OIPControl( 'Estaca: comprimento (m)', Marionette.WidgetType.Real, 8)
+	g11_vbh = Marionette.OIPControl( 'Viga baldrame: altura (mm), 0 = sem', Marionette.WidgetType.Real, 400)
+	g12_vbl = Marionette.OIPControl( 'Viga baldrame: largura (mm)', Marionette.WidgetType.Real, 200)
 	f01_legenda = Marionette.OIPControl( 'Mostrar legenda', Marionette.WidgetType.Bool, True)
 	obj = Marionette.PortOut('hObjs')
+	dados = Marionette.PortOut('Dados')
 	this.SetLinksObjects()
 
 def RunNode(self):
@@ -406,12 +420,33 @@ def RunNode(self):
 		x0, x1, y0, y1 = cx[0]-sobra/2, cx[2]+sobra/2, cx[1]-sobra/2, cx[3]+sobra/2; m = n//2
 		if x1-x0 >= y1-y0: return [(x0+(x1-x0)*k/(m-1), y) for k in range(m) for y in (y0, y1)]
 		return [(x, y0+(y1-y0)*k/(m-1)) for k in range(m) for x in (x0, x1)]
+
+
+	FUND = ('Sem', 'Bloco ou sapata', 'Bloco sobre estacas')
+
+
+	def fundacao(tipo, cx, sobra, bx, by, hb, hp, graute, magro, ne, de, le):
+		"""volumes de concreto de um pilar, com z = 0 na face de baixo da placa: [(nome, x0, y0, x1, y1, z0, z1)] e estacas [(x, y, z0, z1)]"""
+		if tipo == FUND[0]: return [], []
+		f = 50.; a = (cx[0]-sobra-f, cx[1]-sobra-f, cx[2]+sobra+f, cx[3]+sobra+f); xc, yc = (cx[0]+cx[2])/2, (cx[1]+cx[3])/2
+		if min(hb, graute+1, magro+1) <= 0 or hp < 0: raise ValueError('Fundacao: confira as alturas')
+		E = []
+		if tipo == FUND[2]:
+			if not 150 <= de <= 1500 or not 1 <= le/1000. <= 60: raise ValueError('Estaca: diametro de 150 a 1500 mm e comprimento de 1 a 60 m')
+			d = 3*de; P = {1: [(0, 0)], 2: [(-d/2, 0), (d/2, 0)], 4: [(-d/2, -d/2), (d/2, -d/2), (d/2, d/2), (-d/2, d/2)]}[ne]
+			m = de/2+150; bx = max(bx, max(p[0] for p in P)*2+2*m); by = max(by, max(p[1] for p in P)*2+2*m)
+		bx, by = max(bx, a[2]-a[0]), max(by, a[3]-a[1]); z = -graute; V = []
+		if hp: V.append(('Arranque', a[0], a[1], a[2], a[3], z-hp, z))
+		b = (xc-bx/2, yc-by/2, xc+bx/2, yc+by/2); V.append(('Bloco sobre estacas' if E or tipo == FUND[2] else 'Bloco ou sapata', b[0], b[1], b[2], b[3], z-hp-hb, z-hp))
+		if magro: V.append(('Concreto magro', b[0]-50, b[1]-50, b[2]+50, b[3]+50, z-hp-hb-magro, z-hp-hb))
+		if tipo == FUND[2]: E = [(xc+x, yc+y, z-hp-hb+50-le, z-hp-hb+50) for x, y in P]
+		return V, E
 	NIL=vs.Handle(0)
 	ok=lambda h: bool(h) and h!=NIL
 	K=float(vs.GetUnits()[3])/25.4
 	REC,RT='Perfil estrutural BR','Pilar metalico BR'
 	br=lambda v,c=2: (('%.*f'%(c,v)).rstrip('0').rstrip('.') if c else '%.0f'%v).replace('.',',') or '0'
-	CL={'Pilar':('Pilar-Perfis',(120,135,150)),'Banzo do pilar':('Pilar-Perfis',(120,135,150)),'Trelica do pilar':('Pilar-Trelica',(200,150,85)),'Placa de base':('Pilar-Placas',(150,160,170)),'Placa de topo':('Pilar-Placas',(150,160,170)),'Chumbador':('Pilar-Chumbadores',(90,90,90)),'Legenda':('Pilar-Legenda',(0,0,0))}
+	CL={'Pilar':('Pilar-Perfis',(120,135,150)),'Banzo do pilar':('Pilar-Perfis',(120,135,150)),'Trelica do pilar':('Pilar-Trelica',(200,150,85)),'Placa de base':('Pilar-Placas',(150,160,170)),'Placa de topo':('Pilar-Placas',(150,160,170)),'Chumbador':('Pilar-Chumbadores',(90,90,90)),'Concreto':('Fundacao-Concreto',(200,200,195)),'Concreto magro':('Fundacao-Concreto magro',(225,222,210)),'Estaca':('Fundacao-Estacas',(180,175,165)),'Legenda':('Pilar-Legenda',(0,0,0))}
 	ativa=vs.ActiveClass()
 	for c_,rgb in CL.values():
 		if not ok(vs.GetObject(c_)):
@@ -746,9 +781,11 @@ GERDAU|W 150x13,0|148x100x4,3x4,9|13,0
 		S1=escolha(pa.a07_outro,pa.a04_perfil,L_PILAR,bool(pa.a05_duplo.value) and TP!=TIPOS_P[2],(0,90,-90,180)[int(pa.a06_giro.value)] if TP!=TIPOS_P[2] else 0)
 		S2=escolha(pa.b06_toutro,pa.b05_tperfil,L_ALMA,False,0) if tre else None
 		HT=v_('a02_altura')*1000
-		R=pilar(TP,HT,S1,S2,v_('b01_largura'),v_('b02_largura2'),v_('b03_passo'),TRELICA_P[int(pa.b04_trelica.value)],v_('c01_base'),v_('c03_topo'),v_('c02_sobra'),v_('e01_k'),v_('e02_lf')*1000)
+		HF=v_('d05_hult')*1000 or HT
+		RF=[pilar(TP,HT+(HF-HT)*(i/float(FI-1) if FI>1 else 0),S1,S2,v_('b01_largura'),v_('b02_largura2'),v_('b03_passo'),TRELICA_P[int(pa.b04_trelica.value)],v_('c01_base'),v_('c03_topo'),v_('c02_sobra'),v_('e01_k'),v_('e02_lf')*1000) for i in range(FI)]; R=RF[0]
+		FV,FE=fundacao(FUND[int(pa.g01_fund.value)],R['caixa'],v_('c02_sobra'),v_('g02_bx'),v_('g03_by'),v_('g04_bh'),v_('g05_arr'),v_('g06_graute'),v_('g07_magro'),(1,2,4)[int(pa.g08_ne.value)],v_('g09_de'),v_('g10_le')*1000)
 	except ValueError as e:
-		texto('PILAR: '+str(e),4000); pa.obj.value=saida; return
+		texto('PILAR: '+str(e),4000); pa.obj.value=saida; pa.dados.value={'erro':'corrija o no Base e pilares'}; return
 	Z0=v_('a03_cota')*1000; NP=FI*PO
 	CP_=[('Fabricante',4),('Familia',4),('Perfil',4),('kg/m',3),('Altura mm',3),('Largura mm',3),('Alma mm',3),('Mesa mm',3),('Area cm2',3),('Aco',4),('Origem do peso',4),('Fonte',4),('Painel',4),('Funcao',4),('Comprimento mm',1),('Peso kg',3)]
 	def campos(rec,L):
@@ -783,6 +820,7 @@ GERDAU|W 150x13,0|148x100x4,3x4,9|13,0
 	NCH=(0,4,6,8)[int(pa.c04_nchumb.value)] if v_('c01_base') else 0; DCH=(16.,19.,22.,25.,32.,38.)[int(pa.c05_dchumb.value)]; LCH=v_('c06_lchumb'); CH=chumbadores(R['caixa'],v_('c02_sobra'),NCH) if NCH else []
 	kch=math.pi*DCH*DCH/4*(LCH+v_('c01_base')+60)*ACO
 	for i in range(FI):
+		R=RF[i]
 		for j in range(PO):
 			X0,Y0=i*v_('d02_vao')*1000,j*v_('d04_espac')*1000
 			for p in R['pecas']:
@@ -806,9 +844,34 @@ GERDAU|W 150x13,0|148x100x4,3x4,9|13,0
 			for q,g in R['secao']: h=poli([(x+X0,y+Y0) for x,y in q]); L2.append((h,'Pilar-Perfis' if g>0 else 'Pilar-Placas'))
 			for h,c in L2: vs.SetPlanarRef(h,0); vs.SetClass(h,c); porclasse(h)
 			vs.EndGroup(); h=vs.LNewObj(); vs.SetPlanarRef(h,0); vs.SetClass(h,'Pilar-Perfis'); saida.append(h)
-	PU=R['peso']+kch*NCH; av=[]; lm=R['lam']
+	# ---- concreto: registro proprio, para nao somar no aco
+	RC='Concreto BR'; R=RF[0]; vol=0.
+	campos(RC,[('Elemento',4),('Dimensoes',4),('Volume m3',3),('Forma m2',3),('Peso kg',3),('Painel',4),('Observacao',4)])
+	def concreto(h,nome,dim,V,forma):
+		vs.SetClass(h,CL.get(nome,CL['Concreto'])[0]); porclasse(h); vs.SetRecord(h,RC)
+		for c,t in(('Elemento',nome),('Dimensoes',dim),('Volume m3',br(V,3)),('Forma m2',br(forma,2)),('Peso kg',br(V*2500,0)),('Painel',etiq),('Observacao','Medidas informadas; depende de sondagem e projeto de fundacoes (NBR 6122 e NBR 6118)')): vs.SetRField(h,RC,c,t)
+		saida.append(h); return V
+	def bloco(nome,x0,y0,x1,y1,z0,z1):
+		V=(x1-x0)*(y1-y0)*(z1-z0)/1e9; return concreto(solido([[(x0,y0),(x1,y0),(x1,y1),(x0,y1)]],z0+Z0,z1+Z0),nome,'%s x %s x %s mm'%(br(x1-x0,0),br(y1-y0,0),br(z1-z0,0)),V,0. if nome=='Concreto magro' else 2*((x1-x0)+(y1-y0))*(z1-z0)/1e6)
+	XF=[i*v_('d02_vao')*1000 for i in range(FI)]; YP=[j*v_('d04_espac')*1000 for j in range(PO)]
+	for X0 in XF:
+		for Y0 in YP:
+			for nome,x0,y0,x1,y1,z0,z1 in FV: vol+=bloco(nome,x0+X0,y0+Y0,x1+X0,y1+Y0,z0,z1)
+			for x,y,z0,z1 in FE:
+				de=v_('g09_de'); h=solido([[(x+X0+de/2*math.cos(math.pi*k/12),y+Y0+de/2*math.sin(math.pi*k/12)) for k in range(24)]],z0+Z0,z1+Z0); vol+=concreto(h,'Estaca','D %s x %s m'%(br(de,0),br((z1-z0)/1000)),math.pi*de*de/4*(z1-z0)/1e9,0.)
+	if FV and v_('g11_vbh')>0:
+		q=FV[0]; zt=q[6]; zb=zt-v_('g11_vbh'); l=v_('g12_vbl')/2; xm,ym=(q[1]+q[3])/2,(q[2]+q[4])/2
+		for X0 in sorted(set([XF[0],XF[-1]])):
+			for a,b in zip(YP,YP[1:]): vol+=bloco('Viga baldrame',X0+xm-l,a+q[4],X0+xm+l,b+q[2],zb,zt)
+		for Y0 in sorted(set([YP[0],YP[-1]])):
+			for a,b in zip(XF,XF[1:]): vol+=bloco('Viga baldrame',a+q[3],Y0+ym-l,b+q[1],Y0+ym+l,zb,zt)
+	if FV:      # planta 2D do bloco
+		b=[q for q in FV if q[0][:5]=='Bloco'][0]; vs.BeginGroup(); L2=[poli([(b[1]+x,b[2]+y),(b[3]+x,b[2]+y),(b[3]+x,b[4]+y),(b[1]+x,b[4]+y)]) for x in XF for y in YP]
+		for h in L2: vs.SetPlanarRef(h,0); vs.SetClass(h,'Fundacao-Concreto'); porclasse(h); vs.SetFPat(h,0)
+		vs.EndGroup(); h=vs.LNewObj(); vs.SetPlanarRef(h,0); vs.SetClass(h,'Fundacao-Concreto'); saida.append(h)
+	PU=R['peso']+kch*NCH; av=[]; lm=max((r['lam'] for r in RF),key=max); PTOT=sum(r['peso']+kch*NCH for r in RF)*PO
 	if max(lm)>200: av.append('Esbeltez %.0f, acima de 200'%max(lm))
-	F_=[('Tipo',4,TP),('Altura m',3,HT/1000),('Perfil',4,S1['nome']),('kg/m do pilar',3,R['kgm']),('Perfil da trelica',4,S2['nome'] if tre else ''),('Quantidade',1,NP),('Peso por pilar kg',3,PU),('Peso total kg',3,PU*NP),('Area cm2',3,R['A']/100),('Raio de giracao no plano cm',3,R['rx']/10),('Raio de giracao fora do plano cm',3,R['ry']/10),('Esbeltez no plano',3,lm[0]),('Esbeltez fora do plano',3,lm[1]),('Esbeltez local do banzo',3,lm[2] if tre else 0.),('Placa de base',4,'CH %sx%sx%s'%(br(R['placas'][0][3]-R['placas'][0][1],0),br(R['placas'][0][4]-R['placas'][0][2],0),br(v_('c01_base'))) if v_('c01_base') else 'Sem'),('Chumbadores',4,'%d x %s mm, %s mm'%(NCH,br(DCH),br(LCH,0)) if NCH else 'Sem'),('Aviso',4,'; '.join(av) or 'Sem aviso de esbeltez'),('Observacao',4,'Placas e chumbadores nominais. K informado pelo usuario. No trelicado a esbeltez nao inclui a deformacao por cortante. Falta o dimensionamento (NBR 8800 ou NBR 14762) pelo responsavel tecnico')]
+	F_=[('Tipo',4,TP),('Altura m',3,HT/1000),('Perfil',4,S1['nome']),('kg/m do pilar',3,R['kgm']),('Perfil da trelica',4,S2['nome'] if tre else ''),('Quantidade',1,NP),('Peso por pilar kg',3,PU),('Peso total kg',3,PTOT),('Altura da ultima fila m',3,HF/1000),('Fundacao',4,FUND[int(pa.g01_fund.value)]),('Concreto m3',3,vol),('Area cm2',3,R['A']/100),('Raio de giracao no plano cm',3,R['rx']/10),('Raio de giracao fora do plano cm',3,R['ry']/10),('Esbeltez no plano',3,lm[0]),('Esbeltez fora do plano',3,lm[1]),('Esbeltez local do banzo',3,lm[2] if tre else 0.),('Placa de base',4,'CH %sx%sx%s'%(br(R['placas'][0][3]-R['placas'][0][1],0),br(R['placas'][0][4]-R['placas'][0][2],0),br(v_('c01_base'))) if v_('c01_base') else 'Sem'),('Chumbadores',4,'%d x %s mm, %s mm'%(NCH,br(DCH),br(LCH,0)) if NCH else 'Sem'),('Aviso',4,'; '.join(av) or 'Sem aviso de esbeltez'),('Observacao',4,'Placas e chumbadores nominais. K informado pelo usuario. No trelicado a esbeltez nao inclui a deformacao por cortante. Falta o dimensionamento (NBR 8800 ou NBR 14762) pelo responsavel tecnico')]
 	campos(RT,[(a,t) for a,t,_ in F_])
 	po=NIL; vs.Locus((0,0)); lt=vs.LNewObj(); q=vs.GetParent(lt)
 	for _ in range(8):
@@ -831,7 +894,9 @@ GERDAU|W 150x13,0|148x100x4,3x4,9|13,0
 		except Exception: pass      # sem o modulo IFC, o registro continua valendo
 	if pa.f01_legenda.value:
 		s='PILAR %s%s  h=%s m  %s kg'%(S1['nome'],' trelicado' if TP==TIPOS_P[1] else ' em caixa' if tre else '',br(HT/1000),br(PU,0))
-		if NP>1: s+='  x %d = %s kg'%(NP,br(PU*NP,0))
+		if NP>1: s+='  x %d = %s kg'%(NP,br(PTOT,0))
+		if vol: s+='\r%s m3 de concreto'%br(vol,1)
 		if av: s+='\r'+'; '.join(av)
-		h=texto(s,4000); vs.HMove(h,R['caixa'][0]*K,(R['caixa'][1]-v_('c02_sobra')-250)*K)
+		h=texto(s,4000); vs.HMove(h,R['caixa'][0]*K,(R['caixa'][1]-v_('c02_sobra')-800)*K)
 	pa.obj.value=saida
+	pa.dados.value={'vao':v_('d02_vao') if FI>1 else 0.,'filas':FI,'porticos':PO,'espac':v_('d04_espac'),'cota':v_('a03_cota'),'hpilar':HT/1000,'hult':HF/1000,'meio':max(-R['caixa'][0],R['caixa'][2])}

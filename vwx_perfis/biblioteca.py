@@ -207,3 +207,11 @@ def quantitativo(pos=None):
                      (('Fabricante', R % 'Fabricante'), ('Perfil', R % 'Perfil'), ('kg/m', R % 'kg/m'), ('Quantidade', '=COUNT'),
                       ('Comprimento total (m)', R % 'Comprimento mm' + '/1000'), ('Peso total (kg)', R % 'Peso kg')),
                      (1, 2), (5, 6), (95, 130, 50, 75, 95, 80), pos)
+
+
+def concreto(pos=None):
+    """volumes e formas da fundacao, criados pelo no Base, fundacao e pilares"""
+    R = "='Concreto BR'.'%s'"
+    return _planilha('Quantitativo de concreto', 'QUANTITATIVO DE CONCRETO', "(R IN ['Concreto BR'])",
+                     (('Elemento', R % 'Elemento'), ('Dimens\u00f5es', R % 'Dimensoes'), ('Quantidade', '=COUNT'), ('Volume (m\u00b3)', R % 'Volume m3'), ('F\u00f4rma (m\u00b2)', R % 'Forma m2')),
+                     (1, 2), (4, 5), (130, 170, 75, 85, 85), pos)

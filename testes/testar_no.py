@@ -15,11 +15,12 @@ class Node:
     def __getattr__(s, n): return lambda *a: None
 class Meta(type): pass
 M = types.SimpleNamespace(NodeDefinition=lambda c: c, OrderedClass=Meta, Node=Node, OIPControl=Ctl, PortOut=Ctl, PortIn=Ctl, WidgetType=types.SimpleNamespace(Popup=1, Real=2, Int=3, Bool=4, Text=5))
-def rodar(arq='tesoura_metalica.py', **k):
+def rodar(arq='tesoura_metalica.py', entra=None, **k):
     v = VS('vs'); v.log = []; G = {'vs': v, 'Marionette': M}
     exec(open(os.path.join(R, 'marionetes', arq), encoding='utf-8').read(), G)
     for a, b in k.items(): getattr(G['Params'], [n for n in dir(G['Params']) if n.startswith(a+'_')][0]).value = b
-    G['RunNode'](types.SimpleNamespace(Params=G['Params'])); return G['Params'].obj.value, [a[0] for n, a in v.log if n == 'CreateText']
+    if entra is not None: G['Params'].entra.value = entra
+    G['RunNode'](types.SimpleNamespace(Params=G['Params'])); rodar.dados = G['Params'].dados.value if hasattr(G['Params'], 'dados') else None; return G['Params'].obj.value, [a[0] for n, a in v.log if n == 'CreateText']
 o, t = rodar(); assert len(o) == 50 and ' kg' in t[0], (len(o), t); print(t)
 for k in (dict(a02=1, a05=0.), dict(a02=2, g03=.5, a13=3), dict(a11=3., a12=1.5), *[dict(d05=k, d07=k, d06='TQ 80x80x3', d08='2U 100x50x3', a11=3., a12=1.5, a01=f, a02=w) for k in range(4) for f in (0, 5) for w in (0, 3)], *[dict(b03=g, c03=g, d03=g, e03=g, b02=d, c02=d, b04='U 100x50x3', c04='U 76,2 x 6,1') for g in range(4) for d in (False, True)], dict(a02=4, a05=0., a06=2), *[dict(a01=f, a02=w, g03=.4) for f in range(7) for w in range(4)], dict(b04='TQ 50x50x3', e04='TC 48,3x3', h01=False), dict(b04='W 150x13,0', c04='gerdau w 150x13'), dict(b02=False, d04='L 25,4x3,17')): assert len(rodar(**k)[0]) > 10, k
 for k in (dict(b04='abc'), dict(a06=0), dict(b04='W 999x1'), dict(a14=0.), dict(a03=0.), dict(a01=1, a11=2.), dict(d05=3), dict(d07=3, d08='zzz')): o, t = rodar(**k); assert len(o) == 1 and t[0].startswith('TESOURA: '), t

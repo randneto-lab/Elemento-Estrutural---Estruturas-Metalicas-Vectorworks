@@ -39,6 +39,7 @@ class Params(metaclass = Marionette.OrderedClass):
 	g02_tlat = Marionette.OIPControl( 'Telha lateral', Marionette.WidgetType.Bool, False)
 	g03_kgm2 = Marionette.OIPControl( 'Telha: peso (kg/m2)', Marionette.WidgetType.Real, 5)
 	h01_legenda = Marionette.OIPControl( 'Mostrar legenda', Marionette.WidgetType.Bool, True)
+	entra = Marionette.PortIn([], 'Dados')
 	obj = Marionette.PortOut('hObjs')
 	this.SetLinksObjects()
 
@@ -76,16 +77,39 @@ def RunNode(self):
 	L_VIGA=#LISTA_VIGA#
 	L_TERCA=#LISTA_TERCA#
 	L_CONTRA=#LISTA_CONTRA#
-	pa=self.Params; v_=lambda p: float(getattr(pa,p).value); n_=lambda p: int(getattr(pa,p).value)
+	def recebe(porta):
+		"dados do no anterior; None se nada estiver ligado"
+		v=porta.value
+		while isinstance(v,(list,tuple)): v=v[0] if v else None
+		return dict(v) if isinstance(v,dict) else None
+	pa=self.Params; DE=recebe(pa.entra); OV={}; EX={}; NSP=1; er=''
+	if DE:
+		er=DE.get('erro') or ('' if DE.get('vao') else 'ligue a saida Dados da Tesoura')
+		if not er:      # medidas dos nos anteriores valem no lugar dos campos
+			NSP=max(1,DE['filas']-1); OV={'a02_vao':DE['vao'],'a04_modulos':max(1,DE['porticos']-1),'a05_espac':DE['espac'],'a06_hpilar':DE['hpilar'],'a07_cota':DE['cota']}; EX={'hult':DE['hult']*1000}
+			if DE['meio'] is not None: OV['a08_meio']=DE['meio']
+			if DE['porticos']<2: er='use 2 ou mais porticos no no Base e pilares'
+			elif DE.get('tesoura'):
+				if DE['formato'] in('Mansarda','Alpendre') or DE['lant']: er='tercas ainda nao acompanham mansarda, alpendre e lanternim'
+				OV.update({'a01_forma':1 if DE['formato']=='Meia agua' else 0,'a03_incl':DE['incl']*100,'b01_viga':0,'b02_h0':DE['h0'],'b03_topo':DE['topo']}); EX.update(cume=DE['cume'],X=DE['X'],eixo=DE['eixo'],incl_inf=DE['incl_inf'])
+			else: OV['b01_viga']=1
+			if not DE.get('tesoura') and int(pa.a01_forma.value)==1 and abs(DE['hult']-DE['hpilar'])>.001: OV['a03_incl']=(DE['hult']-DE['hpilar'])/DE['vao']*100
+	v_=lambda p: float(OV.get(p,getattr(pa,p).value)); n_=lambda p: int(OV.get(p,getattr(pa,p).value))
 	def escolha(op,lista,outro=None):
 		tx=str(outro.value or '').strip() if outro else ''
 		if not tx: i=int(op.value); tx=lista[i if 0<=i<len(lista) else 0]
 		return do_catalogo(CAT,tx) or secao(tx)
 	try:
+		if er: raise ValueError(er)
 		VG=n_('b01_viga')==1; VI=escolha(pa.b04_vperfil,L_VIGA,pa.b05_voutro) if VG else None; mis=v_('b06_misula') if VG else 0.
 		if VG and 'tw' not in VI: raise ValueError('Viga de portico: use perfil W ou HP da lista')
 		if v_('a08_meio')<0 or v_('b03_topo')<0 or n_('d02_mcada')<1 or n_('e02_xpain')<1 or not 0<=n_('c06_corr')<=5 or not 300<=v_('c05_dmax')<=5000 or not 300<=v_('f03_ldist')<=6000: raise ValueError('Confira distancias de tercas e longarinas, correntes (0 a 5) e quantidades')
-		R=galpao(v_('a02_vao')*1000,v_('a03_incl')/100,n_('a04_modulos'),v_('a05_espac')*1000,v_('a06_hpilar')*1000,v_('b02_h0'),v_('a08_meio'),n_('a01_forma')==1,VI,mis,escolha(pa.c02_tperfil,L_TERCA,pa.c03_toutro) if pa.c01_tem.value else None,max(0,n_('c04_paineis')),v_('c05_dmax'),v_('b03_topo'),n_('c06_corr'),escolha(pa.c07_cperfil,L_CONTRA),escolha(pa.d03_mperfil,L_CONTRA) if pa.d01_mao.value else None,n_('d02_mcada'),escolha(pa.e03_xcperfil,L_CONTRA) if n_('e01_xcob') else None,VAOS_X[n_('e01_xcob')],n_('e02_xpain'),escolha(pa.e05_xvperfil,L_CONTRA) if n_('e04_xver') else None,VAOS_X[n_('e04_xver')],escolha(pa.f02_lperfil,L_TERCA) if pa.f01_longa.value else None,v_('f03_ldist'),bool(pa.g01_telha.value),bool(pa.g02_tlat.value),v_('g03_kgm2'),v_('a07_cota')*1000)
+		R=dict(pecas=[],grupos={},peso=0.,area=0.)
+		for sp in range(NSP):      # filas de pilares a mais: naves lado a lado
+			r_=galpao(v_('a02_vao')*1000,v_('a03_incl')/100,n_('a04_modulos'),v_('a05_espac')*1000,v_('a06_hpilar')*1000,v_('b02_h0'),v_('a08_meio'),n_('a01_forma')==1,VI,mis,escolha(pa.c02_tperfil,L_TERCA,pa.c03_toutro) if pa.c01_tem.value else None,max(0,n_('c04_paineis')),v_('c05_dmax'),v_('b03_topo'),n_('c06_corr'),escolha(pa.c07_cperfil,L_CONTRA),escolha(pa.d03_mperfil,L_CONTRA) if pa.d01_mao.value else None,n_('d02_mcada'),escolha(pa.e03_xcperfil,L_CONTRA) if n_('e01_xcob') else None,VAOS_X[n_('e01_xcob')],n_('e02_xpain'),escolha(pa.e05_xvperfil,L_CONTRA) if n_('e04_xver') else None,VAOS_X[n_('e04_xver')],escolha(pa.f02_lperfil,L_TERCA) if pa.f01_longa.value else None,v_('f03_ldist'),bool(pa.g01_telha.value),bool(pa.g02_tlat.value),v_('g03_kgm2'),v_('a07_cota')*1000,lados=(sp==0,sp==NSP-1),**EX)
+			for p in r_['pecas']: p['a']=(p['a'][0]+sp*v_('a02_vao')*1000,p['a'][1],p['a'][2]); R['pecas'].append(p)
+			for a,g in r_['grupos'].items(): t=R['grupos'].setdefault(a,[0,0.,0.]); R['grupos'][a]=[x+y for x,y in zip(t,g)]
+			R['peso']+=r_['peso']; R['area']+=r_['area']; R['comprimento']=r_['comprimento']
 	except ValueError as e:
 		texto('GALPAO: '+str(e),8000); pa.obj.value=saida; return
 	CP_=[('Fabricante',4),('Familia',4),('Perfil',4),('kg/m',3),('Altura mm',3),('Largura mm',3),('Alma mm',3),('Mesa mm',3),('Area cm2',3),('Aco',4),('Origem do peso',4),('Fonte',4),('Painel',4),('Funcao',4),('Comprimento mm',1),('Peso kg',3)]
@@ -151,6 +175,6 @@ def RunNode(self):
 			for a,t,v in F_: vs.IFC_SetPsetProp(po,PS,pn(a),str(v))
 		except Exception: pass      # sem o modulo IFC, o registro continua valendo
 	if pa.h01_legenda.value:
-		s='GALPAO %s x %s m  i=%s%%\r%s: %s kg  (%s kg/m2)'%(br(v_('a02_vao')),br(R['comprimento']/1000),br(v_('a03_incl')),'Porticos e secundarios' if VG else 'Secundarios, sem tesouras e pilares',br(R['peso'],0),br(R['peso']/R['area'],1))
-		h=texto(s,v_('a02_vao')*700); vs.HMove(h,v_('a02_vao')*100*K,-1200*K)
+		s=('GALPAO %d naves de '%NSP if NSP>1 else 'GALPAO ')+'%s x %s m  i=%s%%\r%s: %s kg  (%s kg/m2)'%(br(v_('a02_vao')),br(R['comprimento']/1000),br(v_('a03_incl')),'Porticos e secundarios' if VG else 'Secundarios, sem tesouras e pilares',br(R['peso'],0),br(R['peso']/R['area'],1))
+		h=texto(s,v_('a02_vao')*700); vs.HMove(h,v_('a02_vao')*100*K,-(1200 if not OV else 2900)*K)
 	pa.obj.value=saida

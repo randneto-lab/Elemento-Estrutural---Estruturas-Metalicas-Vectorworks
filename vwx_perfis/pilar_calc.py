@@ -72,3 +72,24 @@ def chumbadores(cx, sobra, n):
     x0, x1, y0, y1 = cx[0]-sobra/2, cx[2]+sobra/2, cx[1]-sobra/2, cx[3]+sobra/2; m = n//2
     if x1-x0 >= y1-y0: return [(x0+(x1-x0)*k/(m-1), y) for k in range(m) for y in (y0, y1)]
     return [(x, y0+(y1-y0)*k/(m-1)) for k in range(m) for x in (x0, x1)]
+
+
+FUND = ('Sem', 'Bloco ou sapata', 'Bloco sobre estacas')
+
+
+def fundacao(tipo, cx, sobra, bx, by, hb, hp, graute, magro, ne, de, le):
+    """volumes de concreto de um pilar, com z = 0 na face de baixo da placa: [(nome, x0, y0, x1, y1, z0, z1)] e estacas [(x, y, z0, z1)]"""
+    if tipo == FUND[0]: return [], []
+    f = 50.; a = (cx[0]-sobra-f, cx[1]-sobra-f, cx[2]+sobra+f, cx[3]+sobra+f); xc, yc = (cx[0]+cx[2])/2, (cx[1]+cx[3])/2
+    if min(hb, graute+1, magro+1) <= 0 or hp < 0: raise ValueError('Fundacao: confira as alturas')
+    E = []
+    if tipo == FUND[2]:
+        if not 150 <= de <= 1500 or not 1 <= le/1000. <= 60: raise ValueError('Estaca: diametro de 150 a 1500 mm e comprimento de 1 a 60 m')
+        d = 3*de; P = {1: [(0, 0)], 2: [(-d/2, 0), (d/2, 0)], 4: [(-d/2, -d/2), (d/2, -d/2), (d/2, d/2), (-d/2, d/2)]}[ne]
+        m = de/2+150; bx = max(bx, max(p[0] for p in P)*2+2*m); by = max(by, max(p[1] for p in P)*2+2*m)
+    bx, by = max(bx, a[2]-a[0]), max(by, a[3]-a[1]); z = -graute; V = []
+    if hp: V.append(('Arranque', a[0], a[1], a[2], a[3], z-hp, z))
+    b = (xc-bx/2, yc-by/2, xc+bx/2, yc+by/2); V.append(('Bloco sobre estacas' if E or tipo == FUND[2] else 'Bloco ou sapata', b[0], b[1], b[2], b[3], z-hp-hb, z-hp))
+    if magro: V.append(('Concreto magro', b[0]-50, b[1]-50, b[2]+50, b[3]+50, z-hp-hb-magro, z-hp-hb))
+    if tipo == FUND[2]: E = [(xc+x, yc+y, z-hp-hb+50-le, z-hp-hb+50) for x, y in P]
+    return V, E
