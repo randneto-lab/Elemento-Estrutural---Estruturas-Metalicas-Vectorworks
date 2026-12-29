@@ -20,16 +20,20 @@ class Params(metaclass = Marionette.OrderedClass):
 	a15 = Marionette.OIPControl( 'Altura do banzo inferior (m)', Marionette.WidgetType.Real, 0)
 	b01 = Marionette.OIPControl( 'Perfil banzo superior', Marionette.WidgetType.Popup, #PADRAO_BANZO#, #LISTA_BANZO#)
 	b02 = Marionette.OIPControl( 'Duplo banzo superior', Marionette.WidgetType.Bool, True)
-	b03 = Marionette.OIPControl( 'Outro perfil banzo superior', Marionette.WidgetType.Text, '')
+	b03 = Marionette.OIPControl( 'Giro banzo superior (graus)', Marionette.WidgetType.Popup, 0, ['0', '90', '-90', '180'])
+	b04 = Marionette.OIPControl( 'Outro perfil banzo superior', Marionette.WidgetType.Text, '')
 	c01 = Marionette.OIPControl( 'Perfil banzo inferior', Marionette.WidgetType.Popup, #PADRAO_BANZO#, #LISTA_BANZO#)
 	c02 = Marionette.OIPControl( 'Duplo banzo inferior', Marionette.WidgetType.Bool, True)
-	c03 = Marionette.OIPControl( 'Outro perfil banzo inferior', Marionette.WidgetType.Text, '')
+	c03 = Marionette.OIPControl( 'Giro banzo inferior (graus)', Marionette.WidgetType.Popup, 0, ['0', '90', '-90', '180'])
+	c04 = Marionette.OIPControl( 'Outro perfil banzo inferior', Marionette.WidgetType.Text, '')
 	d01 = Marionette.OIPControl( 'Perfil montantes', Marionette.WidgetType.Popup, #PADRAO_ALMA#, #LISTA_ALMA#)
 	d02 = Marionette.OIPControl( 'Duplo montantes', Marionette.WidgetType.Bool, True)
-	d03 = Marionette.OIPControl( 'Outro perfil montantes', Marionette.WidgetType.Text, '')
+	d03 = Marionette.OIPControl( 'Giro montantes (graus)', Marionette.WidgetType.Popup, 0, ['0', '90', '-90', '180'])
+	d04 = Marionette.OIPControl( 'Outro perfil montantes', Marionette.WidgetType.Text, '')
 	e01 = Marionette.OIPControl( 'Perfil diagonais', Marionette.WidgetType.Popup, #PADRAO_ALMA#, #LISTA_ALMA#)
 	e02 = Marionette.OIPControl( 'Duplo diagonais', Marionette.WidgetType.Bool, True)
-	e03 = Marionette.OIPControl( 'Outro perfil diagonais', Marionette.WidgetType.Text, '')
+	e03 = Marionette.OIPControl( 'Giro diagonais (graus)', Marionette.WidgetType.Popup, 0, ['0', '90', '-90', '180'])
+	e04 = Marionette.OIPControl( 'Outro perfil diagonais', Marionette.WidgetType.Text, '')
 	f01 = Marionette.OIPControl( 'Chapa de ligacao, perfil duplo (mm)', Marionette.WidgetType.Real, 8)
 	g01 = Marionette.OIPControl( 'Carga permanente, sem a tesoura (kN/m2)', Marionette.WidgetType.Real, 0.2)
 	g02 = Marionette.OIPControl( 'Sobrecarga (kN/m2)', Marionette.WidgetType.Real, 0.25)
@@ -73,13 +77,13 @@ def RunNode(self):
 	pa=self.Params; v_=lambda p: float(getattr(pa,p).value)
 	def escolha(g,lista):
 		"perfil da lista ou, se preenchido, o do campo Outro perfil"
-		tx=str(getattr(pa,g+'03').value or '').strip(); dup=bool(getattr(pa,g+'02').value)
+		tx=str(getattr(pa,g+'04').value or '').strip(); dup=bool(getattr(pa,g+'02').value); gi=(0,90,-90,180)[int(getattr(pa,g+'03').value)]
 		if not tx:
 			i=int(getattr(pa,g+'01').value); tx=lista[i if 0<=i<len(lista) else 0]
-		s=do_catalogo(CAT,tx,dup,v_('f01'))
+		s=do_catalogo(CAT,tx,dup,v_('f01'),gi)
 		if s: return s
 		if dup and tx[0]!='2' and tx[:1].upper() in('L','U'): tx='2'+tx
-		return secao(tx,v_('f01'))
+		return secao(tx,v_('f01'),None,gi)
 	try:
 		VAO,ESP,Q=v_('a03')*1000,v_('a14')*1000,int(pa.a13.value)
 		if not 1<=Q<=100: raise ValueError('Quantidade de tesouras: use de 1 a 100')
@@ -117,8 +121,9 @@ def RunNode(self):
 			s=R['S'][fn]; dx,dz=(b[0]-a[0])/L,(b[1]-a[1])/L; ext=[p for p,g_ in s['polis'] if g_>0]; furo=[p for p,g_ in s['polis'] if g_<0]
 			for i,p in enumerate(ext):      # perfil duplo: dois solidos, cada um com o seu peso
 				h=solido([p]+furo,L); local(h,(a[0],k*ESP,a[1]+Z0),dx,dz); vs.SetClass(h,CL[fn][0]); porclasse(h); vs.SetRecord(h,REC)
-				m=len(ext)
-				for c,t in(('Fabricante',s['fab']),('Familia','Tesoura'),('Perfil',s['nome'][1:] if m==2 else s['nome']),('kg/m',br(s['kgm']/m)),('Altura mm',br(s['ymax']-s['ymin'],1)),('Largura mm',br((s['xmax']-s['xmin']-(v_('f01') if m==2 else 0))/m,1)),('Area cm2',br(s['A']/100/m,3)),('Aco','A definir no projeto'),('Origem do peso',s['origem']),('Fonte',{'GERDAU':'Catalogo Perfis Estruturais Gerdau','ARCELORMITTAL':'Catalogos Barras e Perfis e Perfil UDC ArcelorMittal'}.get(s['fab'],'Medidas informadas')),('Painel',etiq),('Funcao',fn),('Comprimento mm','%d'%round(L)),('Peso kg',br(s['kgm']/m*L/1000,3))): vs.SetRField(h,REC,c,t)
+				m=len(ext); md=[s['ymax']-s['ymin'],(s['xmax']-s['xmin']-(v_('f01') if m==2 else 0))/m]
+				if s['giro'] in(90,-90): md.reverse()
+				for c,t in(('Fabricante',s['fab']),('Familia','Tesoura'),('Perfil',s['nome'][1:] if m==2 else s['nome']),('kg/m',br(s['kgm']/m)),('Altura mm',br(md[0],1)),('Largura mm',br(md[1],1)),('Area cm2',br(s['A']/100/m,3)),('Aco','A definir no projeto'),('Origem do peso',s['origem']),('Fonte',{'GERDAU':'Catalogo Perfis Estruturais Gerdau','ARCELORMITTAL':'Catalogos Barras e Perfis e Perfil UDC ArcelorMittal'}.get(s['fab'],'Medidas informadas')),('Painel',etiq),('Funcao',fn),('Comprimento mm','%d'%round(L)),('Peso kg',br(s['kgm']/m*L/1000,3))): vs.SetRField(h,REC,c,t)
 				saida.append(h)
 	# ---- planta: em Top/Plan o objeto mostra so o que e 2D; faixa do banzo superior e posicao dos nos
 	bs=R['S']['Banzo superior']; m0,m1=bs['xmin'],bs['xmax']

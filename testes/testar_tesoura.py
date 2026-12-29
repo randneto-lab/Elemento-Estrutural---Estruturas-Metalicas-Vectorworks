@@ -53,3 +53,15 @@ for f in T.FORMATOS:
                     assert len(set((round(x, 3), round(z, 3)) for x, z in g['nos'])) == len(g['nos'])
 print('formatos ok', n_ok)
 for k, v in ruins.items(): print(k, sorted(v))
+# giro: area e inercias; U a 90 aberto para cima; dupla a 180 com as abas frente a frente
+u = T.secao('U 100x50x3')
+for g in (90, -90, 180):
+    v = T.secao('U 100x50x3', 8, None, g); assert q(v['A'], u['A']) and q(v['rmin'], u['rmin'])
+    assert q(v['Ix'], u['Iy'] if g != 180 else u['Ix'])
+    d = T.secao('2U 100x50x3', 8, None, g); assert q(d['A'], 2*u['A']) and abs(d['cx']) < 1e-6 and q(min(x for p, s in d['polis'][:1] for x, y in p), 4)
+v = T.secao('U 100x50x3', 8, None, 90); assert v['ymax'] > -v['ymin'] and v['livre'] == 94      # alma embaixo
+assert T.secao('2U 100x50x3', 8, None, 180)['Iy'] > T.secao('2U 100x50x3')['Iy']
+x = T.do_catalogo(T.catalogo('GERDAU|W 150x13,0|148x100x4,3x4,9|13,0'), 'W 150x13', False, 8, 90); assert abs(x['ymax']-50) < 1e-6
+m = T.secao('TQ 50x50x3'); D = T.secao('U 100x50x3', 8, None, 90); a1 = T.tesoura(12000, .15, 800, 5, 'Pratt', (D, D, m, m), 6000, .2, .25, 0); a2 = T.tesoura(12000, .15, 800, 5, 'Pratt', (u, u, m, m), 6000, .2, .25, 0)
+assert a1['pecas'][5][-1] > a2['pecas'][5][-1]      # montante entra no U
+print('giro ok')

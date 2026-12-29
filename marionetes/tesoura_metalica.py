@@ -20,16 +20,20 @@ class Params(metaclass = Marionette.OrderedClass):
 	a15 = Marionette.OIPControl( 'Altura do banzo inferior (m)', Marionette.WidgetType.Real, 0)
 	b01 = Marionette.OIPControl( 'Perfil banzo superior', Marionette.WidgetType.Popup, 4, ['L 45x4 - 2,74 kg/m (Arcelor)', 'L 45x5 - 3,38 kg/m (Arcelor)', 'L 45x6 - 4,07 kg/m (Arcelor)', 'L 50x4 - 3,06 kg/m (Arcelor)', 'L 50x5 - 3,77 kg/m (Arcelor)', 'L 50x6 - 4,47 kg/m (Arcelor)', 'L 60x4 - 3,7 kg/m (Arcelor)', 'L 60x5 - 4,57 kg/m (Arcelor)', 'L 60x6 - 5,42 kg/m (Arcelor)', 'L 65x4 - 4,03 kg/m (Arcelor)', 'L 65x5 - 4,98 kg/m (Arcelor)', 'L 65x6 - 5,91 kg/m (Arcelor)', 'L 75x5 - 5,71 kg/m (Arcelor)', 'L 75x6 - 6,87 kg/m (Arcelor)', 'L 75x7 - 7,92 kg/m (Arcelor)', 'L 75x8 - 8,95 kg/m (Arcelor)', 'L 75x9 - 10,03 kg/m (Arcelor)', 'L 75x10 - 11 kg/m (Arcelor)', 'L 90x6 - 8,3 kg/m (Arcelor)', 'L 90x7 - 9,6 kg/m (Arcelor)', 'L 90x8 - 10,9 kg/m (Arcelor)', 'L 90x9 - 12,2 kg/m (Arcelor)', 'L 90x10 - 13,4 kg/m (Arcelor)', 'L 100x6 - 9,3 kg/m (Arcelor)', 'L 100x7 - 10,7 kg/m (Arcelor)', 'L 100x8 - 12,2 kg/m (Arcelor)', 'L 100x9 - 13,49 kg/m (Arcelor)', 'L 100x10 - 15 kg/m (Arcelor)', 'L 50,8x4,76 - 3,63 kg/m (Arcelor)', 'L 50,8x6,35 - 4,75 kg/m (Arcelor)', 'L 50,8x7,94 - 5,83 kg/m (Arcelor)', 'L 50,8x9,53 - 6,99 kg/m (Arcelor)', 'L 63,5x4,76 - 4,57 kg/m (Arcelor)', 'L 63,5x6,35 - 6,1 kg/m (Arcelor)', 'L 63,5x7,94 - 7,45 kg/m (Arcelor)', 'L 63,5x9,53 - 8,78 kg/m (Arcelor)', 'L 76,2x4,76 - 5,52 kg/m (Arcelor)', 'L 76,2x6,35 - 7,29 kg/m (Arcelor)', 'L 76,2x7,94 - 9,07 kg/m (Arcelor)', 'L 76,2x9,53 - 10,71 kg/m (Arcelor)', 'L 88,9x6,35 - 8,62 kg/m (Arcelor)', 'L 88,9x7,94 - 10,71 kg/m (Arcelor)', 'L 88,9x9,53 - 12,65 kg/m (Arcelor)', 'L 101,6x6,35 - 9,82 kg/m (Arcelor)', 'L 101,6x7,94 - 12,23 kg/m (Arcelor)', 'L 101,6x9,53 - 14,58 kg/m (Arcelor)', 'U 76,2 x 6,1 - 6,1 kg/m (Arcelor)', 'U 76,2 x 7,44 - 7,44 kg/m (Arcelor)', 'U 101,6 x 8,04 - 8,04 kg/m (Arcelor)', 'U 101,6 x 9,3 - 9,3 kg/m (Arcelor)', 'U 152,4 x 12,2 - 12,2 kg/m (Arcelor)', 'U 152,4 x 15,62 - 15,62 kg/m (Arcelor)', 'U 100x40x2 - 2,7 kg/m (Arcelor)', 'U 100x40x2,65 - 3,52 kg/m (Arcelor)', 'U 100x40x3 - 3,95 kg/m (Arcelor)', 'U 100x50x2 - 3,02 kg/m (Arcelor)', 'U 100x50x2,65 - 3,93 kg/m (Arcelor)', 'U 100x50x3 - 4,43 kg/m (Arcelor)', 'U 127x50x2 - 3,43 kg/m (Arcelor)', 'U 127x50x2,65 - 4,5 kg/m (Arcelor)', 'U 127x50x3 - 5,07 kg/m (Arcelor)', 'U 150x50x2 - 3,8 kg/m (Arcelor)', 'U 150x50x2,65 - 4,97 kg/m (Arcelor)', 'U 150x50x3 - 5,6 kg/m (Arcelor)', 'U 150x60x2 - 4,12 kg/m (Arcelor)', 'U 150x60x2,65 - 5,38 kg/m (Arcelor)', 'U 150x60x3 - 6,08 kg/m (Arcelor)', 'Ue 100x50x17x2 - 3,42 kg/m (Arcelor)', 'Ue 100x50x17x2,65 - 4,45 kg/m (Arcelor)', 'Ue 100x50x17x3 - 5,03 kg/m (Arcelor)', 'Ue 127x50x17x2 - 3,85 kg/m (Arcelor)', 'Ue 127x50x17x2,65 - 5 kg/m (Arcelor)', 'Ue 127x50x17x3 - 5,65 kg/m (Arcelor)', 'Ue 150x50x17x2 - 4,2 kg/m (Arcelor)', 'Ue 150x50x17x2,65 - 5,5 kg/m (Arcelor)', 'Ue 150x50x17x3 - 6,22 kg/m (Arcelor)', 'Ue 150x60x20x2 - 4,62 kg/m (Arcelor)', 'Ue 150x60x20x2,65 - 6,02 kg/m (Arcelor)', 'Ue 150x60x20x3 - 6,78 kg/m (Arcelor)', 'W 150x13,0 - 13,0 kg/m (Gerdau)', 'W 200x15,0 - 15,0 kg/m (Gerdau)', 'W 250x17,9 - 17,9 kg/m (Gerdau)', 'W 150x18,0 - 18,0 kg/m (Gerdau)', 'W 200x19,3 - 19,3 kg/m (Gerdau)', 'W 310x21,0 - 21,0 kg/m (Gerdau)', 'W 250x22,3 - 22,3 kg/m (Gerdau)', 'W 200x22,5 - 22,5 kg/m (Gerdau)', 'W 150x22,5 (H) - 22,5 kg/m (Gerdau)', 'W 310x23,8 - 23,8 kg/m (Gerdau)', 'W 150x24,0 - 24,0 kg/m (Gerdau)', 'W 250x25,3 - 25,3 kg/m (Gerdau)', 'W 200x26,6 - 26,6 kg/m (Gerdau)', 'W 310x28,3 - 28,3 kg/m (Gerdau)', 'W 250x28,4 - 28,4 kg/m (Gerdau)', 'W 150x29,8 (H) - 29,8 kg/m (Gerdau)', 'W 200x31,3 - 31,3 kg/m (Gerdau)', 'W 310x32,7 - 32,7 kg/m (Gerdau)', 'W 250x32,7 - 32,7 kg/m (Gerdau)', 'W 360x32,9 - 32,9 kg/m (Gerdau)'])
 	b02 = Marionette.OIPControl( 'Duplo banzo superior', Marionette.WidgetType.Bool, True)
-	b03 = Marionette.OIPControl( 'Outro perfil banzo superior', Marionette.WidgetType.Text, '')
+	b03 = Marionette.OIPControl( 'Giro banzo superior (graus)', Marionette.WidgetType.Popup, 0, ['0', '90', '-90', '180'])
+	b04 = Marionette.OIPControl( 'Outro perfil banzo superior', Marionette.WidgetType.Text, '')
 	c01 = Marionette.OIPControl( 'Perfil banzo inferior', Marionette.WidgetType.Popup, 4, ['L 45x4 - 2,74 kg/m (Arcelor)', 'L 45x5 - 3,38 kg/m (Arcelor)', 'L 45x6 - 4,07 kg/m (Arcelor)', 'L 50x4 - 3,06 kg/m (Arcelor)', 'L 50x5 - 3,77 kg/m (Arcelor)', 'L 50x6 - 4,47 kg/m (Arcelor)', 'L 60x4 - 3,7 kg/m (Arcelor)', 'L 60x5 - 4,57 kg/m (Arcelor)', 'L 60x6 - 5,42 kg/m (Arcelor)', 'L 65x4 - 4,03 kg/m (Arcelor)', 'L 65x5 - 4,98 kg/m (Arcelor)', 'L 65x6 - 5,91 kg/m (Arcelor)', 'L 75x5 - 5,71 kg/m (Arcelor)', 'L 75x6 - 6,87 kg/m (Arcelor)', 'L 75x7 - 7,92 kg/m (Arcelor)', 'L 75x8 - 8,95 kg/m (Arcelor)', 'L 75x9 - 10,03 kg/m (Arcelor)', 'L 75x10 - 11 kg/m (Arcelor)', 'L 90x6 - 8,3 kg/m (Arcelor)', 'L 90x7 - 9,6 kg/m (Arcelor)', 'L 90x8 - 10,9 kg/m (Arcelor)', 'L 90x9 - 12,2 kg/m (Arcelor)', 'L 90x10 - 13,4 kg/m (Arcelor)', 'L 100x6 - 9,3 kg/m (Arcelor)', 'L 100x7 - 10,7 kg/m (Arcelor)', 'L 100x8 - 12,2 kg/m (Arcelor)', 'L 100x9 - 13,49 kg/m (Arcelor)', 'L 100x10 - 15 kg/m (Arcelor)', 'L 50,8x4,76 - 3,63 kg/m (Arcelor)', 'L 50,8x6,35 - 4,75 kg/m (Arcelor)', 'L 50,8x7,94 - 5,83 kg/m (Arcelor)', 'L 50,8x9,53 - 6,99 kg/m (Arcelor)', 'L 63,5x4,76 - 4,57 kg/m (Arcelor)', 'L 63,5x6,35 - 6,1 kg/m (Arcelor)', 'L 63,5x7,94 - 7,45 kg/m (Arcelor)', 'L 63,5x9,53 - 8,78 kg/m (Arcelor)', 'L 76,2x4,76 - 5,52 kg/m (Arcelor)', 'L 76,2x6,35 - 7,29 kg/m (Arcelor)', 'L 76,2x7,94 - 9,07 kg/m (Arcelor)', 'L 76,2x9,53 - 10,71 kg/m (Arcelor)', 'L 88,9x6,35 - 8,62 kg/m (Arcelor)', 'L 88,9x7,94 - 10,71 kg/m (Arcelor)', 'L 88,9x9,53 - 12,65 kg/m (Arcelor)', 'L 101,6x6,35 - 9,82 kg/m (Arcelor)', 'L 101,6x7,94 - 12,23 kg/m (Arcelor)', 'L 101,6x9,53 - 14,58 kg/m (Arcelor)', 'U 76,2 x 6,1 - 6,1 kg/m (Arcelor)', 'U 76,2 x 7,44 - 7,44 kg/m (Arcelor)', 'U 101,6 x 8,04 - 8,04 kg/m (Arcelor)', 'U 101,6 x 9,3 - 9,3 kg/m (Arcelor)', 'U 152,4 x 12,2 - 12,2 kg/m (Arcelor)', 'U 152,4 x 15,62 - 15,62 kg/m (Arcelor)', 'U 100x40x2 - 2,7 kg/m (Arcelor)', 'U 100x40x2,65 - 3,52 kg/m (Arcelor)', 'U 100x40x3 - 3,95 kg/m (Arcelor)', 'U 100x50x2 - 3,02 kg/m (Arcelor)', 'U 100x50x2,65 - 3,93 kg/m (Arcelor)', 'U 100x50x3 - 4,43 kg/m (Arcelor)', 'U 127x50x2 - 3,43 kg/m (Arcelor)', 'U 127x50x2,65 - 4,5 kg/m (Arcelor)', 'U 127x50x3 - 5,07 kg/m (Arcelor)', 'U 150x50x2 - 3,8 kg/m (Arcelor)', 'U 150x50x2,65 - 4,97 kg/m (Arcelor)', 'U 150x50x3 - 5,6 kg/m (Arcelor)', 'U 150x60x2 - 4,12 kg/m (Arcelor)', 'U 150x60x2,65 - 5,38 kg/m (Arcelor)', 'U 150x60x3 - 6,08 kg/m (Arcelor)', 'Ue 100x50x17x2 - 3,42 kg/m (Arcelor)', 'Ue 100x50x17x2,65 - 4,45 kg/m (Arcelor)', 'Ue 100x50x17x3 - 5,03 kg/m (Arcelor)', 'Ue 127x50x17x2 - 3,85 kg/m (Arcelor)', 'Ue 127x50x17x2,65 - 5 kg/m (Arcelor)', 'Ue 127x50x17x3 - 5,65 kg/m (Arcelor)', 'Ue 150x50x17x2 - 4,2 kg/m (Arcelor)', 'Ue 150x50x17x2,65 - 5,5 kg/m (Arcelor)', 'Ue 150x50x17x3 - 6,22 kg/m (Arcelor)', 'Ue 150x60x20x2 - 4,62 kg/m (Arcelor)', 'Ue 150x60x20x2,65 - 6,02 kg/m (Arcelor)', 'Ue 150x60x20x3 - 6,78 kg/m (Arcelor)', 'W 150x13,0 - 13,0 kg/m (Gerdau)', 'W 200x15,0 - 15,0 kg/m (Gerdau)', 'W 250x17,9 - 17,9 kg/m (Gerdau)', 'W 150x18,0 - 18,0 kg/m (Gerdau)', 'W 200x19,3 - 19,3 kg/m (Gerdau)', 'W 310x21,0 - 21,0 kg/m (Gerdau)', 'W 250x22,3 - 22,3 kg/m (Gerdau)', 'W 200x22,5 - 22,5 kg/m (Gerdau)', 'W 150x22,5 (H) - 22,5 kg/m (Gerdau)', 'W 310x23,8 - 23,8 kg/m (Gerdau)', 'W 150x24,0 - 24,0 kg/m (Gerdau)', 'W 250x25,3 - 25,3 kg/m (Gerdau)', 'W 200x26,6 - 26,6 kg/m (Gerdau)', 'W 310x28,3 - 28,3 kg/m (Gerdau)', 'W 250x28,4 - 28,4 kg/m (Gerdau)', 'W 150x29,8 (H) - 29,8 kg/m (Gerdau)', 'W 200x31,3 - 31,3 kg/m (Gerdau)', 'W 310x32,7 - 32,7 kg/m (Gerdau)', 'W 250x32,7 - 32,7 kg/m (Gerdau)', 'W 360x32,9 - 32,9 kg/m (Gerdau)'])
 	c02 = Marionette.OIPControl( 'Duplo banzo inferior', Marionette.WidgetType.Bool, True)
-	c03 = Marionette.OIPControl( 'Outro perfil banzo inferior', Marionette.WidgetType.Text, '')
+	c03 = Marionette.OIPControl( 'Giro banzo inferior (graus)', Marionette.WidgetType.Popup, 0, ['0', '90', '-90', '180'])
+	c04 = Marionette.OIPControl( 'Outro perfil banzo inferior', Marionette.WidgetType.Text, '')
 	d01 = Marionette.OIPControl( 'Perfil montantes', Marionette.WidgetType.Popup, 1, ['L 40x3 - 1,84 kg/m (Arcelor)', 'L 40x4 - 2,42 kg/m (Arcelor)', 'L 40x5 - 2,97 kg/m (Arcelor)', 'L 45x3 - 2,09 kg/m (Arcelor)', 'L 45x4 - 2,74 kg/m (Arcelor)', 'L 45x5 - 3,38 kg/m (Arcelor)', 'L 45x6 - 4,07 kg/m (Arcelor)', 'L 50x3 - 2,33 kg/m (Arcelor)', 'L 50x4 - 3,06 kg/m (Arcelor)', 'L 50x5 - 3,77 kg/m (Arcelor)', 'L 50x6 - 4,47 kg/m (Arcelor)', 'L 60x4 - 3,7 kg/m (Arcelor)', 'L 60x5 - 4,57 kg/m (Arcelor)', 'L 60x6 - 5,42 kg/m (Arcelor)', 'L 65x4 - 4,03 kg/m (Arcelor)', 'L 65x5 - 4,98 kg/m (Arcelor)', 'L 65x6 - 5,91 kg/m (Arcelor)', 'L 25,4x3,17 - 1,19 kg/m (Arcelor)', 'L 25,4x4,76 - 1,73 kg/m (Arcelor)', 'L 25,4x6,35 - 2,22 kg/m (Arcelor)', 'L 31,75x3,17 - 1,53 kg/m (Arcelor)', 'L 31,75x4,76 - 2,22 kg/m (Arcelor)', 'L 31,75x6,35 - 2,86 kg/m (Arcelor)', 'L 38,1x3,17 - 1,84 kg/m (Arcelor)', 'L 38,1x4,76 - 2,69 kg/m (Arcelor)', 'L 38,1x6,35 - 3,5 kg/m (Arcelor)', 'L 44,45x3,17 - 2,16 kg/m (Arcelor)', 'L 44,45x4,76 - 3,17 kg/m (Arcelor)', 'L 44,45x6,35 - 4,14 kg/m (Arcelor)', 'L 50,8x3,17 - 2,46 kg/m (Arcelor)', 'L 50,8x4,76 - 3,63 kg/m (Arcelor)', 'L 50,8x6,35 - 4,75 kg/m (Arcelor)', 'L 63,5x4,76 - 4,57 kg/m (Arcelor)', 'L 63,5x6,35 - 6,1 kg/m (Arcelor)', 'U 50x25x2 - 1,45 kg/m (Arcelor)', 'U 50x25x2,65 - 1,85 kg/m (Arcelor)', 'U 50x25x3 - 2,07 kg/m (Arcelor)', 'U 75x40x2 - 2,3 kg/m (Arcelor)', 'U 75x40x2,65 - 3 kg/m (Arcelor)', 'U 75x40x3 - 3,37 kg/m (Arcelor)', 'U 100x40x2 - 2,7 kg/m (Arcelor)', 'U 100x40x2,65 - 3,52 kg/m (Arcelor)', 'U 100x40x3 - 3,95 kg/m (Arcelor)', 'U 100x50x2 - 3,02 kg/m (Arcelor)', 'U 100x50x2,65 - 3,93 kg/m (Arcelor)', 'U 100x50x3 - 4,43 kg/m (Arcelor)', 'Ue 75x40x15x2 - 2,65 kg/m (Arcelor)', 'Ue 75x40x15x2,65 - 3,42 kg/m (Arcelor)', 'Ue 75x40x15x3 - 3,87 kg/m (Arcelor)', 'Ue 100x40x15x2 - 3,05 kg/m (Arcelor)', 'Ue 100x40x15x2,65 - 3,95 kg/m (Arcelor)', 'Ue 100x40x15x3 - 4,47 kg/m (Arcelor)', 'Ue 100x50x17x2 - 3,42 kg/m (Arcelor)', 'Ue 100x50x17x2,65 - 4,45 kg/m (Arcelor)', 'Ue 100x50x17x3 - 5,03 kg/m (Arcelor)'])
 	d02 = Marionette.OIPControl( 'Duplo montantes', Marionette.WidgetType.Bool, True)
-	d03 = Marionette.OIPControl( 'Outro perfil montantes', Marionette.WidgetType.Text, '')
+	d03 = Marionette.OIPControl( 'Giro montantes (graus)', Marionette.WidgetType.Popup, 0, ['0', '90', '-90', '180'])
+	d04 = Marionette.OIPControl( 'Outro perfil montantes', Marionette.WidgetType.Text, '')
 	e01 = Marionette.OIPControl( 'Perfil diagonais', Marionette.WidgetType.Popup, 1, ['L 40x3 - 1,84 kg/m (Arcelor)', 'L 40x4 - 2,42 kg/m (Arcelor)', 'L 40x5 - 2,97 kg/m (Arcelor)', 'L 45x3 - 2,09 kg/m (Arcelor)', 'L 45x4 - 2,74 kg/m (Arcelor)', 'L 45x5 - 3,38 kg/m (Arcelor)', 'L 45x6 - 4,07 kg/m (Arcelor)', 'L 50x3 - 2,33 kg/m (Arcelor)', 'L 50x4 - 3,06 kg/m (Arcelor)', 'L 50x5 - 3,77 kg/m (Arcelor)', 'L 50x6 - 4,47 kg/m (Arcelor)', 'L 60x4 - 3,7 kg/m (Arcelor)', 'L 60x5 - 4,57 kg/m (Arcelor)', 'L 60x6 - 5,42 kg/m (Arcelor)', 'L 65x4 - 4,03 kg/m (Arcelor)', 'L 65x5 - 4,98 kg/m (Arcelor)', 'L 65x6 - 5,91 kg/m (Arcelor)', 'L 25,4x3,17 - 1,19 kg/m (Arcelor)', 'L 25,4x4,76 - 1,73 kg/m (Arcelor)', 'L 25,4x6,35 - 2,22 kg/m (Arcelor)', 'L 31,75x3,17 - 1,53 kg/m (Arcelor)', 'L 31,75x4,76 - 2,22 kg/m (Arcelor)', 'L 31,75x6,35 - 2,86 kg/m (Arcelor)', 'L 38,1x3,17 - 1,84 kg/m (Arcelor)', 'L 38,1x4,76 - 2,69 kg/m (Arcelor)', 'L 38,1x6,35 - 3,5 kg/m (Arcelor)', 'L 44,45x3,17 - 2,16 kg/m (Arcelor)', 'L 44,45x4,76 - 3,17 kg/m (Arcelor)', 'L 44,45x6,35 - 4,14 kg/m (Arcelor)', 'L 50,8x3,17 - 2,46 kg/m (Arcelor)', 'L 50,8x4,76 - 3,63 kg/m (Arcelor)', 'L 50,8x6,35 - 4,75 kg/m (Arcelor)', 'L 63,5x4,76 - 4,57 kg/m (Arcelor)', 'L 63,5x6,35 - 6,1 kg/m (Arcelor)', 'U 50x25x2 - 1,45 kg/m (Arcelor)', 'U 50x25x2,65 - 1,85 kg/m (Arcelor)', 'U 50x25x3 - 2,07 kg/m (Arcelor)', 'U 75x40x2 - 2,3 kg/m (Arcelor)', 'U 75x40x2,65 - 3 kg/m (Arcelor)', 'U 75x40x3 - 3,37 kg/m (Arcelor)', 'U 100x40x2 - 2,7 kg/m (Arcelor)', 'U 100x40x2,65 - 3,52 kg/m (Arcelor)', 'U 100x40x3 - 3,95 kg/m (Arcelor)', 'U 100x50x2 - 3,02 kg/m (Arcelor)', 'U 100x50x2,65 - 3,93 kg/m (Arcelor)', 'U 100x50x3 - 4,43 kg/m (Arcelor)', 'Ue 75x40x15x2 - 2,65 kg/m (Arcelor)', 'Ue 75x40x15x2,65 - 3,42 kg/m (Arcelor)', 'Ue 75x40x15x3 - 3,87 kg/m (Arcelor)', 'Ue 100x40x15x2 - 3,05 kg/m (Arcelor)', 'Ue 100x40x15x2,65 - 3,95 kg/m (Arcelor)', 'Ue 100x40x15x3 - 4,47 kg/m (Arcelor)', 'Ue 100x50x17x2 - 3,42 kg/m (Arcelor)', 'Ue 100x50x17x2,65 - 4,45 kg/m (Arcelor)', 'Ue 100x50x17x3 - 5,03 kg/m (Arcelor)'])
 	e02 = Marionette.OIPControl( 'Duplo diagonais', Marionette.WidgetType.Bool, True)
-	e03 = Marionette.OIPControl( 'Outro perfil diagonais', Marionette.WidgetType.Text, '')
+	e03 = Marionette.OIPControl( 'Giro diagonais (graus)', Marionette.WidgetType.Popup, 0, ['0', '90', '-90', '180'])
+	e04 = Marionette.OIPControl( 'Outro perfil diagonais', Marionette.WidgetType.Text, '')
 	f01 = Marionette.OIPControl( 'Chapa de ligacao, perfil duplo (mm)', Marionette.WidgetType.Real, 8)
 	g01 = Marionette.OIPControl( 'Carga permanente, sem a tesoura (kN/m2)', Marionette.WidgetType.Real, 0.2)
 	g02 = Marionette.OIPControl( 'Sobrecarga (kN/m2)', Marionette.WidgetType.Real, 0.25)
@@ -70,15 +74,22 @@ def RunNode(self):
 		return [(x0, y0), (x1, y0), (x1, y1), (x0, y1)]
 
 
-	def secao(texto, folga=8., biblioteca=None):
+	def girar(p, giro):
+		c, z = {0: (1, 0), 90: (0, 1), -90: (0, -1), 180: (-1, 0)}[giro]
+		return [(x*c-y*z, x*z+y*c) for x, y in p]
+
+
+	def secao(texto, folga=8., biblioteca=None, giro=0):
 		"""interpreta o nome do perfil. biblioteca(nome) devolve dict(d, bf, tw, tf, kgm, nome, fab, area) ou None.
-		x = lateral, y = no plano da tesoura; origem no centroide"""
+		x = lateral, y = no plano da tesoura; origem no centroide. giro: 0, 90, -90 ou 180 graus, em cada peca antes de montar a dupla
+		(U a 90 = aberto para cima no banzo inferior e para baixo no superior, ou seja, para dentro da tesoura)"""
 		t = ' '.join(texto.replace('X', 'x').split())
 		b = biblioteca(t) if biblioteca else None
 		if b:
 			d, m, w, f = b['d'], b['bf'], b['tw'], b['tf']
 			P = [([(-m/2, -d/2), (m/2, -d/2), (m/2, f-d/2), (w/2, f-d/2), (w/2, d/2-f), (m/2, d/2-f), (m/2, d/2), (-m/2, d/2), (-m/2, d/2-f), (-w/2, d/2-f), (-w/2, f-d/2), (-m/2, f-d/2)], 1)]
-			return _fecha(P, b['nome'], b['fab'], b['kgm'], 'Catalogo do fabricante')
+			P = [(girar(x, giro), z) for x, z in P]
+			return _fecha(P, b['nome'], b['fab'], b['kgm'], 'Catalogo do fabricante', giro)
 		r = re.match(r'^(2L|L|2UL|UL|2U|U|2Ue|Ue|TQ|TR|TC)\s*([\d.,x ]+)$', t, re.I)
 		if not r:
 			raise ValueError('Perfil nao reconhecido: ' + texto)
@@ -87,7 +98,7 @@ def RunNode(self):
 			v = [float(z.replace(',', '.')) for z in r.group(2).replace(' ', '').split('x')]
 		except ValueError:
 			raise ValueError('Medidas invalidas: ' + texto)
-		dup = k[0] == '2'; q = k[1:] if dup else k; g = folga/2 if dup else 0.
+		dup = k[0] == '2'; q = k[1:] if dup else k; g = 0.; livre = 0.
 		if min(v) <= 0:
 			raise ValueError('Medidas invalidas: ' + texto)
 		if q == 'L':
@@ -114,11 +125,15 @@ def RunNode(self):
 			base = cir(D/2); furo = cir(D/2-e)
 		if not cond:
 			raise ValueError('Espessura incompativel: ' + texto)
+		if q in ('U', 'UL', 'UE') and giro == 90 and not dup: livre = a-2*v[-1]      # espaco entre as abas, onde entram montantes e diagonais
+		base = girar(base, giro); furo = girar(furo, giro) if furo else None
+		if dup:      # encosta cada peca na chapa de ligacao
+			d = folga/2-min(x for x, y in base); base = [(x+d, y) for x, y in base]; furo = [(x+d, y) for x, y in furo] if furo else None
 		P = [(base, 1)]+([(furo, -1)] if furo else [])
 		if dup:
 			P.append(([(-x, y) for x, y in base], 1))
 		nome = '%s %s' % (r.group(1).replace('l', 'L').replace('u', 'U').replace('t', 'T').replace('q', 'Q').replace('r', 'R').replace('c', 'C').replace('E', 'e'), 'x'.join(('%g' % z).replace('.', ',') for z in v))
-		return _fecha(P, nome, 'GENERICO', None, 'Calculado pela secao, aco 7,85')
+		return _fecha(P, nome, 'GENERICO', None, 'Calculado pela secao, aco 7,85', giro, livre)
 
 
 	def catalogo(linhas):
@@ -129,7 +144,7 @@ def RunNode(self):
 		return C
 
 
-	def do_catalogo(C, texto, duplo=False, folga=8.):
+	def do_catalogo(C, texto, duplo=False, folga=8., giro=0):
 		"""secao de um perfil de fabricante, simples ou duplo; None se nao esta no catalogo"""
 		n = texto.upper().split(' - ')[0].strip()
 		for f in ('GERDAU', 'ARCELORMITTAL', 'ARCELOR'): n = n.replace(f, '')
@@ -140,8 +155,8 @@ def RunNode(self):
 		fab, nome, sec, k = c
 		if nome[0] in 'WH':      # W e HP: sempre simples
 			d, b, w, f = [float(z.replace(',', '.')) for z in sec.split('x')]
-			return secao(nome, folga, lambda t: dict(d=d, bf=b, tw=w, tf=f, kgm=k, nome=nome, fab=fab))
-		s = secao(('2' if duplo else '')+sec, folga)
+			return secao(nome, folga, lambda t: dict(d=d, bf=b, tw=w, tf=f, kgm=k, nome=nome, fab=fab), giro)
+		s = secao(('2' if duplo else '')+sec, folga, None, giro)
 		s.update(nome=('2' if duplo else '')+nome, fab=fab, kgm=k*(2 if duplo else 1), origem='Catalogo do fabricante')
 		return s
 
@@ -152,10 +167,10 @@ def RunNode(self):
 		return v
 
 
-	def _fecha(P, nome, fab, kgm, origem):
+	def _fecha(P, nome, fab, kgm, origem, giro=0, livre=0.):
 		q = props(P); P = [([(x-q['cx'], y-q['cy']) for x, y in p], s) for p, s in P]
 		pts = [z for p, s in P for z in p]
-		q.update(polis=P, nome=nome, fab=fab, kgm=kgm or q['A']*ACO*1000, origem=origem,
+		q.update(polis=P, nome=nome, fab=fab, kgm=kgm or q['A']*ACO*1000, origem=origem, giro=giro, livre=livre,
 				 ymin=min(z[1] for z in pts), ymax=max(z[1] for z in pts), xmin=min(z[0] for z in pts), xmax=max(z[0] for z in pts))
 		return q
 
@@ -300,8 +315,9 @@ def RunNode(self):
 			for k, v in enumerate(L):
 				u = [U[z] for z in (k-1, k) if 0 <= z < len(U)]; x, y = sum(z[0] for z in u), sum(z[1] for z in u); d = math.hypot(x, y)
 				corda.setdefault(v, ((x/d, y/d), face))
-		cadeia(g['inf'], 'Banzo inferior', max(0., si['ymax']))
-		for L in g['cadeias']: cadeia(L, 'Banzo superior', max(0., -ss['ymin']))
+		larg = max(S[k]['xmax']-S[k]['xmin'] for k in ('Montante', 'Diagonal'))
+		cadeia(g['inf'], 'Banzo inferior', 0. if larg <= si['livre'] else max(0., si['ymax']))
+		for L in g['cadeias']: cadeia(L, 'Banzo superior', 0. if larg <= ss['livre'] else max(0., -ss['ymin']))
 		for fn, i, j in g['barras']:
 			if fn[:5] == 'Banzo': continue
 			if nos[i][1] > nos[j][1]: i, j = j, i      # de baixo para cima
@@ -652,13 +668,13 @@ GERDAU|W 150x13,0|148x100x4,3x4,9|13,0
 	pa=self.Params; v_=lambda p: float(getattr(pa,p).value)
 	def escolha(g,lista):
 		"perfil da lista ou, se preenchido, o do campo Outro perfil"
-		tx=str(getattr(pa,g+'03').value or '').strip(); dup=bool(getattr(pa,g+'02').value)
+		tx=str(getattr(pa,g+'04').value or '').strip(); dup=bool(getattr(pa,g+'02').value); gi=(0,90,-90,180)[int(getattr(pa,g+'03').value)]
 		if not tx:
 			i=int(getattr(pa,g+'01').value); tx=lista[i if 0<=i<len(lista) else 0]
-		s=do_catalogo(CAT,tx,dup,v_('f01'))
+		s=do_catalogo(CAT,tx,dup,v_('f01'),gi)
 		if s: return s
 		if dup and tx[0]!='2' and tx[:1].upper() in('L','U'): tx='2'+tx
-		return secao(tx,v_('f01'))
+		return secao(tx,v_('f01'),None,gi)
 	try:
 		VAO,ESP,Q=v_('a03')*1000,v_('a14')*1000,int(pa.a13.value)
 		if not 1<=Q<=100: raise ValueError('Quantidade de tesouras: use de 1 a 100')
@@ -696,8 +712,9 @@ GERDAU|W 150x13,0|148x100x4,3x4,9|13,0
 			s=R['S'][fn]; dx,dz=(b[0]-a[0])/L,(b[1]-a[1])/L; ext=[p for p,g_ in s['polis'] if g_>0]; furo=[p for p,g_ in s['polis'] if g_<0]
 			for i,p in enumerate(ext):      # perfil duplo: dois solidos, cada um com o seu peso
 				h=solido([p]+furo,L); local(h,(a[0],k*ESP,a[1]+Z0),dx,dz); vs.SetClass(h,CL[fn][0]); porclasse(h); vs.SetRecord(h,REC)
-				m=len(ext)
-				for c,t in(('Fabricante',s['fab']),('Familia','Tesoura'),('Perfil',s['nome'][1:] if m==2 else s['nome']),('kg/m',br(s['kgm']/m)),('Altura mm',br(s['ymax']-s['ymin'],1)),('Largura mm',br((s['xmax']-s['xmin']-(v_('f01') if m==2 else 0))/m,1)),('Area cm2',br(s['A']/100/m,3)),('Aco','A definir no projeto'),('Origem do peso',s['origem']),('Fonte',{'GERDAU':'Catalogo Perfis Estruturais Gerdau','ARCELORMITTAL':'Catalogos Barras e Perfis e Perfil UDC ArcelorMittal'}.get(s['fab'],'Medidas informadas')),('Painel',etiq),('Funcao',fn),('Comprimento mm','%d'%round(L)),('Peso kg',br(s['kgm']/m*L/1000,3))): vs.SetRField(h,REC,c,t)
+				m=len(ext); md=[s['ymax']-s['ymin'],(s['xmax']-s['xmin']-(v_('f01') if m==2 else 0))/m]
+				if s['giro'] in(90,-90): md.reverse()
+				for c,t in(('Fabricante',s['fab']),('Familia','Tesoura'),('Perfil',s['nome'][1:] if m==2 else s['nome']),('kg/m',br(s['kgm']/m)),('Altura mm',br(md[0],1)),('Largura mm',br(md[1],1)),('Area cm2',br(s['A']/100/m,3)),('Aco','A definir no projeto'),('Origem do peso',s['origem']),('Fonte',{'GERDAU':'Catalogo Perfis Estruturais Gerdau','ARCELORMITTAL':'Catalogos Barras e Perfis e Perfil UDC ArcelorMittal'}.get(s['fab'],'Medidas informadas')),('Painel',etiq),('Funcao',fn),('Comprimento mm','%d'%round(L)),('Peso kg',br(s['kgm']/m*L/1000,3))): vs.SetRField(h,REC,c,t)
 				saida.append(h)
 	# ---- planta: em Top/Plan o objeto mostra so o que e 2D; faixa do banzo superior e posicao dos nos
 	bs=R['S']['Banzo superior']; m0,m1=bs['xmin'],bs['xmax']

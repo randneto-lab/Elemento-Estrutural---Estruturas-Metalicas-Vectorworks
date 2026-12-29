@@ -30,15 +30,22 @@ def ret(x0, y0, x1, y1):
     return [(x0, y0), (x1, y0), (x1, y1), (x0, y1)]
 
 
-def secao(texto, folga=8., biblioteca=None):
+def girar(p, giro):
+    c, z = {0: (1, 0), 90: (0, 1), -90: (0, -1), 180: (-1, 0)}[giro]
+    return [(x*c-y*z, x*z+y*c) for x, y in p]
+
+
+def secao(texto, folga=8., biblioteca=None, giro=0):
     """interpreta o nome do perfil. biblioteca(nome) devolve dict(d, bf, tw, tf, kgm, nome, fab, area) ou None.
-    x = lateral, y = no plano da tesoura; origem no centroide"""
+    x = lateral, y = no plano da tesoura; origem no centroide. giro: 0, 90, -90 ou 180 graus, em cada peca antes de montar a dupla
+    (U a 90 = aberto para cima no banzo inferior e para baixo no superior, ou seja, para dentro da tesoura)"""
     t = ' '.join(texto.replace('X', 'x').split())
     b = biblioteca(t) if biblioteca else None
     if b:
         d, m, w, f = b['d'], b['bf'], b['tw'], b['tf']
         P = [([(-m/2, -d/2), (m/2, -d/2), (m/2, f-d/2), (w/2, f-d/2), (w/2, d/2-f), (m/2, d/2-f), (m/2, d/2), (-m/2, d/2), (-m/2, d/2-f), (-w/2, d/2-f), (-w/2, f-d/2), (-m/2, f-d/2)], 1)]
-        return _fecha(P, b['nome'], b['fab'], b['kgm'], 'Catalogo do fabricante')
+        P = [(girar(x, giro), z) for x, z in P]
+        return _fecha(P, b['nome'], b['fab'], b['kgm'], 'Catalogo do fabricante', giro)
     r = re.match(r'^(2L|L|2UL|UL|2U|U|2Ue|Ue|TQ|TR|TC)\s*([\d.,x ]+)$', t, re.I)
     if not r:
         raise ValueError('Perfil nao reconhecido: ' + texto)
@@ -47,7 +54,7 @@ def secao(texto, folga=8., biblioteca=None):
         v = [float(z.replace(',', '.')) for z in r.group(2).replace(' ', '').split('x')]
     except ValueError:
         raise ValueError('Medidas invalidas: ' + texto)
-    dup = k[0] == '2'; q = k[1:] if dup else k; g = folga/2 if dup else 0.
+    dup = k[0] == '2'; q = k[1:] if dup else k; g = 0.; livre = 0.
     if min(v) <= 0:
         raise ValueError('Medidas invalidas: ' + texto)
     if q == 'L':
@@ -74,11 +81,15 @@ def secao(texto, folga=8., biblioteca=None):
         base = cir(D/2); furo = cir(D/2-e)
     if not cond:
         raise ValueError('Espessura incompativel: ' + texto)
+    if q in ('U', 'UL', 'UE') and giro == 90 and not dup: livre = a-2*v[-1]      # espaco entre as abas, onde entram montantes e diagonais
+    base = girar(base, giro); furo = girar(furo, giro) if furo else None
+    if dup:      # encosta cada peca na chapa de ligacao
+        d = folga/2-min(x for x, y in base); base = [(x+d, y) for x, y in base]; furo = [(x+d, y) for x, y in furo] if furo else None
     P = [(base, 1)]+([(furo, -1)] if furo else [])
     if dup:
         P.append(([(-x, y) for x, y in base], 1))
     nome = '%s %s' % (r.group(1).replace('l', 'L').replace('u', 'U').replace('t', 'T').replace('q', 'Q').replace('r', 'R').replace('c', 'C').replace('E', 'e'), 'x'.join(('%g' % z).replace('.', ',') for z in v))
-    return _fecha(P, nome, 'GENERICO', None, 'Calculado pela secao, aco 7,85')
+    return _fecha(P, nome, 'GENERICO', None, 'Calculado pela secao, aco 7,85', giro, livre)
 
 
 def catalogo(linhas):
@@ -89,7 +100,7 @@ def catalogo(linhas):
     return C
 
 
-def do_catalogo(C, texto, duplo=False, folga=8.):
+def do_catalogo(C, texto, duplo=False, folga=8., giro=0):
     """secao de um perfil de fabricante, simples ou duplo; None se nao esta no catalogo"""
     n = texto.upper().split(' - ')[0].strip()
     for f in ('GERDAU', 'ARCELORMITTAL', 'ARCELOR'): n = n.replace(f, '')
@@ -100,8 +111,8 @@ def do_catalogo(C, texto, duplo=False, folga=8.):
     fab, nome, sec, k = c
     if nome[0] in 'WH':      # W e HP: sempre simples
         d, b, w, f = [float(z.replace(',', '.')) for z in sec.split('x')]
-        return secao(nome, folga, lambda t: dict(d=d, bf=b, tw=w, tf=f, kgm=k, nome=nome, fab=fab))
-    s = secao(('2' if duplo else '')+sec, folga)
+        return secao(nome, folga, lambda t: dict(d=d, bf=b, tw=w, tf=f, kgm=k, nome=nome, fab=fab), giro)
+    s = secao(('2' if duplo else '')+sec, folga, None, giro)
     s.update(nome=('2' if duplo else '')+nome, fab=fab, kgm=k*(2 if duplo else 1), origem='Catalogo do fabricante')
     return s
 
@@ -112,10 +123,10 @@ def _tres(v, n, texto):
     return v
 
 
-def _fecha(P, nome, fab, kgm, origem):
+def _fecha(P, nome, fab, kgm, origem, giro=0, livre=0.):
     q = props(P); P = [([(x-q['cx'], y-q['cy']) for x, y in p], s) for p, s in P]
     pts = [z for p, s in P for z in p]
-    q.update(polis=P, nome=nome, fab=fab, kgm=kgm or q['A']*ACO*1000, origem=origem,
+    q.update(polis=P, nome=nome, fab=fab, kgm=kgm or q['A']*ACO*1000, origem=origem, giro=giro, livre=livre,
              ymin=min(z[1] for z in pts), ymax=max(z[1] for z in pts), xmin=min(z[0] for z in pts), xmax=max(z[0] for z in pts))
     return q
 
@@ -260,8 +271,9 @@ def tesoura(vao, incl, h0, n, tipo, perfis, esp, cp, sc, vento, **forma):
         for k, v in enumerate(L):
             u = [U[z] for z in (k-1, k) if 0 <= z < len(U)]; x, y = sum(z[0] for z in u), sum(z[1] for z in u); d = math.hypot(x, y)
             corda.setdefault(v, ((x/d, y/d), face))
-    cadeia(g['inf'], 'Banzo inferior', max(0., si['ymax']))
-    for L in g['cadeias']: cadeia(L, 'Banzo superior', max(0., -ss['ymin']))
+    larg = max(S[k]['xmax']-S[k]['xmin'] for k in ('Montante', 'Diagonal'))
+    cadeia(g['inf'], 'Banzo inferior', 0. if larg <= si['livre'] else max(0., si['ymax']))
+    for L in g['cadeias']: cadeia(L, 'Banzo superior', 0. if larg <= ss['livre'] else max(0., -ss['ymin']))
     for fn, i, j in g['barras']:
         if fn[:5] == 'Banzo': continue
         if nos[i][1] > nos[j][1]: i, j = j, i      # de baixo para cima

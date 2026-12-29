@@ -21,8 +21,8 @@ def rodar(**k):
     for a, b in k.items(): getattr(G['Params'], a).value = b
     G['RunNode'](types.SimpleNamespace(Params=G['Params'])); return G['Params'].obj.value, [a[0] for n, a in v.log if n == 'CreateText']
 o, t = rodar(); assert len(o) == 50 and ' kg' in t[0], (len(o), t); print(t)
-for k in (dict(a02=1, a05=0.), dict(a02=2, g03=.5, a13=3), dict(a11=3., a12=1.5), dict(a02=4, a05=0., a06=2), *[dict(a01=f, a02=w, g03=.4) for f in range(7) for w in range(4)], dict(b03='TQ 50x50x3', e03='TC 48,3x3', h01=False), dict(b03='W 150x13,0', c03='gerdau w 150x13'), dict(b02=False, d03='L 25,4x3,17')): assert len(rodar(**k)[0]) > 10, k
-for k in (dict(b03='abc'), dict(a06=0), dict(b03='W 999x1'), dict(a14=0.), dict(a03=0.), dict(a01=1, a11=2.)): o, t = rodar(**k); assert len(o) == 1 and t[0].startswith('TESOURA: '), t
+for k in (dict(a02=1, a05=0.), dict(a02=2, g03=.5, a13=3), dict(a11=3., a12=1.5), *[dict(b03=g, c03=g, d03=g, e03=g, b02=d, c02=d, b04='U 100x50x3', c04='U 76,2 x 6,1') for g in range(4) for d in (False, True)], dict(a02=4, a05=0., a06=2), *[dict(a01=f, a02=w, g03=.4) for f in range(7) for w in range(4)], dict(b04='TQ 50x50x3', e04='TC 48,3x3', h01=False), dict(b04='W 150x13,0', c04='gerdau w 150x13'), dict(b02=False, d04='L 25,4x3,17')): assert len(rodar(**k)[0]) > 10, k
+for k in (dict(b04='abc'), dict(a06=0), dict(b04='W 999x1'), dict(a14=0.), dict(a03=0.), dict(a01=1, a11=2.)): o, t = rodar(**k); assert len(o) == 1 and t[0].startswith('TESOURA: '), t
 # todos os itens das listas funcionam, com o peso do rotulo
 G = {'vs': VS('vs'), 'Marionette': M}; G['vs'].log = []; src = open(os.path.join(R, 'marionetes', 'tesoura_metalica.py'), encoding='utf-8').read()
 import re

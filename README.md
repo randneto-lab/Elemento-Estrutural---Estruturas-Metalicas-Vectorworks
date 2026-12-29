@@ -51,6 +51,10 @@ Em planta (Top/Plan) aparece a faixa do banzo superior com os nós; a treliça s
 ![Formatos](imagens/formatos_de_tesoura.png)
 
 - **Perfis:** lista suspensa por grupo de barras com os perfis usuais (ArcelorMittal e Gerdau), opção Duplo (duas peças separadas pela chapa) e campo Outro perfil, que vale no lugar da lista: qualquer nome dos catálogos ou medidas em mm (`L 50x5`, `U 100x50x3`, `Ue 100x50x17x3`, `TQ 50x50x3`, `TC 48,3x3`). O Vectorworks limita o tamanho das listas; por isso elas não trazem os 295 perfis.
+- **Giro (0, 90, -90, 180 graus):** por grupo de barras. No U simples a 90, a abertura fica para dentro da tesoura nos dois banzos, e montantes e diagonais entram entre as abas quando cabem. No duplo a 180, os dois U ficam frente a frente.
+
+![Giro](imagens/giro_do_perfil_U.png)
+
 - **Esforços:** treliça de nós rotulados, com permanente (mais o peso da tesoura), sobrecarga e sucção do vento, valores característicos. As cargas iniciais são só exemplo.
 - **Avisos:** esbeltez acima de 200 (compressão) ou 300 (tração), com comprimento entre nós e o menor raio de giração, e diagonais fora de 30 a 60 graus.
 - **Não verifica:** resistência das barras, ligações, flambagem do banzo fora do plano entre contenções, flecha, nem combinações de norma. Isso cabe ao responsável técnico.
